@@ -5,21 +5,19 @@ const steps = [
   { t: 'Build', d: 'Clean, responsive code, tested on real devices.', i: <><path d="M11 8l-7 7 7 7M19 8l7 7-7 7" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d="M17 5l-4 20" stroke="#22d3ee" strokeWidth="2.5" strokeLinecap="round" /></> },
   { t: 'Support', d: 'Launch, hand over and keep it running.', i: <><path d="M20 4a6 6 0 0 0-6 8L5 21l4 4 9-9a6 6 0 0 0 8-6l-4 3-3-3z" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" /><circle cx="8" cy="22" r="1.6" fill="#22d3ee" /></> },
 ];
-const chips: [string, string, string][] = [['Web developer', '#22d3ee', 'left-[-6%] top-[22%]'], ['UI designer', '#f472b6', 'right-[-8%] top-[46%] [animation-delay:-2s]'], ['CSS NC II technician', '#34d399', 'left-[2%] bottom-[8%] [animation-delay:-4s]']];
+const chips: [string, string, string][] = [['Web developer', '#22d3ee', 'a1'], ['UI designer', '#f472b6', 'a2'], ['CSS NC II technician', '#34d399', 'a3']];
 
 export default function About() {
   return (
     <section className="band" id="about">
       <div className="wrap grid items-center gap-[clamp(28px,5vw,80px)] md:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)]">
-        <div className="rv relative mx-auto aspect-[4/5] w-full max-w-[420px]">
-          <div className="absolute inset-x-0 bottom-0 top-[6%] animate-[morph_12s_ease-in-out_infinite] rounded-[42%_58%_55%_45%/48%_42%_58%_52%] bg-gradient-to-b from-[#2b3a66] via-night to-night-deep shadow-[0_30px_60px_rgba(13,18,32,.35)]" />
-          <div className="absolute left-1/2 top-[18%] aspect-square w-[70%] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(34,211,238,.35),transparent_70%)]" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="photo.webp" alt="Gab" className="absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2 drop-shadow-[0_18px_30px_rgba(5,15,70,.35)]" />
-          {chips.map(([t, c, pos]) => (
-            <span key={t} className={`absolute flex animate-[float_6s_ease-in-out_infinite] items-center gap-2 whitespace-nowrap rounded-xl border border-black/5 bg-white px-3 py-2 text-sm font-semibold text-ink shadow-lg ${pos}`}>
-              <i className="size-2.5 rounded-full" style={{ background: c }} />{t}
-            </span>
+        <div className="rv aboutpic">
+          <div className="frame">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="photo-duo.webp" alt="Duotone portrait of Gab" loading="lazy" width="576" height="576" />
+          </div>
+          {chips.map(([t, c, cls]) => (
+            <span key={t} className={`badge ${cls}`}><i className="dot" style={{ background: c }} /><span>{t}</span></span>
           ))}
         </div>
         <div className="rv" style={{ ['--d' as string]: '.12s' }}>

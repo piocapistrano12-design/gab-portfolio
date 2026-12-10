@@ -4,15 +4,15 @@ const facts: [string, string][] = [
   ['Certified', 'TESDA Computer Systems Servicing NC II'],
   ['Based in', 'Philippines, open to remote'],
 ];
-const links = [['about', 'About'], ['skills', 'Skills'], ['work', 'Work'], ['training', 'Certification'], ['contact', 'Contact']];
+const links = [['about', 'About', ''], ['skills', 'Skills', ''], ['work', 'Work', ''], ['training', 'Certification', 'Cert.'], ['contact', 'Contact', '']];
 
 export default function Hero() {
   return (
     <header className="hero band" id="top">
       <nav aria-label="Main">
-        <ul>{links.map(([id, l]) => <li key={id}><a href={`#${id}`}>{l}</a></li>)}</ul>
+        <ul>{links.map(([id, l, sh]) => <li key={id}><a href={`#${id}`} aria-label={sh ? l : undefined}>{sh ? <><span className="full">{l}</span><span className="short" aria-hidden="true">{sh}</span></> : l}</a></li>)}</ul>
       </nav>
-      <div className="mast" aria-hidden="true">PORT<span>FOLIO</span></div>
+      <div className="mast" aria-hidden="true">PORTFOLIO</div>
       <div className="wrap cover">
         <div className="who">
           <h1>Gab</h1>
@@ -20,12 +20,12 @@ export default function Hero() {
           <div className="acts"><a className="btn fill" href="#work">See my work</a><a className="btn" href="#contact">Hire me</a></div>
         </div>
         <div className="photo">
-          <div className="ring" />
+          <div className="disc" aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <div className="arch"><img src="photo.webp" alt="Portrait of Gab in a dark suit and navy tie" /></div>
-          <span className="badge b1"><b style={{ background: 'var(--cob)' }}>&lt;/&gt;</b>Web developer</span>
-          <span className="badge b2"><b style={{ background: 'var(--led)' }}>Aa</b>Designer</span>
-          <span className="badge b3"><b style={{ background: '#0b1433' }}>II</b>NC II certified</span>
+          <img src="photo.webp" alt="Portrait of Gab in a dark suit and navy tie" />
+          <span className="badge b1"><b className="bi" style={{ background: '#22d3ee' }}>&lt;/&gt;</b><span>Web developer<small>Next.js · React · PHP</small></span></span>
+          <span className="badge b2"><b className="bi" style={{ background: '#f472b6' }}>Aa</b><span>Designer<small>UI · brands · Figma</small></span></span>
+          <span className="badge b3"><b className="bi" style={{ background: '#34d399' }}>II</b><span>NC II certified<small>TESDA · CSS</small></span></span>
         </div>
         <dl className="facts">{facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       </div>

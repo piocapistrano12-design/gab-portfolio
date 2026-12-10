@@ -7,6 +7,7 @@ import Training from '@/components/Training';
 import Contact from '@/components/Contact';
 import Intro from '@/components/Intro';
 import Reveal from '@/components/Reveal';
+import Fx from '@/components/Fx';
 
 export default function Home() {
   return (
@@ -32,6 +33,7 @@ export default function Home() {
         </div>
       </footer>
       <Reveal />
+      <Fx />
     </>
   );
 }

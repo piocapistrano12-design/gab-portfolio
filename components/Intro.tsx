@@ -139,7 +139,7 @@ export default function Intro() {
         {crew.map((w, i) => <Cursor key={w.n} ref={el => { cur.current[i] = el; }} name={w.n} color={w.c} />)}
       </div>
       {phase === 'build' && <button id="skipb" type="button" onClick={() => (window as unknown as { __skipBuild?: () => void }).__skipBuild?.()}>Skip intro</button>}
-      {phase === 'roam' && <button id="ctog" type="button" onClick={() => setCursorsOn(v => !v)}>{cursorsOn ? 'Hide cursors' : 'Show cursors'}</button>}
+      {phase === 'roam' && <button id="ctog" type="button" role="switch" aria-checked={cursorsOn} onClick={() => setCursorsOn(v => !v)}><i aria-hidden="true" />Cursors {cursorsOn ? 'on' : 'off'}</button>}
     </>
   );
 }

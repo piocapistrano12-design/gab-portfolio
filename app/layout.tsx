@@ -5,7 +5,10 @@ import './globals.css';
 const display = Sora({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-sora' });
 const text = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-inter' });
 
+const icon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1a2238"/><text x="16" y="22" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#22d3ee">G</text></svg>')}`;
+
 export const metadata: Metadata = {
+  icons: { icon },
   title: 'Gab | Web developer, designer and CSS NC II technician',
   description: 'Portfolio of Gab: websites, UI design, PC builds and networks. Based in the Philippines.',
 };
