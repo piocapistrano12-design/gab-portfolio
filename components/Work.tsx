@@ -1,0 +1,120 @@
+'use client';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { projects } from '@/lib/data';
+import { artWithPrefix } from '@/lib/arts';
+import Cursor, { lastInput, motionOK, inView, placeOn } from './Cursor';
+import ProjectPanel from './ProjectPanel';
+
+const N = projects.length;
+
+/** Projects as an overlapping 3D stack: drag, swipe, arrows or click; the front card opens the full tech stack. */
+export default function Work() {
+  const track = useRef<HTMLDivElement>(null);
+  const slides = useRef<HTMLElement[]>([]);
+  const hint = useRef<HTMLDivElement>(null);
+  const sec = useRef<HTMLElement>(null);
+  const st = useRef({ pos: Math.min(1, N - 1), down: false, sx: 0, sp: 0, moved: false, tx: 0, ty: 0 });
+  const [cur, setCur] = useState(st.current.pos);
+  const [open, setOpen] = useState<number | null>(null);
+
+  const step = () => { const w = track.current?.clientWidth ?? 800; return Math.min(w * (w < 600 ? 0.2 : 0.26), 280); };
+  const render = useCallback(() => {
+    const { pos, down, tx, ty } = st.current, s1 = step();
+    slides.current.forEach((s, i) => {
+      if (!s) return;
+      const d = i - pos, a = Math.abs(d), sg = Math.sign(d);
+      const x = sg * (Math.min(a, 1) * s1 + Math.max(0, a - 1) * s1 * 0.5);
+      const tilt = Math.round(pos) === i && !down ? `rotateY(${tx}deg) rotateX(${ty}deg)` : '';
+      s.style.transform = `translateX(${x}px) translateZ(${-a * 90}px) rotateY(${-sg * Math.min(a, 1) * 22}deg) ${tilt} scale(${1 - Math.min(a, 3) * 0.11})`;
+      s.style.zIndex = String(100 - Math.round(a * 10));
+      s.style.opacity = a > 2.7 ? '0' : '1';
+      s.style.pointerEvents = a > 2.7 ? 'none' : '';
+      s.style.setProperty('--dim', String(Math.min(a, 2.5) * 0.28));
+    });
+    setCur(Math.round(pos));
+  }, []);
+  const go = useCallback((i: number) => { const s = st.current; s.pos = Math.max(0, Math.min(N - 1, i)); s.tx = s.ty = 0; render(); }, [render]);
+
+  useEffect(() => {
+    const t = track.current!, s = st.current;
+    const still = !motionOK();
+    const onMove = (e: PointerEvent) => {
+      if (s.down) {
+        const dx = e.clientX - s.sx;
+        if (!s.moved && Math.abs(dx) > 6) { s.moved = true; t.classList.add('drag'); }
+        if (s.moved) { let p = s.sp - (dx / step()) * 0.9; if (p < 0) p *= 0.35; if (p > N - 1) p = N - 1 + (p - N + 1) * 0.35; s.pos = p; render(); }
+        return;
+      }
+      if (still || e.pointerType !== 'mouse') return;
+      const el = slides.current[Math.round(s.pos)]; if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { if (s.tx || s.ty) { s.tx = s.ty = 0; render(); } return; }
+      s.tx = ((e.clientX - r.left) / r.width - 0.5) * 10; s.ty = -((e.clientY - r.top) / r.height - 0.5) * 8; render();
+    };
+    const onUp = () => { if (!s.down) return; s.down = false; t.classList.remove('drag'); if (s.moved) go(Math.round(s.pos)); setTimeout(() => { s.moved = false; }, 50); };
+    window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onUp);
+    const ro = new ResizeObserver(render); ro.observe(t);
+    render();
+    return () => { window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp); ro.disconnect(); };
+  }, [go, render]);
+
+  /* "Drag me" cursor: when the visitor pauses here, it slides the stack to show it moves. */
+  useEffect(() => {
+    if (!motionOK()) return;
+    let timer = 0, alive = true, dir = 1;
+    const loop = () => {
+      if (!alive) return;
+      const c = hint.current!, box = sec.current!;
+      if (!inView(box) || Date.now() - lastInput.t < 3500 || document.querySelector('#pd.open')) { c.classList.remove('show'); timer = window.setTimeout(loop, 1200); return; }
+      const i = Math.round(st.current.pos), el = slides.current[i];
+      c.classList.add('show'); placeOn(c, el, box, 0.7, 0.35, 0.8);
+      timer = window.setTimeout(() => {
+        if (Date.now() - lastInput.t < 3500) return loop();
+        if (i + dir < 0 || i + dir > N - 1) dir = -dir;
+        c.classList.add('grab'); placeOn(c, el, box, 0.7 - dir * 0.45, 0.35, 0.85); go(i + dir);
+        timer = window.setTimeout(() => { c.classList.remove('grab'); timer = window.setTimeout(loop, 1400); }, 850);
+      }, 850);
+    };
+    timer = window.setTimeout(loop, 3000);
+    return () => { alive = false; clearTimeout(timer); };
+  }, [go]);
+
+  return (
+    <section className="band work" id="work" ref={sec}>
+      <div className="sec-h rv">
+        <span className="tag">Work gallery</span>
+        <h2>Projects I&apos;ve done</h2>
+        <p>Drag, swipe or use the arrows. Click the card in front for the full tech stack.</p>
+      </div>
+      <div className="track" ref={track} tabIndex={0} aria-label="Project gallery, use left and right arrow keys"
+        onPointerDown={e => { if (e.button > 0) return; const s = st.current; s.down = true; s.moved = false; s.sx = e.clientX; s.sp = s.pos; }}
+        onKeyDown={e => { if (open !== null) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } }}
+        onDragStart={e => e.preventDefault()}>
+        {projects.map((p, i) => (
+          <article key={p.t} className={`slide${i === cur ? ' on' : ''}`} ref={el => { if (el) slides.current[i] = el; }}
+            onClick={() => { if (st.current.moved) return; if (i !== cur) go(i); else setOpen(i); }}>
+            <svg viewBox="0 0 320 200" aria-hidden="true" dangerouslySetInnerHTML={{ __html: artWithPrefix(p.art, `s${i}`) }} />
+            <div className="sb">
+              <span className="kind">{p.kind}</span>
+              <h3>{p.t}</h3>
+              {p.gh && <span className="ghtag">GitHub</span>}
+              <div className="more"><div>
+                <p>{p.d}</p>
+                <ul>{p.s.map(x => <li key={x}>{x}</li>)}</ul>
+                <button className="vbtn" type="button" onClick={e => { e.stopPropagation(); if (!st.current.moved) setOpen(i); }}>View full tech stack →</button>
+              </div></div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="ctrl">
+        <button type="button" aria-label="Previous project" onClick={() => go(cur - 1)}>&#8592;</button>
+        <div className="bar"><i style={{ width: `${((cur + 1) / N) * 100}%` }} /></div>
+        <span className="count">{cur + 1} of {N}</span>
+        <button type="button" aria-label="Next project" onClick={() => go(cur + 1)}>&#8594;</button>
+      </div>
+      <Cursor ref={hint} name="Drag me" color="#22d3ee" className="demo" />
+      <ProjectPanel index={open} onClose={() => setOpen(null)} onMove={i => { setOpen(i); go(i); }} />
+    </section>
+  );
+}
