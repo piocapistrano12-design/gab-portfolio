@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 const EMAIL = 'gab.portfolio@example.com';
 const GH = 'https://github.com/piocapistrano12-design';
-const info: [string, string][] = [['Name', 'Gab'], ['Location', 'Philippines (UTC+8)'], ['Phone', '+63 900 000 0000'], ['Languages', 'English, Filipino']];
+const info: [string, string][] = [['Name', 'Gabriel Pio M. Capistrano (Gab)'], ['Location', 'Philippines (UTC+8)'], ['Phone', '+63 900 000 0000'], ['Languages', 'English, Filipino']];
 const repos = [
   { n: 'streetwrapping-site', d: 'HTML · Three.js · live on Vercel', u: `${GH}/streetwrapping-site` },
   { n: 'BDRRT', d: 'Python · Flask · disaster relief tracker', u: `${GH}/BDRRT` },

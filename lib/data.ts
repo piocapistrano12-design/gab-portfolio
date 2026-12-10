@@ -22,11 +22,11 @@ export const skills={
   dev:['HTML','CSS','JavaScript','React','Next.js','Tailwind','PHP','MySQL','Git','WordPress'],
   design:['Figma','UI and UX','Wireframing','Prototyping','Logo and branding','Photoshop','Illustrator','Canva'],
   hw:['Install and configure computer systems','Set up computer networks','Set up computer servers','Maintain and repair computer systems and networks'],
-  iot:['Arduino','ESP32','Electronics'],
-  support:['Automation','Virtual assistant','General admin assistant','Social media manager'],
+  iot:['Arduino','ESP32','Electronics','Industry 4.0'],
+  support:['Automation','Virtual assistant','General admin assistant','Social media manager','Leadership and teamwork'],
 };
 export const skillInfo:Record<string,string>={'HTML':'semantic, accessible page structure','CSS':'layouts, animation, responsive design','JavaScript':'interactivity and app logic','React':'component-based web apps','Next.js':'fast React sites, like this one','Tailwind':'fast utility-first styling','PHP':'server-side pages and APIs','MySQL':'relational databases and queries','Git':'version control and teamwork','WordPress':'client sites they can edit',
 'Figma':'UI design, prototypes, handoff','UI and UX':'flows people understand','Wireframing':'structure before style','Prototyping':'clickable, testable ideas','Logo and branding':'identities that stick','Photoshop':'photo editing and mockups','Illustrator':'vector logos and graphics','Canva':'quick, editable templates',
 'Install and configure computer systems':'assembly, OS install, drivers','Set up computer networks':'cabling, routers, switches, Wi-Fi','Set up computer servers':'users, sharing, services','Maintain and repair computer systems and networks':'diagnose, repair, prevent',
-'Arduino':'basic: sensors, LEDs and simple projects','ESP32':'basic: Wi-Fi boards and IoT prototypes','Electronics':'basic: circuits, soldering, multimeter',
-'Automation':'brief: no-code workflows and simple scripts','Virtual assistant':'brief: email, calendar, research, data entry','General admin assistant':'brief: documents, files, scheduling','Social media manager':'brief: posts, captions, simple graphics'};
+'Arduino':'basic: sensors, LEDs and simple projects','ESP32':'basic: Wi-Fi boards and IoT prototypes','Electronics':'basic: circuits, soldering, multimeter','Industry 4.0':'basic: electronic process optimization (TUP webinar, 2022)',
+'Automation':'brief: no-code workflows and simple scripts','Virtual assistant':'brief: email, calendar, research, data entry','General admin assistant':'brief: documents, files, scheduling','Social media manager':'brief: posts, captions, simple graphics','Leadership and teamwork':'ICpEP Region 4A leadership training, 2022'};
