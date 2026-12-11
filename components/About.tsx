@@ -14,7 +14,7 @@ export default function About() {
         <div className="rv aboutpic">
           <div className="frame">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="photo-duo.webp" alt="Duotone portrait of Gab" loading="lazy" width="576" height="576" />
+            <img src="photo.webp" alt="Portrait of Gab" loading="lazy" width="576" height="576" />
           </div>
           {chips.map(([t, c, cls]) => (
             <span key={t} className={`badge ${cls}`}><i className="dot" style={{ background: c }} /><span>{t}</span></span>
