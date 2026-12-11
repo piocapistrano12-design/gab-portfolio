@@ -6,6 +6,8 @@ const GH = 'https://github.com/piocapistrano12-design';
 const info: [string, string][] = [['Name', 'Gabriel Pio M. Capistrano (Gab)'], ['Location', 'Philippines (UTC+8)'], ['Phone', '+63 900 000 0000'], ['Languages', 'English, Filipino']];
 const repos = [
   { n: 'streetwrapping-site', d: 'HTML · Three.js · live on Vercel', u: `${GH}/streetwrapping-site` },
+  { n: 'speednshine-website', d: 'JavaScript · Three.js · SMS booking · live on Vercel', u: `${GH}/speednshine-website` },
+  { n: 'primo-shine-website', d: 'HTML · Three.js · live on Vercel', u: `${GH}/primo-shine-website` },
   { n: 'BDRRT', d: 'Python · Flask · disaster relief tracker', u: `${GH}/BDRRT` },
 ];
 const box = 'rv flex flex-col gap-4 rounded-2xl border border-white/15 bg-white/[.06] p-6 backdrop-blur transition hover:border-cyan/40 hover:bg-white/[.09]';
