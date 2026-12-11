@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { projects } from '@/lib/data';
+import { projects, type Project } from '@/lib/data';
 import { artWithPrefix } from '@/lib/arts';
 
 const N = projects.length;
@@ -35,7 +35,7 @@ export default function ProjectPanel({ index, onClose, onMove }: { index: number
       {p && (
         <div className="pdw">
           <button ref={closeBtn} className="pdx" type="button" aria-label="Close" onClick={onClose}>×</button>
-          <div className="pdl"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: artWithPrefix(p.art, 'd') }} /></div>
+          {p.shots ? <Shots key={p.t} p={p} /> : <div className="pdl"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: artWithPrefix(p.art, 'd') }} /></div>}
           <div className="pdr">
             <span className="kind">{p.kind}</span>
             <h3>{p.t}</h3>
@@ -57,6 +57,22 @@ export default function ProjectPanel({ index, onClose, onMove }: { index: number
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function Shots({ p }: { p: Project }) {
+  const [i, setI] = useState(0);
+  const list = p.shots ?? [];
+  return (
+    <div className="pdl pshots">
+      <img className="pmain" src={list[i]} alt={`${p.t}, picture ${i + 1} of ${list.length}`} width="1200" height="750" />
+      <div className="pcap">
+        {list.length > 1 && <div className="pthumbs">{list.map((src, n) => (
+          <button key={src} type="button" aria-label={`Show picture ${n + 1}`} aria-pressed={n === i} onClick={() => setI(n)}><img src={src} alt="" /></button>
+        ))}</div>}
+        {p.shotNote && <span>{p.shotNote}</span>}
+      </div>
     </div>
   );
 }

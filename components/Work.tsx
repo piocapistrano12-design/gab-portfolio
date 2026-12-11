@@ -93,7 +93,7 @@ export default function Work() {
         {projects.map((p, i) => (
           <article key={p.t} className={`slide${i === cur ? ' on' : ''}`} ref={el => { if (el) slides.current[i] = el; }}
             onClick={() => { if (st.current.moved) return; if (i !== cur) go(i); else setOpen(i); }}>
-            <svg viewBox="0 0 320 200" aria-hidden="true" dangerouslySetInnerHTML={{ __html: artWithPrefix(p.art, `s${i}`) }} />
+            {p.shots ? <img className="shot" src={p.shots[0]} alt="" loading="lazy" draggable={false} width="1200" height="750" /> : <svg viewBox="0 0 320 200" aria-hidden="true" dangerouslySetInnerHTML={{ __html: artWithPrefix(p.art, `s${i}`) }} />}
             <div className="sb">
               <span className="kind">{p.kind}</span>
               <h3>{p.t}</h3>

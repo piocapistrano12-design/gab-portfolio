@@ -387,3 +387,12 @@ nav .short{display:none}
 .aboutpic .frame::after{content:"";position:absolute;left:50%;top:18%;width:70%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.28),transparent 68%)}
 .aboutpic .frame img{z-index:1;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}
 .aboutpic::before{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:28px;border:2px solid #22d3ee;opacity:.5}
+/* project pictures */
+.slide .shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;pointer-events:none;-webkit-user-drag:none;background:#0d1226}
+.pshots{display:flex;flex-direction:column;background:#0d1226}
+.pshots .pmain{display:block;width:100%;flex:none;height:auto;aspect-ratio:16/10;object-fit:cover}
+.pcap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;color:#a3abcc;font-size:13px}
+.pthumbs{display:flex;gap:8px}
+.pthumbs button{width:64px;height:40px;padding:0;border-radius:8px;overflow:hidden;border:2px solid transparent;background:none;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+.pthumbs button[aria-pressed=true],.pthumbs button:hover{opacity:1;border-color:#22d3ee}
+.pthumbs img{width:100%;height:100%;object-fit:cover;display:block}
