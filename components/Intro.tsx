@@ -82,7 +82,7 @@ export default function Intro() {
       }, t0 + 800);
       later(() => { ping(c); c.style.transition = ''; }, t0 + 1950);
     });
-    later(() => q('.note').classList.add('grabbed'), 350 + 3 * 420 + 1900);
+    later(() => document.querySelector('.note')?.classList.add('grabbed'), 350 + 3 * 420 + 1900);
     later(finish, 350 + 3 * 420 + 2300);
     return () => clearAll();
   }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -139,7 +139,7 @@ export default function Intro() {
         {crew.map((w, i) => <Cursor key={w.n} ref={el => { cur.current[i] = el; }} name={w.n} color={w.c} />)}
       </div>
       {phase === 'build' && <button id="skipb" type="button" onClick={() => (window as unknown as { __skipBuild?: () => void }).__skipBuild?.()}>Skip intro</button>}
-      {phase === 'roam' && <button id="ctog" type="button" role="switch" aria-checked={cursorsOn} onClick={() => setCursorsOn(v => !v)}><i aria-hidden="true" />Cursors {cursorsOn ? 'on' : 'off'}</button>}
+      {phase === 'roam' && <aside aria-label="Display options"><button id="ctog" type="button" role="switch" aria-checked={cursorsOn} onClick={() => setCursorsOn(v => !v)}><i aria-hidden="true" />Cursors {cursorsOn ? 'on' : 'off'}</button></aside>}
     </>
   );
 }

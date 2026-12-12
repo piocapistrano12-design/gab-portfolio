@@ -51,9 +51,9 @@ export default function ProjectPanel({ index, onClose, onMove }: { index: number
               {p.live && <a className="btn fill" href={p.live} target="_blank" rel="noreferrer">Visit live site</a>}
               {p.gh && <a className="btn ghb" href={p.gh} target="_blank" rel="noreferrer">View code on GitHub</a>}
             </div>
-            <div className="pdn"><button type="button" onClick={() => move(-1)}>← Previous</button><button type="button" onClick={() => move(1)}>Next →</button></div>
-            {p.sample && <p className="sample">Sample project: replace with your real work.</p>}
-            {p.pending && <p className="sample">Details to come: send the stack you used and I&apos;ll add it.</p>}
+            <div className="pdn"><button type="button" onClick={() => move(-1)}><svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg>Previous</button><button type="button" onClick={() => move(1)}>Next<svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg></button></div>
+            {p.sample && <p className="sample">Sample project: it shows the kind of job I do, not a specific client's.</p>}
+            {p.pending && <p className="sample">Full stack details are coming soon.</p>}
           </div>
         </div>
       )}

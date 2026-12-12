@@ -73,7 +73,7 @@ nav a:hover{background:rgba(255,255,255,.16)}
 .who{animation-delay:.1s}.facts{animation-delay:.2s}
 
 /* scroll reveal */
-.js .rv{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv{opacity:0;transition:opacity .7s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 
 /* capabilities */
@@ -278,7 +278,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 #cursors{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .cu{position:absolute;left:0;top:0;transition:transform var(--t,1.2s) cubic-bezier(.45,.05,.2,1);will-change:transform}
 .cu svg{width:22px;height:22px;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
-.cu span{position:absolute;left:16px;top:18px;padding:3px 9px;border-radius:6px 999px 999px 999px;color:#fff;font:600 12px/1.4 var(--font-inter),sans-serif;white-space:nowrap;border:1.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.cu span{position:absolute;left:16px;top:18px;padding:3px 9px;border-radius:6px 999px 999px 999px;color:#0b1020;font:600 12px/1.4 var(--font-inter),sans-serif;white-space:nowrap;border:1.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.2)}
 .cu.click::after{content:"";position:absolute;left:-10px;top:-10px;width:24px;height:24px;border-radius:50%;border:2px solid var(--c);animation:ping .5s ease-out forwards}
 @keyframes ping{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
 .poke{outline:2px solid var(--pc)!important;outline-offset:4px;transition:outline-color .3s}
@@ -403,13 +403,47 @@ body{background:transparent}
 .bgfx .grid{position:absolute;inset:0;background-image:linear-gradient(light-dark(rgba(26,34,56,.06),rgba(195,207,251,.05)) 1px,transparent 1px),linear-gradient(90deg,light-dark(rgba(26,34,56,.06),rgba(195,207,251,.05)) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(130% 90% at 50% 30%,#000 35%,transparent 90%);mask-image:radial-gradient(130% 90% at 50% 30%,#000 35%,transparent 90%)}
 .bgfx svg{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,#000 0 18%,transparent 34% 66%,#000 82%);mask-image:linear-gradient(90deg,#000 0 18%,transparent 34% 66%,#000 82%)}
 .bgfx .tr{fill:none;stroke:light-dark(rgba(26,34,56,.13),rgba(195,207,251,.10));stroke-width:1.5}
-.bgfx .sig{fill:none;stroke:#22d3ee;stroke-width:2;stroke-linecap:round;stroke-dasharray:36 1400;stroke-dashoffset:1436;opacity:.6;animation:sig 9s linear infinite}
+.bgfx .sig{fill:none;stroke:#22d3ee;stroke-width:2;stroke-linecap:round;stroke-dasharray:36 1400;stroke-dashoffset:1436;opacity:.6;animation:sig 14s cubic-bezier(.45,0,.55,1) infinite}
 .bgfx .pad{fill:light-dark(#f7f9fd,#0d1220);stroke:light-dark(rgba(26,34,56,.22),rgba(195,207,251,.18));stroke-width:1.5}
 .bgfx .padc{fill:light-dark(rgba(26,34,56,.3),rgba(34,211,238,.5))}
-.bgfx .orb{position:absolute;width:56vmax;aspect-ratio:1;border-radius:50%;filter:blur(90px);animation:orb 28s ease-in-out infinite alternate}
-.bgfx .o1{top:-22vmax;left:-18vmax;background:light-dark(rgba(26,34,56,.16),rgba(26,34,56,.9))}
-.bgfx .o2{bottom:-26vmax;right:-20vmax;background:light-dark(rgba(34,211,238,.16),rgba(34,211,238,.12));animation-duration:34s;animation-direction:alternate-reverse}
+.bgfx .orb{position:absolute;width:70vmax;aspect-ratio:1;border-radius:50%}
+.bgfx .o1{top:-30vmax;left:-26vmax;background:radial-gradient(closest-side,light-dark(rgba(26,34,56,.14),rgba(26,34,56,.8)),transparent)}
+.bgfx .o2{bottom:-34vmax;right:-28vmax;background:radial-gradient(closest-side,light-dark(rgba(34,211,238,.16),rgba(34,211,238,.10)),transparent)}
 .bgfx .spot{position:absolute;inset:0;background:radial-gradient(460px circle at var(--mx,50%) var(--my,30%),light-dark(rgba(34,211,238,.09),rgba(34,211,238,.07)),transparent 65%)}
 @keyframes sig{to{stroke-dashoffset:0}}
 @keyframes orb{to{transform:translate(8vmax,6vmax) scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.bgfx .sig,.bgfx .orb{animation:none}.bgfx .sig{opacity:0}}
+/* Impeccable pass: browser surfaces */
+:root{accent-color:#22d3ee;caret-color:#22d3ee;scrollbar-color:light-dark(#9aa6c4,#3a4673) transparent}
+::selection{background:#22d3ee;color:#0b1020}
+a{text-underline-offset:.18em}
+.kb-lcd,.lcd,.bar,time{font-variant-numeric:tabular-nums}
+:where(a,button,[tabindex]):focus-visible{outline:3px solid #22d3ee;outline-offset:3px;border-radius:6px}
+/* card meta under the title (replaces kickers above headings) */
+.meta{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--cobt)}
+/* How I work: a four-step sequence on one rail, not a card grid */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative;counter-reset:st}
+.steps::before{content:"";position:absolute;left:22px;right:calc((100% - 54px)/4 - 22px);top:21px;height:2px;background:linear-gradient(90deg,var(--cobt),#22d3ee)}
+.steps li{position:relative}
+.steps .dot{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--card);border:2px solid var(--cobt);color:var(--cobt);transition:background .3s,color .3s,transform .3s cubic-bezier(.16,1,.3,1)}
+.steps .dot svg{width:22px;height:22px}
+.steps li:hover .dot{background:var(--cob);color:#22d3ee;transform:translateY(-3px)}
+.steps h4{margin:12px 0 4px;font:600 16px/1.3 var(--disp),sans-serif}
+.steps p{margin:0;font-size:14px;line-height:1.5;color:var(--mut)}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr);gap:16px}.steps::before{left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto;background:linear-gradient(180deg,var(--cobt),#22d3ee)}.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px}.steps .dot{grid-row:span 2}.steps h4{margin:2px 0}}
+
+/* authored SVG arrows instead of unicode glyphs */
+.ico{width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
+.vbtn .ico{margin-left:2px;transition:transform .25s cubic-bezier(.16,1,.3,1)}.vbtn:hover .ico{transform:translateX(3px)}
+.pdn button{display:inline-flex;align-items:center;gap:6px}
+.ctrl button{display:inline-grid;place-items:center}
+footer{padding-bottom:84px!important}
+@media(min-width:900px){footer{padding-bottom:22px!important}footer .wrap{padding-right:170px}}
+/* delight: the How I work rail draws itself, then each step lights in order */
+.js .rv .steps::before{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.16,1,.3,1) .2s}
+.js .rv.in .steps::before{transform:none}
+.js .rv .steps .dot{opacity:0;scale:.6;transition:opacity .4s,scale .5s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s,transform .3s}
+.js .rv.in .steps li:nth-child(1) .dot{transition-delay:.25s}.js .rv.in .steps li:nth-child(2) .dot{transition-delay:.5s}.js .rv.in .steps li:nth-child(3) .dot{transition-delay:.75s}.js .rv.in .steps li:nth-child(4) .dot{transition-delay:1s}
+.js .rv.in .steps .dot{opacity:1;scale:1}
+@media(max-width:700px){.js .rv .steps::before{transform:scaleY(0);transform-origin:top}}
+@media(prefers-reduced-motion:reduce){.js .rv .steps::before,.js .rv .steps .dot{transform:none;opacity:1;scale:1}}

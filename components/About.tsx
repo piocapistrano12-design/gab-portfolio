@@ -21,7 +21,6 @@ export default function About() {
           ))}
         </div>
         <div className="rv" style={{ ['--d' as string]: '.12s' }}>
-          <span className="tag">About me</span>
           <h2>Hi, I&apos;m Gab.</h2>
           <p className="mt-5 text-[clamp(18px,1.8vw,21px)] text-[var(--ink)]">I build for the screen and the machine behind it: a web developer and designer from the Philippines, TESDA-certified in Computer Systems Servicing.</p>
           <p className="text-[var(--mut)]">That mix means I can take a project from a rough idea to a finished, working product: sketching the layout, designing the look, writing the code, and making sure the computers and network it runs on are set up properly. Clients deal with one person who understands the whole picture.</p>
@@ -29,17 +28,17 @@ export default function About() {
           <dl className="my-6 grid gap-x-6 gap-y-3 border-y border-[var(--line)] py-4 sm:grid-cols-2">
             {quick.map(([t, d]) => <div key={t}><dt className="text-[13px] text-[var(--mut)]">{t}</dt><dd className="font-semibold">{d}</dd></div>)}
           </dl>
-          <h3 className="mb-3 text-lg">How I work</h3>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <h3 className="mb-4 mt-8 text-lg">How I work</h3>
+          <ol className="steps">
             {steps.map(s => (
-              <div key={s.t} className="group rounded-2xl bg-[var(--pale)] p-4 transition hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(13,18,32,.15)]">
-                <svg viewBox="0 0 30 30" className="mb-2 size-[30px] text-[var(--cobt)] transition group-hover:scale-110" aria-hidden="true">{s.i}</svg>
-                <h3 className="text-base">{s.t}</h3>
-                <p className="mt-1 text-[13.5px] leading-snug text-[var(--mut)]">{s.d}</p>
-              </div>
+              <li key={s.t}>
+                <span className="dot"><svg viewBox="0 0 30 30" aria-hidden="true">{s.i}</svg></span>
+                <h4>{s.t}</h4>
+                <p>{s.d}</p>
+              </li>
             ))}
-          </div>
-          <div className="mt-6 flex flex-wrap gap-3"><a className="btn fill" href="#contact">Get my resume</a><a className="btn" href="#work">See projects</a></div>
+          </ol>
+          <div className="mt-6 flex flex-wrap gap-3"><a className="btn fill" href="#contact">Work with me</a><a className="btn" href="#work">See projects</a></div>
         </div>
       </div>
     </section>

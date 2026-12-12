@@ -43,7 +43,6 @@ export default function Brief() {
   return (
     <div className="brief">
       <div className="rv">
-        <span className="tag">What I can do</span>
         <p className="big">I design it, <em>build it</em>, and keep the machines behind it running.</p>
       </div>
       <div className="term rv" style={{ ['--d' as string]: '.15s' }} ref={term} aria-label="Terminal summary">

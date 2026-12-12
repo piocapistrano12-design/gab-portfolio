@@ -82,7 +82,6 @@ export default function Work() {
   return (
     <section className="band work" id="work" ref={sec}>
       <div className="sec-h rv">
-        <span className="tag">Work gallery</span>
         <h2>Projects I&apos;ve done</h2>
         <p>Drag, swipe or use the arrows. Click the card in front for the full tech stack.</p>
       </div>
@@ -101,17 +100,17 @@ export default function Work() {
               <div className="more"><div>
                 <p>{p.d}</p>
                 <ul>{p.s.map(x => <li key={x}>{x}</li>)}</ul>
-                <button className="vbtn" type="button" onClick={e => { e.stopPropagation(); if (!st.current.moved) setOpen(i); }}>View full tech stack →</button>
+                <button className="vbtn" type="button" onClick={e => { e.stopPropagation(); if (!st.current.moved) setOpen(i); }}>View full tech stack<svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg></button>
               </div></div>
             </div>
           </article>
         ))}
       </div>
       <div className="ctrl">
-        <button type="button" aria-label="Previous project" onClick={() => go(cur - 1)}>&#8592;</button>
+        <button type="button" aria-label="Previous project" onClick={() => go(cur - 1)}><svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg></button>
         <div className="bar"><i style={{ width: `${((cur + 1) / N) * 100}%` }} /></div>
         <span className="count">{cur + 1} of {N}</span>
-        <button type="button" aria-label="Next project" onClick={() => go(cur + 1)}>&#8594;</button>
+        <button type="button" aria-label="Next project" onClick={() => go(cur + 1)}><svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg></button>
       </div>
       <Cursor ref={hint} name="Drag me" color="#22d3ee" className="demo" />
       <ProjectPanel index={open} onClose={() => setOpen(null)} onMove={i => { setOpen(i); go(i); }} />

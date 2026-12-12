@@ -22,14 +22,13 @@ export default function Hero() {
         <div className="photo">
           <div className="disc" aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="photo.webp" alt="Portrait of Gab in a dark suit and navy tie" />
+          <img src="photo.webp" alt="Portrait of Gab in a dark suit and navy tie" fetchPriority="high" decoding="async" />
           <span className="badge b1"><b className="bi" style={{ background: '#22d3ee' }}>&lt;/&gt;</b><span>Web developer<small>Next.js · React · PHP</small></span></span>
           <span className="badge b2"><b className="bi" style={{ background: '#f472b6' }}>Aa</b><span>Designer<small>UI · brands · Figma</small></span></span>
           <span className="badge b3"><b className="bi" style={{ background: '#34d399' }}>II</b><span>NC II certified<small>TESDA · CSS</small></span></span>
         </div>
         <dl className="facts">{facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       </div>
-      <p className="note">Email, phone, resume link and the two hardware projects are sample content for now.</p>
     </header>
   );
 }
