@@ -155,6 +155,7 @@ function Detail({ i, shot, setShot }: { i: number; shot: number; setShot: (n: nu
 
 /** Every project as a logo (or a plain name when it has none) on a looping strip; picking one brings it to the front. */
 function Marquee({ cur, pick }: { cur: number; pick: (i: number) => void }) {
+  const [paused, setPaused] = useState(false);
   const item = (p: typeof projects[number], i: number, copy: boolean) => (
     <li key={`${copy ? 'c' : 'o'}${i}`} aria-hidden={copy || undefined}>
       <button type="button" tabIndex={copy ? -1 : undefined} className={i === cur ? 'on' : ''} aria-pressed={copy ? undefined : i === cur}
@@ -165,8 +166,13 @@ function Marquee({ cur, pick }: { cur: number; pick: (i: number) => void }) {
     </li>
   );
   return (
-    <div className="mq" role="group" aria-label="All projects">
-      <ul className="mq-run">{projects.map((p, i) => item(p, i, false))}{projects.map((p, i) => item(p, i, true))}</ul>
+    <div className="mq-wrap">
+      <div className={`mq${paused ? ' paused' : ''}`} role="group" aria-label="All projects">
+        <ul className="mq-run">{projects.map((p, i) => item(p, i, false))}{projects.map((p, i) => item(p, i, true))}</ul>
+      </div>
+      <button type="button" className="mq-pause" aria-pressed={paused} aria-label={paused ? 'Play the project strip' : 'Pause the project strip'} onClick={() => setPaused(v => !v)}>
+        {paused ? <svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11l9-5.5z" /></svg> : <svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11" /></svg>}
+      </button>
     </div>
   );
 }
