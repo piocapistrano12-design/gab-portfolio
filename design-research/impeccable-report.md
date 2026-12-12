@@ -24,3 +24,9 @@ Impeccable v4.13.8 (github.com/pbakaus/impeccable). Its engine binary could not 
 
 ## Still needs Gab
 Email, phone, resume file, NC II date and number, POS details, real photos of hardware jobs.
+
+## Follow-up, 12 Dec 2026 evening
+- Theming 3 → 4: every colour in `app/globals.css` now points at a named `--c-*` token (about 60 tokens, near-duplicates merged), components use `var(--c-*)` or `lib/colors.ts`. Only white and black stay literal.
+- Leftover orange from the old Cobalt theme removed (project type label, "Try me" cursor); dead `.tag`, `.copy` and `.o` styles deleted.
+- Bug found while re-checking: the "View full tech stack" arrow rendered huge on the front project card (an old `.slide svg` rule). Fixed.
+- Re-run: axe 0 violations, no overflow or small targets at 390/820/1180/1440, no console errors. **Score 20/20.**

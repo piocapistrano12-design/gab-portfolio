@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Cursor, { ping } from './Cursor';
+import { C } from '@/lib/colors';
 
 type Step = ['cmd' | 'out' | 'bar' | 'big', string];
 const script: Step[] = [
@@ -10,7 +11,7 @@ const script: Step[] = [
   ['cmd', 'next build'], ['out', 'compiling layout · optimizing photo · wiring network…'], ['out', '✓ built in 1.2s'],
   ['cmd', 'next start'], ['out', '➜ ready on gab.portfolio'], ['big', "Hi, I'm Gab."],
 ];
-const crew = [{ n: 'Developer', c: '#f59e0b' }, { n: 'Designer', c: '#f472b6' }, { n: 'Technician', c: '#34d399' }, { n: 'Visitor', c: '#22d3ee' }];
+const crew = [{ n: 'Developer', c: C.amber }, { n: 'Designer', c: C.pink }, { n: 'Technician', c: C.green }, { n: 'Visitor', c: C.cyan }];
 const TARGETS = 'h1,h2,.btn,nav a,.panel,.key,.slide.on,.ctrl button,.cert,.facts div,.badge,.term';
 
 /** Opening sequence: terminal boot, then four cursors drag the cover into place and keep roaming the page. */

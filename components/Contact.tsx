@@ -25,12 +25,12 @@ export default function Contact() {
     <section className="band relative overflow-hidden bg-[radial-gradient(120%_80%_at_50%_0%,#2b3a66_0%,#1a2238_45%,#0d1220_100%)] text-white" id="contact">
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 size-[480px] rounded-full bg-cyan/10 blur-3xl" />
       <div className="wrap relative">
-        <div className="sec-h rv"><h2>Let&apos;s work together</h2><p className="!text-[#c9d4ff]">Need a website, a design, or a computer that works properly? Reach out any time.</p></div>
+        <div className="sec-h rv"><h2>Let&apos;s work together</h2><p className="!text-[var(--c-soft)]">Need a website, a design, or a computer that works properly? Reach out any time.</p></div>
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
           <div className={box}>
             <div className="flex items-center gap-3.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="photo.webp" alt="" className="size-16 rounded-full bg-[#2b3a66] object-cover object-[50%_20%] ring-2 ring-cyan/60" />
+              <img src="photo.webp" alt="" className="size-16 rounded-full bg-[var(--c-night-lift)] object-cover object-[50%_20%] ring-2 ring-cyan/60" />
               <h3 className="text-[22px]">Personal info</h3>
             </div>
             <dl className="m-0">
@@ -44,7 +44,7 @@ export default function Contact() {
                 <dt className="text-sm text-mist">Resume</dt>
                 <dd className="m-0">{RESUME
                   ? <a className="font-semibold text-cyan" href={RESUME} target="_blank" rel="noreferrer">View resume</a>
-                  : <span className="text-[#c9d4ff]">Full work history, education, training and references. Available on request: ask through GitHub and I&apos;ll send a copy.</span>}</dd>
+                  : <span className="text-[var(--c-soft)]">Full work history, education, training and references. Available on request: ask through GitHub and I&apos;ll send a copy.</span>}</dd>
               </div>
               {info.slice(2).map(([t, d]) => <Row key={t} t={t} d={d} />)}
             </dl>
@@ -57,7 +57,7 @@ export default function Contact() {
             </div>
             <ul className="m-0 grid list-none gap-2 p-0">
               {repos.map(r => (
-                <li key={r.n}><a href={r.u} target="_blank" rel="noreferrer" className="flex flex-col rounded-xl border border-white/15 bg-white/[.06] px-3 py-2.5 no-underline transition hover:border-cyan/50 hover:bg-white/[.12]"><b className="font-semibold">{r.n}</b><span className="text-[13px] text-[#c9d4ff]">{r.d}</span></a></li>
+                <li key={r.n}><a href={r.u} target="_blank" rel="noreferrer" className="flex flex-col rounded-xl border border-white/15 bg-white/[.06] px-3 py-2.5 no-underline transition hover:border-cyan/50 hover:bg-white/[.12]"><b className="font-semibold">{r.n}</b><span className="text-[13px] text-[var(--c-soft)]">{r.d}</span></a></li>
               ))}
             </ul>
             <a className="btn mt-auto self-start" href={GH} target="_blank" rel="noreferrer">Open GitHub</a>

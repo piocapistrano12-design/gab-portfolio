@@ -2,15 +2,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { skills, skillInfo } from '@/lib/data';
 import Cursor, { lastInput, motionOK, inView, placeOn, ping } from './Cursor';
+import { C } from '@/lib/colors';
 
 type Group = keyof typeof skills;
 type Kit = 'dev' | 'design' | 'hw' | 'support';
 /** Toolkits shown as filter tabs; each owns one or more key rows. */
 const kits: { k: Kit; title: string; short: string; text: string; color: string; rows: { g: Group; label: string; level?: string; wide?: boolean }[] }[] = [
-  { k: 'dev', title: 'Development', short: 'DEV', color: '#22d3ee', text: 'Responsive, accessible sites and web apps, from landing pages to dynamic back ends.', rows: [{ g: 'dev', label: 'Web development' }] },
-  { k: 'design', title: 'Design', short: 'DES', color: '#f472b6', text: 'Interfaces, layouts and identities that are easy to use and easy to remember.', rows: [{ g: 'design', label: 'UI and brand design' }] },
-  { k: 'hw', title: 'Hardware and networking', short: 'HW', color: '#34d399', text: 'The four core competencies of TESDA Computer Systems Servicing NC II, plus small electronics builds.', rows: [{ g: 'hw', label: 'CSS NC II competencies', wide: true }, { g: 'iot', label: 'Microcontrollers and electronics', level: 'Basic knowledge' }] },
-  { k: 'support', title: 'Assistant and automation', short: 'OPS', color: '#f59e0b', text: 'Keeping a small team or business organised and visible online.', rows: [{ g: 'support', label: 'Admin, automation and teamwork', level: 'Brief knowledge' }] },
+  { k: 'dev', title: 'Development', short: 'DEV', color: C.cyan, text: 'Responsive, accessible sites and web apps, from landing pages to dynamic back ends.', rows: [{ g: 'dev', label: 'Web development' }] },
+  { k: 'design', title: 'Design', short: 'DES', color: C.pink, text: 'Interfaces, layouts and identities that are easy to use and easy to remember.', rows: [{ g: 'design', label: 'UI and brand design' }] },
+  { k: 'hw', title: 'Hardware and networking', short: 'HW', color: C.green, text: 'The four core competencies of TESDA Computer Systems Servicing NC II, plus small electronics builds.', rows: [{ g: 'hw', label: 'CSS NC II competencies', wide: true }, { g: 'iot', label: 'Microcontrollers and electronics', level: 'Basic knowledge' }] },
+  { k: 'support', title: 'Assistant and automation', short: 'OPS', color: C.amber, text: 'Keeping a small team or business organised and visible online.', rows: [{ g: 'support', label: 'Admin, automation and teamwork', level: 'Brief knowledge' }] },
 ];
 const kitOf = (g: Group): Kit => (g === 'iot' ? 'hw' : (g as Kit));
 const count = (k: Kit) => kits.find(x => x.k === k)!.rows.reduce((n, r) => n + skills[r.g].length, 0);
@@ -84,13 +85,13 @@ export default function Skills() {
     <div ref={box} style={{ position: 'relative' }}>
       <div className="sec-h rv"><h2>Skills</h2><p>{total} skills across four toolkits. Pick a toolkit, press a key, or type its first letter on your keyboard.</p></div>
       <div className="kb rv">
-        <div className="kb-lcd" aria-live="polite" style={{ ['--kc' as string]: litKit?.color ?? '#22d3ee' }}>
+        <div className="kb-lcd" aria-live="polite" style={{ ['--kc' as string]: litKit?.color ?? C.cyan }}>
           <span className="kb-tag">{litKit ? litKit.short : 'SYS'}</span>
           {lit ? <><b>{lit.n}</b><span className="kb-info">{skillInfo[lit.n]}</span></> : <><b>Ready</b><span className="kb-info">press any key to see what it means</span></>}
         </div>
         <div className="kb-tabs" role="group" aria-label="Filter skills by toolkit">
           <button type="button" className={`kb-tab${kit === 'all' ? ' on' : ''}`} aria-pressed={kit === 'all'} onClick={() => setKit('all')}>
-            <i style={{ background: 'linear-gradient(135deg,#22d3ee,#f472b6,#34d399,#f59e0b)' }} />All<em>{total}</em>
+            <i style={{ background: 'linear-gradient(135deg,var(--c-cyan),var(--c-pink),var(--c-green),var(--c-amber))' }} />All<em>{total}</em>
           </button>
           {kits.map(x => (
             <button key={x.k} type="button" className={`kb-tab${kit === x.k ? ' on' : ''}`} aria-pressed={kit === x.k} onClick={() => setKit(x.k)} style={{ ['--kc' as string]: x.color }}>
@@ -121,7 +122,7 @@ export default function Skills() {
           ))}
         </div>
       </div>
-      <Cursor ref={hint} name="Try me" color="#ff6a2b" className="demo" />
+      <Cursor ref={hint} name="Try me" color={C.amber} className="demo" />
     </div>
   );
 }

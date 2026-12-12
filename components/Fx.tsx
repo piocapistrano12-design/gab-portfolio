@@ -1,8 +1,9 @@
 'use client';
 import { useEffect } from 'react';
+import { C } from '@/lib/colors';
 
 const TARGETS = '.btn,nav a,.badge,.key,#ctog,.vbtn,.ctrl button,.copy,.pdn button,.repos a';
-const COLORS = ['#22d3ee', '#f472b6', '#34d399', '#f59e0b'];
+const COLORS = [C.cyan, C.pink, C.green, C.amber];
 
 /** Click feedback everywhere: a ripple from the click point, a springy press, and a burst of small balls. */
 export default function Fx() {

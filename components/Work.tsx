@@ -4,6 +4,7 @@ import { projects } from '@/lib/data';
 import { artWithPrefix } from '@/lib/arts';
 import Cursor, { lastInput, motionOK, inView, placeOn } from './Cursor';
 import ProjectPanel from './ProjectPanel';
+import { C } from '@/lib/colors';
 
 const N = projects.length;
 
@@ -112,7 +113,7 @@ export default function Work() {
         <span className="count">{cur + 1} of {N}</span>
         <button type="button" aria-label="Next project" onClick={() => go(cur + 1)}><svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg></button>
       </div>
-      <Cursor ref={hint} name="Drag me" color="#22d3ee" className="demo" />
+      <Cursor ref={hint} name="Drag me" color={C.cyan} className="demo" />
       <ProjectPanel index={open} onClose={() => setOpen(null)} onMove={i => { setOpen(i); go(i); }} />
     </section>
   );

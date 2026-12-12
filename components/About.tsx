@@ -1,11 +1,12 @@
+import { C } from '@/lib/colors';
 const quick: [string, string][] = [['Based in', 'Philippines (UTC+8)'], ['Speaks', 'English, Filipino'], ['Works on', 'Websites, UI, brands, PCs, networks'], ['Open to', 'Freelance, full-time, remote']];
 const steps = [
-  { t: 'Discover', d: 'Learn the goal, the users and the budget.', i: <><circle cx="13" cy="13" r="8" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M19 19l7 7" stroke="#22d3ee" strokeWidth="3" strokeLinecap="round" /></> },
-  { t: 'Design', d: 'Wireframes, then a polished design to approve.', i: <><rect x="3" y="5" width="24" height="20" rx="3" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M3 11h24M10 11v14" stroke="#22d3ee" strokeWidth="2.5" /></> },
-  { t: 'Build', d: 'Clean, responsive code, tested on real devices.', i: <><path d="M11 8l-7 7 7 7M19 8l7 7-7 7" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d="M17 5l-4 20" stroke="#22d3ee" strokeWidth="2.5" strokeLinecap="round" /></> },
-  { t: 'Support', d: 'Launch, hand over and keep it running.', i: <><path d="M20 4a6 6 0 0 0-6 8L5 21l4 4 9-9a6 6 0 0 0 8-6l-4 3-3-3z" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" /><circle cx="8" cy="22" r="1.6" fill="#22d3ee" /></> },
+  { t: 'Discover', d: 'Learn the goal, the users and the budget.', i: <><circle cx="13" cy="13" r="8" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M19 19l7 7" stroke={C.cyan} strokeWidth="3" strokeLinecap="round" /></> },
+  { t: 'Design', d: 'Wireframes, then a polished design to approve.', i: <><rect x="3" y="5" width="24" height="20" rx="3" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M3 11h24M10 11v14" stroke={C.cyan} strokeWidth="2.5" /></> },
+  { t: 'Build', d: 'Clean, responsive code, tested on real devices.', i: <><path d="M11 8l-7 7 7 7M19 8l7 7-7 7" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d="M17 5l-4 20" stroke={C.cyan} strokeWidth="2.5" strokeLinecap="round" /></> },
+  { t: 'Support', d: 'Launch, hand over and keep it running.', i: <><path d="M20 4a6 6 0 0 0-6 8L5 21l4 4 9-9a6 6 0 0 0 8-6l-4 3-3-3z" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" /><circle cx="8" cy="22" r="1.6" fill={C.cyan} /></> },
 ];
-const chips: [string, string, string][] = [['Web developer', '#22d3ee', 'a1'], ['UI designer', '#f472b6', 'a2'], ['CSS NC II technician', '#34d399', 'a3']];
+const chips: [string, string, string][] = [['Web developer', C.cyan, 'a1'], ['UI designer', C.pink, 'a2'], ['CSS NC II technician', C.green, 'a3']];
 
 export default function About() {
   return (
