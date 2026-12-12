@@ -30,3 +30,11 @@ Email, phone, resume file, NC II date and number, POS details, real photos of ha
 - Leftover orange from the old Cobalt theme removed (project type label, "Try me" cursor); dead `.tag`, `.copy` and `.o` styles deleted.
 - Bug found while re-checking: the "View full tech stack" arrow rendered huge on the front project card (an old `.slide svg` rule). Fixed.
 - Re-run: axe 0 violations, no overflow or small targets at 390/820/1180/1440, no console errors. **Score 20/20.**
+
+## Polish pass (2026-12-13, plugin launcher)
+- Fixed: About heading sat flush on the lead paragraph (0px gap). Added a heading margin.
+- Fixed: the About "UI designer" tile touched the ear on phones. Tiles now sit on the suit.
+- Fixed: entrance overshoot easings (skill chips, keycaps, How-I-work dots, intro window, cursor switch knob) changed to exponential ease-out.
+- Kept on purpose: the click press and badge "boing" overshoot (.pop, .badge.pop). This is tactile click feedback gab asked for.
+- Kept on purpose: the grid backdrop (codex-grid-background). gab asked for this background treatment.
+- Checks: axe-core 0 violations; no overflow or small targets at 390, 820, 1180 and 1440; no console errors.
