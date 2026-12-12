@@ -8,10 +8,12 @@ import Contact from '@/components/Contact';
 import Intro from '@/components/Intro';
 import Reveal from '@/components/Reveal';
 import Fx from '@/components/Fx';
+import Backdrop from '@/components/Backdrop';
 
 export default function Home() {
   return (
     <>
+      <Backdrop />
       <Intro />
       <Hero />
       <main>
