@@ -81,17 +81,21 @@ export default function Work() {
   }, [go]);
 
   return (
-    <section className="band work" id="work" ref={sec}>
+    <section className="band work" id="work" ref={sec}
+      onPointerMove={e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--sx', `${e.clientX - r.left}px`); e.currentTarget.style.setProperty('--sy', `${e.clientY - r.top}px`); e.currentTarget.classList.add('lit');
+        e.currentTarget.querySelectorAll<HTMLElement>('.spot').forEach(el => { const b = el.getBoundingClientRect(); el.style.setProperty('--lx', `${e.clientX - b.left}px`); el.style.setProperty('--ly', `${e.clientY - b.top}px`); }); }}
+      onPointerLeave={e => e.currentTarget.classList.remove('lit')}>
       <div className="sec-h rv">
         <h2>Projects I&apos;ve done</h2>
         <p>Drag, swipe or use the arrows. The details of the card in front show below it.</p>
       </div>
+      <Marquee cur={cur} pick={i => go(i)} />
       <div className="track" ref={track} tabIndex={0} aria-label="Project gallery, use left and right arrow keys"
         onPointerDown={e => { if (e.button > 0) return; const s = st.current; s.down = true; s.moved = false; s.sx = e.clientX; s.sp = s.pos; }}
         onKeyDown={e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } }}
         onDragStart={e => e.preventDefault()}>
         {projects.map((p, i) => (
-          <article key={p.t} className={`slide${i === cur ? ' on' : ''}`} ref={el => { if (el) slides.current[i] = el; }}
+          <article key={p.t} className={`slide spot${i === cur ? ' on' : ''}`} ref={el => { if (el) slides.current[i] = el; }}
             onClick={() => { if (st.current.moved) return; if (i !== cur) go(i); }}>
             {p.shots ? <img key={i === cur ? shot : 0} className="shot dm" src={p.shots[i === cur ? Math.min(shot, p.shots.length - 1) : 0]} alt="" loading="lazy" draggable={false} width="1200" height="750" /> : <svg viewBox="0 0 320 200" aria-hidden="true" dangerouslySetInnerHTML={{ __html: artWithPrefix(p.art, `s${i}`) }} />}
             <div className="sb">
@@ -119,7 +123,7 @@ function Detail({ i, shot, setShot }: { i: number; shot: number; setShot: (n: nu
   const note = p.pending ? 'Full details of this system are coming soon.' : p.sample ? "Sample project: it shows the kind of job I do, not a specific client's." : '';
   return (
     <div className="pdet" key={p.t} aria-live="polite">
-      <div className="pdet-main">
+      <div className="pdet-main spot">
         <span className="kind">{p.kind}</span>
         <h3>{p.t}</h3>
         <p className="pdet-d">{p.d}</p>
@@ -133,7 +137,7 @@ function Detail({ i, shot, setShot }: { i: number; shot: number; setShot: (n: nu
         </div>}
         {note && <p className="pdet-note">{note}</p>}
       </div>
-      <div className="pdet-side">
+      <div className="pdet-side spot">
         <h4>What it does</h4>
         <ul className="pdet-f">{p.f.map(x => <li key={x}>{x}</li>)}</ul>
         {p.shots && p.shots.length > 1 && <div className="pdet-thumbs" role="group" aria-label="Pictures of this project">
@@ -145,6 +149,24 @@ function Detail({ i, shot, setShot }: { i: number; shot: number; setShot: (n: nu
         </div>}
         {p.shotNote && <p className="pdet-cap">{p.shotNote}</p>}
       </div>
+    </div>
+  );
+}
+
+/** Every project as a logo (or a plain name when it has none) on a looping strip; picking one brings it to the front. */
+function Marquee({ cur, pick }: { cur: number; pick: (i: number) => void }) {
+  const item = (p: typeof projects[number], i: number, copy: boolean) => (
+    <li key={`${copy ? 'c' : 'o'}${i}`} aria-hidden={copy || undefined}>
+      <button type="button" tabIndex={copy ? -1 : undefined} className={i === cur ? 'on' : ''} aria-pressed={copy ? undefined : i === cur}
+        onClick={() => { pick(i); document.querySelector('#work .track')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
+        {p.logo ? <img src={p.logo} alt="" height="36" loading="lazy" draggable={false} /> : <b className="mq-ic" aria-hidden="true" />}
+        <span>{p.t.split(':')[0]}</span>
+      </button>
+    </li>
+  );
+  return (
+    <div className="mq" role="group" aria-label="All projects">
+      <ul className="mq-run">{projects.map((p, i) => item(p, i, false))}{projects.map((p, i) => item(p, i, true))}</ul>
     </div>
   );
 }

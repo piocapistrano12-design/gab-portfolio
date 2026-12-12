@@ -496,3 +496,36 @@ footer{padding-bottom:84px!important}
 .kb-kit.tilt::after{opacity:1}
 .kb-kit-h{transform:translateZ(18px)}
 .kb-kit.off{transform:perspective(1000px) scale(.98)}
+
+/* Hero tiles sit beside the head and on the suit, never over the face */
+.hero .b1{left:-26%;top:6%;bottom:auto;right:auto}
+.hero .b2{right:-10%;left:auto;top:auto;bottom:23%}
+.hero .b3{left:-6%;right:auto;top:auto;bottom:6%}
+@media(max-width:980px){.hero .b1{left:-36%;top:24%}.hero .b2{right:-42%;bottom:30%}.hero .b3{left:-22%;bottom:6%}}
+@media(max-width:600px){.hero .b1{left:-16%;top:auto;bottom:11%}.hero .b2{right:-16%;bottom:11%}.hero .b3{left:22%;bottom:-9%}}
+
+/* Projects: logo marquee */
+.mq{position:relative;max-width:1240px;margin:0 auto 26px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-run{display:flex;width:max-content;gap:14px;list-style:none;margin:0;padding:6px 0;animation:mq 38s linear infinite}
+.mq:hover .mq-run,.mq:focus-within .mq-run{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 7px))}}
+.mq button{display:flex;align-items:center;gap:12px;height:60px;padding:0 20px;border-radius:14px;border:1px solid var(--c-line-dark);background:color-mix(in srgb,var(--c-panel) 80%,transparent);color:var(--c-haze);font:600 15px var(--font-inter),sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .25s,color .25s,background .25s}
+.mq button:hover,.mq button.on{border-color:var(--c-cyan);color:#fff;background:var(--c-panel)}
+.mq img{height:34px;width:auto;display:block;filter:grayscale(1) brightness(1.6);opacity:.75;transition:filter .3s,opacity .3s}
+.mq button:hover img,.mq button.on img{filter:none;opacity:1}
+.mq-ic{width:12px;height:12px;border-radius:3px;background:var(--c-cyan);flex:none}
+@media(prefers-reduced-motion:reduce){.mq{-webkit-mask-image:none;mask-image:none}.mq-run{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.mq-run li[aria-hidden]{display:none}}
+
+/* Projects: cursor spotlight on the section and a glowing edge on cards near the pointer */
+.work{position:relative;isolation:isolate}
+.work::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(520px circle at var(--sx,50%) var(--sy,50%),color-mix(in srgb,var(--c-cyan) 13%,transparent),transparent 65%),
+  radial-gradient(circle,color-mix(in srgb,var(--c-cyan) 40%,transparent) 1px,transparent 1.6px) 0 0/22px 22px;
+  -webkit-mask-image:radial-gradient(360px circle at var(--sx,50%) var(--sy,50%),#000,transparent 70%);mask-image:radial-gradient(360px circle at var(--sx,50%) var(--sy,50%),#000,transparent 70%)}
+.work.lit::before{opacity:1}
+.pdet .spot{position:relative}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--lx,50%) var(--ly,50%),var(--c-cyan),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.work.lit .spot::before{opacity:1}
+@media(hover:none){.work::before,.spot::before{display:none}}
