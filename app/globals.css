@@ -529,3 +529,7 @@ footer{padding-bottom:84px!important}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .work.lit .spot::before{opacity:1}
 @media(hover:none){.work::before,.spot::before{display:none}}
+
+/* Hero: shorter, smaller intro line */
+.who p{font-size:clamp(15px,1.25vw,17px);max-width:21em;margin:14px 0 24px}
+@media(max-width:860px){.who p{margin-inline:auto}.who{padding-bottom:8px}}

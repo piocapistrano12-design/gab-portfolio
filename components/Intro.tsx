@@ -59,7 +59,7 @@ export default function Intro() {
   useEffect(() => {
     if (phase !== 'build') return;
     const root = document.documentElement, q = (s: string) => document.querySelector<HTMLElement>(s)!;
-    const parts: [HTMLElement, number, number][] = [[q('.hero nav'), 0, -170], [q('.who'), -560, 80], [q('.photo'), 60, 520], [q('.facts'), 560, 80]];
+    const parts: [HTMLElement, number, number][] = [[q('.hero nav'), 0, -170], [q('.who'), -560, 80], [q('.photo'), 60, 520]];
     const ease = 'cubic-bezier(.65,0,.25,1)';
     let over = false;
     const finish = () => {
