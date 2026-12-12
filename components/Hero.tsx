@@ -1,4 +1,5 @@
 import { C } from '@/lib/colors';
+import ParticleMast from './ParticleMast';
 const facts: [string, string][] = [
   ['Builds', 'Websites and web apps'],
   ['Designs', 'Interfaces and brand visuals'],
@@ -14,6 +15,7 @@ export default function Hero() {
         <ul>{links.map(([id, l, sh]) => <li key={id}><a href={`#${id}`} aria-label={sh ? l : undefined}>{sh ? <><span className="full">{l}</span><span className="short" aria-hidden="true">{sh}</span></> : l}</a></li>)}</ul>
       </nav>
       <div className="mast" aria-hidden="true">PORTFOLIO</div>
+      <ParticleMast />
       <div className="wrap cover">
         <div className="who">
           <h1>Gab</h1>

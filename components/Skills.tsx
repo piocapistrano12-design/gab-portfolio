@@ -58,6 +58,30 @@ export default function Skills() {
     return () => window.removeEventListener('keydown', onKey);
   }, [tap]);
 
+  /* 3D tilt: each toolkit card leans toward a fine pointer, with a soft glare where the pointer is. */
+  useEffect(() => {
+    if (!motionOK() || !matchMedia('(hover: hover) and (pointer: fine)').matches || !box.current) return;
+    const kits = [...box.current.querySelectorAll<HTMLElement>('.kb-kit')];
+    const offs = kits.map(el => {
+      let raf = 0;
+      const move = (e: PointerEvent) => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          el.classList.add('tilt');
+          el.style.setProperty('--ry', `${((x - 0.5) * 9).toFixed(2)}deg`);
+          el.style.setProperty('--rx', `${((0.5 - y) * 7).toFixed(2)}deg`);
+          el.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
+          el.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
+        });
+      };
+      const leave = () => { cancelAnimationFrame(raf); el.classList.remove('tilt'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
+      el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave);
+      return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); cancelAnimationFrame(raf); };
+    });
+    return () => offs.forEach(f => f());
+  }, []);
+
   /* "Try me" cursor: when the visitor pauses here, it taps a few keys to show they are pressable. */
   useEffect(() => {
     if (!motionOK()) return;

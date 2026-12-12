@@ -9,6 +9,7 @@ import Intro from '@/components/Intro';
 import Reveal from '@/components/Reveal';
 import Fx from '@/components/Fx';
 import Backdrop from '@/components/Backdrop';
+import DotReveal from '@/components/DotReveal';
 
 export default function Home() {
   return (
@@ -36,6 +37,7 @@ export default function Home() {
       </footer>
       <Reveal />
       <Fx />
+      <DotReveal />
     </>
   );
 }
