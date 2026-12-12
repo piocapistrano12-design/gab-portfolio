@@ -11,6 +11,7 @@ import Fx from '@/components/Fx';
 import Backdrop from '@/components/Backdrop';
 import DotReveal from '@/components/DotReveal';
 import Scramble from '@/components/Scramble';
+import Motion from '@/components/Motion';
 
 export default function Home() {
   return (
@@ -41,6 +42,7 @@ export default function Home() {
       <Fx />
       <DotReveal />
       <Scramble />
+      <Motion />
     </>
   );
 }
