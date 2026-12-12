@@ -174,9 +174,6 @@ nav a:hover{background:rgba(255,255,255,.16)}
 .cu.demo{position:absolute;z-index:5;opacity:0;pointer-events:none;transition:transform var(--t,1s) cubic-bezier(.45,.05,.2,1),opacity .4s}
 .cu.demo.show{opacity:1}
 .cu.demo.grab svg{transform:scale(.85)}
-.plinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.plinks .btn{min-height:44px;font-size:15px}
-.pdr .btn.fill{background:var(--led);border-color:var(--led);color:var(--c-ink)}
 .ghb{color:var(--c-frost)}
 .ghtag{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--c-chip);color:var(--c-haze)}
 .repos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -184,33 +181,6 @@ nav a:hover{background:rgba(255,255,255,.16)}
 .repos a:hover{background:rgba(255,255,255,.16)}
 .repos b{font-weight:600}
 .repos span{font-size:13px;color:var(--c-soft)}
-/* project detail */
-.vbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--cob);color:#fff;font:600 14px var(--font-inter),sans-serif;cursor:pointer}
-.vbtn:hover{background:var(--c-cobalt)}
-#pd{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(5,8,20,.72);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
-#pd.open{opacity:1;visibility:visible}
-.pdw{position:relative;width:min(960px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--c-panel-2);color:var(--c-frost);border:1px solid var(--c-line-dark);border-radius:22px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);transform:translateY(40px) scale(.95);transition:transform .55s cubic-bezier(.22,1,.36,1)}
-#pd.open .pdw{transform:none}
-.pdl{background:var(--c-navy-950);min-height:260px;position:relative}
-.pdl svg{position:absolute;inset:0;width:100%;height:100%}
-.pdr{padding:clamp(20px,3vw,32px)}
-.pdr h3{font-size:clamp(24px,3vw,32px);margin:6px 0 10px}
-.pdr>p{color:var(--c-mist);font-size:15px;margin:0 0 14px}
-.pdr h4{font:600 13px var(--font-inter),sans-serif;color:var(--c-periwinkle);margin:18px 0 8px}
-.role{display:inline-block;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--c-chip);color:var(--c-haze)}
-.sg{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--c-line-dark);align-items:start}
-.sg dt{font-size:13px;color:var(--c-mist);padding-top:4px}
-.sg dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
-.sg span{font-size:13px;padding:4px 10px;border-radius:8px;background:var(--c-chip);color:var(--c-frost);border:1px solid var(--c-navy-220-2);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
-#pd.open .sg span{opacity:1;transform:none}
-.feat{margin:0;padding-left:18px;color:var(--c-haze);font-size:14.5px}
-.feat li{margin:3px 0}
-.pdx{position:absolute;right:12px;top:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,13,24,.75);color:#fff;font-size:22px;cursor:pointer}
-.pdn{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
-.pdn button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--c-line-strong);background:var(--c-panel);color:#fff;font:600 14px var(--font-inter),sans-serif;cursor:pointer}
-.pdn button:hover{background:var(--cob)}
-.sample{font-size:13px;color:var(--c-navy-410);margin-top:14px}
-@media(max-width:760px){.pdw{grid-template-columns:minmax(0,1fr)}.pdl{min-height:200px}.proc{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{grid-template-columns:minmax(0,1fr)}.sg{grid-template-columns:minmax(0,1fr);gap:4px}}
 
 /* training */
 .training{background:var(--pale)}
@@ -326,7 +296,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @keyframes rip{to{transform:scale(1);opacity:0}}
 .spark{position:fixed;z-index:120;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none;animation:spark .6s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes spark{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
-.btn.pop,nav a.pop,.vbtn.pop,.ctrl button.pop,.pdn button.pop,.repos a.pop{animation:press .45s cubic-bezier(.3,1.7,.5,1)}
+.btn.pop,nav a.pop,.ctrl button.pop,.repos a.pop{animation:press .45s cubic-bezier(.3,1.7,.5,1)}
 @keyframes press{0%{transform:scale(1)}35%{transform:scale(.92)}100%{transform:scale(1)}}
 .key.pop span::before{animation:led .5s ease}
 @keyframes led{0%{transform:scale(1)}40%{transform:scale(2.4)}100%{transform:scale(1)}}
@@ -387,13 +357,6 @@ nav .short{display:none}
 .aboutpic::before{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:28px;border:2px solid var(--c-cyan);opacity:.5}
 /* project pictures */
 .slide .shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;pointer-events:none;-webkit-user-drag:none;background:var(--c-navy-70)}
-.pshots{display:flex;flex-direction:column;background:var(--c-navy-70)}
-.pshots .pmain{display:block;width:100%;flex:none;height:auto;aspect-ratio:16/10;object-fit:cover}
-.pcap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;color:var(--c-mist);font-size:13px}
-.pthumbs{display:flex;gap:8px}
-.pthumbs button{width:64px;height:40px;padding:0;border-radius:8px;overflow:hidden;border:2px solid transparent;background:none;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
-.pthumbs button[aria-pressed=true],.pthumbs button:hover{opacity:1;border-color:var(--c-cyan)}
-.pthumbs img{width:100%;height:100%;object-fit:cover;display:block}
 /* page backdrop behind the light sections */
 html{background:var(--bg)}
 body{background:transparent}
@@ -432,8 +395,6 @@ a{text-underline-offset:.18em}
 
 /* authored SVG arrows instead of unicode glyphs */
 .ico{width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
-.vbtn .ico{margin-left:2px;transition:transform .25s cubic-bezier(.16,1,.3,1)}.vbtn:hover .ico{transform:translateX(3px)}
-.pdn button{display:inline-flex;align-items:center;gap:6px}
 .ctrl button{display:inline-grid;place-items:center}
 footer{padding-bottom:84px!important}
 @media(min-width:900px){footer{padding-bottom:22px!important}footer .wrap{padding-right:170px}}
@@ -548,3 +509,11 @@ footer{padding-bottom:84px!important}
 #about h2{margin-bottom:clamp(12px,1.4vw,18px)}
 .aboutpic .a2{top:58%}
 @media(max-width:600px){.aboutpic .a2{top:auto;bottom:24%;right:-2%}.aboutpic .a3{bottom:6%}}
+
+/* Taste pass: visible focus on every control, on light and dark grounds */
+#ctog:focus-visible,.kb-tab:focus-visible,.mq button:focus-visible,.mq-pause:focus-visible,.pdet-thumbs button:focus-visible{outline:3px solid var(--c-night);outline-offset:2px;box-shadow:0 0 0 7px var(--c-cyan)}
+.skiplink{position:fixed;left:12px;top:-60px;z-index:200;padding:12px 18px;border-radius:999px;background:#fff;color:var(--c-ink);font:600 15px var(--font-inter),sans-serif;text-decoration:none;transition:top .2s}
+.skiplink:focus{top:12px}
+/* Taste pass: the fade reveal stays on the brief and skills only; later sections show at rest */
+.js #work .rv,.js #about .rv,.js #training .rv,.js #contact .rv{opacity:1;transition:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

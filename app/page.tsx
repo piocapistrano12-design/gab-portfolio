@@ -14,10 +14,11 @@ import DotReveal from '@/components/DotReveal';
 export default function Home() {
   return (
     <>
+      <a className="skiplink" href="#main">Skip to content</a>
       <Backdrop />
       <Intro />
       <Hero />
-      <main>
+      <main id="main">
         <section className="band" id="skills">
           <div className="wrap">
             <Brief />

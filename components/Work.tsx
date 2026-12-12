@@ -108,7 +108,7 @@ export default function Work() {
       <div className="ctrl">
         <button type="button" aria-label="Previous project" onClick={() => go(cur - 1)}><svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg></button>
         <div className="bar"><i style={{ width: `${((cur + 1) / N) * 100}%` }} /></div>
-        <span className="count">{cur + 1} of {N}</span>
+        <span className="count" aria-live="polite">{cur + 1} of {N}<span className="vh">: {projects[cur].t.split(":")[0]}</span></span>
         <button type="button" aria-label="Next project" onClick={() => go(cur + 1)}><svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg></button>
       </div>
       <Detail i={cur} shot={shot} setShot={setShot} />
@@ -122,7 +122,7 @@ function Detail({ i, shot, setShot }: { i: number; shot: number; setShot: (n: nu
   const p = projects[i];
   const note = p.pending ? 'Full details of this system are coming soon.' : p.sample ? "Sample project: it shows the kind of job I do, not a specific client's." : '';
   return (
-    <div className="pdet" key={p.t} aria-live="polite">
+    <div className="pdet" key={p.t}>
       <div className="pdet-main spot">
         <span className="kind">{p.kind}</span>
         <h3>{p.t}</h3>

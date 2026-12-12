@@ -50,7 +50,6 @@ export default function Skills() {
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || !/^[a-z]$/i.test(e.key) || !box.current) return;
       const r = box.current.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-      if (document.querySelector('#pd.open')) return;
       const l = e.key.toLowerCase(), m = all.filter(([, n]) => n.toLowerCase().startsWith(l)); if (!m.length) return;
       cycle[l] = ((cycle[l] ?? -1) + 1) % m.length; const [g, n] = m[cycle[l]]; setKit(k => (k === 'all' || k === kitOf(g) ? k : 'all')); tap(g, n);
     };
