@@ -10,6 +10,7 @@ import Reveal from '@/components/Reveal';
 import Fx from '@/components/Fx';
 import Backdrop from '@/components/Backdrop';
 import DotReveal from '@/components/DotReveal';
+import Scramble from '@/components/Scramble';
 
 export default function Home() {
   return (
@@ -39,6 +40,7 @@ export default function Home() {
       <Reveal />
       <Fx />
       <DotReveal />
+      <Scramble />
     </>
   );
 }
