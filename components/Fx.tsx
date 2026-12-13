@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import { C } from '@/lib/colors';
 
-const TARGETS = '.btn,nav a,.badge,.key,#ctog,.ctrl button,.copy,.repos a';
+const TARGETS = '.btn,nav a,.badge,.key,#ctog,.ctrl button,.copy,.repos a,.socials a';
 const COLORS = [C.cyan, C.pink, C.green, C.amber];
 
 /** Click feedback everywhere: a ripple from the click point, a springy press, and a burst of small balls. */

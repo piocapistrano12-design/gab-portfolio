@@ -6,6 +6,11 @@ const EMAIL = '';
 const PHONE = '';
 const RESUME = '';
 const GH = 'https://github.com/piocapistrano12-design';
+const SOCIALS = [
+  { n: 'Instagram', h: '@_gottaluvgabo', u: 'https://www.instagram.com/_gottaluvgabo/', d: 'M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z' },
+  { n: 'Facebook', h: 'gab.capistrano.2024', u: 'https://www.facebook.com/gab.capistrano.2024/', d: 'M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1c0 6 4.4 11 10.1 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9V24C19.6 23.1 24 18.1 24 12.1z' },
+  { n: 'LinkedIn', h: 'Pio Capistrano', u: 'https://www.linkedin.com/in/pio-capistrano-73a00b168/', d: 'M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zm1.8 13.1H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z' },
+];
 const info: [string, string][] = [['Name', 'Gabriel Pio M. Capistrano (Gab)'], ['Location', 'Philippines (UTC+8)'], ['Languages', 'English, Filipino']];
 const repos = [
   { n: 'streetwrapping-site', d: 'HTML · Three.js · live on Vercel', u: `${GH}/streetwrapping-site` },
@@ -44,10 +49,18 @@ export default function Contact() {
                 <dt className="text-sm text-mist">Resume</dt>
                 <dd className="m-0">{RESUME
                   ? <a className="font-semibold text-cyan" href={RESUME} target="_blank" rel="noreferrer">View resume</a>
-                  : <span className="text-[var(--c-soft)]">Full work history, education, training and references. Available on request: ask through GitHub and I&apos;ll send a copy.</span>}</dd>
+                  : <span className="text-[var(--c-soft)]">Full work history, education, training and references. Available on request: message me on LinkedIn and I&apos;ll send a copy.</span>}</dd>
               </div>
               {info.slice(2).map(([t, d]) => <Row key={t} t={t} d={d} />)}
             </dl>
+            <ul className="socials m-0 grid list-none gap-2 p-0 sm:grid-cols-3" aria-label="Social media">
+              {SOCIALS.map(s => (
+                <li key={s.n}><a href={s.u} target="_blank" rel="noreferrer" className="flex min-h-12 items-center gap-2.5 rounded-xl border border-white/15 bg-white/[.06] px-3 py-2 no-underline transition hover:border-cyan/50 hover:bg-white/[.12]">
+                  <svg viewBox="0 0 24 24" className="size-5 flex-none" aria-hidden="true"><path fill="currentColor" d={s.d} /></svg>
+                  <span className="min-w-0"><b className="block font-semibold">{s.n}</b><span className="block truncate text-[13px] text-[var(--c-soft)]">{s.h}</span></span>
+                </a></li>
+              ))}
+            </ul>
           </div>
           <div className={box} style={{ ['--d' as string]: '.12s' }}>
             <h3 className="text-[22px]">Work account</h3>
