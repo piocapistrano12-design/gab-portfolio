@@ -39,7 +39,8 @@ export default function Motion() {
       h.classList.add('wsplit');
     });
     root.classList.add('motion-on');
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('win'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    // toggles both ways so headings replay when scrolled back into view
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('win', e.isIntersecting)));
     heads.forEach(h => io.observe(h));
     return () => { removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); io.disconnect(); root.classList.remove('motion-on'); };
   }, []);

@@ -461,9 +461,9 @@ footer{padding-bottom:84px!important}
 /* Hero tiles sit beside the head and on the suit, never over the face */
 .hero .b1{left:-26%;top:6%;bottom:auto;right:auto}
 .hero .b2{right:-10%;left:auto;top:auto;bottom:23%}
-.hero .b3{left:-6%;right:auto;top:auto;bottom:6%}
-@media(max-width:980px){.hero .b1{left:-36%;top:24%}.hero .b2{right:-42%;bottom:30%}.hero .b3{left:-22%;bottom:6%}}
-@media(max-width:600px){.hero .b1{left:-16%;top:auto;bottom:11%}.hero .b2{right:-16%;bottom:11%}.hero .b3{left:22%;bottom:-9%}}
+.hero .b3{left:-6%;right:auto;top:auto;bottom:18%}
+@media(max-width:980px){.hero .b1{left:-36%;top:24%}.hero .b2{right:-42%;bottom:30%}.hero .b3{left:-22%;bottom:18%}}
+@media(max-width:600px){.hero .b1{left:-16%;top:auto;bottom:11%}.hero .b2{right:-16%;bottom:11%}.hero .b3{left:-18%;top:6%;bottom:auto}}
 
 /* Projects: logo marquee */
 .mq{position:relative;max-width:1240px;margin:0 auto 26px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -514,8 +514,8 @@ footer{padding-bottom:84px!important}
 #ctog:focus-visible,.kb-tab:focus-visible,.mq button:focus-visible,.mq-pause:focus-visible,.pdet-thumbs button:focus-visible{outline:3px solid var(--c-night);outline-offset:2px;box-shadow:0 0 0 7px var(--c-cyan)}
 .skiplink{position:fixed;left:12px;top:-70px;z-index:200;padding:14px 18px;min-height:48px;box-sizing:border-box;border-radius:999px;background:#fff;color:var(--c-ink);font:600 15px var(--font-inter),sans-serif;text-decoration:none;transition:top .2s}
 .skiplink:focus{top:12px}
-/* Taste pass: the fade reveal stays on the brief and skills only; later sections show at rest */
-.js #work .rv,.js #about .rv,.js #training .rv,.js #contact .rv{opacity:1;transition:none}
+/* the 3D project stack shows at rest; every other section reveals (gab asked for animation on all) */
+.js #work .rv{opacity:1;transition:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Scramble: glyphs keep the word's width so the nav does not jitter */
 nav a,.acts .btn{font-variant-numeric:tabular-nums}
@@ -528,3 +528,20 @@ nav a,.acts .btn{font-variant-numeric:tabular-nums}
 /* headings rise word by word out of a blur */
 .motion-on .wsplit .w{display:inline-block;opacity:0;filter:blur(6px);translate:0 .35em;transition:opacity .6s cubic-bezier(.16,1,.3,1),filter .6s cubic-bezier(.16,1,.3,1),translate .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i) * 60ms)}
 .motion-on .wsplit.win .w{opacity:1;filter:none;translate:0 0}
+
+/* Reveal: soft blur-in, replays on the way back up */
+.js .rv{filter:blur(6px);scale:.985;transition:opacity .7s cubic-bezier(.16,1,.3,1),filter .7s cubic-bezier(.16,1,.3,1),scale .8s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.js .rv.in{filter:none;scale:1}
+.js #work .rv{filter:none;scale:1}
+/* Training: timeline line draws down, cards slide in from the line, dots pop */
+.js #training .tl::before{transform:scaleY(0);transform-origin:top;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.js #training .tl:has(.rv.in)::before{transform:none}
+.js #training .tl>.rv{translate:-28px 0;transition:opacity .7s cubic-bezier(.16,1,.3,1),filter .7s cubic-bezier(.16,1,.3,1),translate .8s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.js #training .tl>.rv.in{translate:0 0}
+.js #training .tl>.rv::before{scale:0;transition:scale .5s cubic-bezier(.16,1,.3,1) calc(var(--d,0s) + .25s)}
+.js #training .tl>.rv.in::before{scale:1}
+/* soft edges: dark bands fade into the page instead of ending on a hard line */
+.hero{mask-image:linear-gradient(#000 calc(100% - clamp(48px,7vw,110px)),transparent)}
+.work{mask-image:linear-gradient(transparent,#000 clamp(40px,6vw,96px),#000 calc(100% - clamp(40px,6vw,96px)),transparent)}
+#contact{mask-image:linear-gradient(transparent,#000 clamp(40px,6vw,96px))}
+@media(prefers-reduced-motion:reduce){.js .rv,.js #training .tl>.rv{filter:none;scale:1;translate:0 0}.js #training .tl::before{transform:none}.js #training .tl>.rv::before{scale:1}}

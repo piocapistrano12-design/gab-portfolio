@@ -14,7 +14,7 @@ export default function Training() {
     <section className="band" id="training">
       <div className="wrap">
         <div className="sec-h rv"><h2>Certification and training</h2><p>Nationally recognised skills, backed by hands-on assessment.</p></div>
-        <div className="relative mx-auto max-w-[860px] pl-9 before:absolute before:bottom-2 before:left-[10px] before:top-2 before:w-0.5 before:bg-gradient-to-b before:from-cyan before:to-[var(--line)] sm:pl-11 sm:before:left-[14px]">
+        <div className="tl relative mx-auto max-w-[860px] pl-9 before:absolute before:bottom-2 before:left-[10px] before:top-2 before:w-0.5 before:bg-gradient-to-b before:from-cyan before:to-[var(--line)] sm:pl-11 sm:before:left-[14px]">
           {[0, 1, 2, 3].map(n => (
             <div key={n} className="rv relative mb-6 before:absolute before:-left-[33px] before:top-7 before:size-[18px] before:rounded-full before:bg-night before:shadow-[0_0_0_5px_var(--pale),0_0_0_7px_var(--c-cyan)] sm:before:-left-[38px]" style={{ ['--d' as string]: `${n * 0.12}s` }}>
               {n === 0 ? (
