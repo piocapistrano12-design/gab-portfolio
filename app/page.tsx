@@ -12,6 +12,7 @@ import Backdrop from '@/components/Backdrop';
 import DotReveal from '@/components/DotReveal';
 import Scramble from '@/components/Scramble';
 import Motion from '@/components/Motion';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export default function Home() {
   return (
@@ -43,6 +44,7 @@ export default function Home() {
       <DotReveal />
       <Scramble />
       <Motion />
+      <ThemeToggle />
     </>
   );
 }

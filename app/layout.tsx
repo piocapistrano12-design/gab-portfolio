@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#1a2238' };
 
-/* Runs before paint: turns on scroll reveals and the opening animation only when motion is allowed. */
-const boot = `(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if('IntersectionObserver' in window)d.classList.add('js');if(scrollY<innerHeight*.5)d.classList.add('build','intro-on');})()`;
+/* Runs before paint: applies a saved light/dark choice, turns on scroll reveals and the opening animation only when motion is allowed. */
+const boot = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if('IntersectionObserver' in window)d.classList.add('js');if(scrollY<innerHeight*.5)d.classList.add('build','intro-on');})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
