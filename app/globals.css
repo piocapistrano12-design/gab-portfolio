@@ -549,3 +549,30 @@ nav a,.acts .btn{font-variant-numeric:tabular-nums}
 .work{mask-image:linear-gradient(transparent,#000 clamp(40px,6vw,96px),#000 calc(100% - clamp(40px,6vw,96px)),transparent)}
 #contact{mask-image:linear-gradient(transparent,#000 clamp(40px,6vw,96px))}
 @media(prefers-reduced-motion:reduce){.js .rv,.js #training .tl>.rv{filter:none;scale:1;translate:0 0}.js #training .tl::before{transform:none}.js #training .tl>.rv::before{scale:1}}
+
+/* warp grid that follows the pointer (components/WarpGrid.tsx) */
+#warp{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90}
+
+/* ID badge on a lanyard (components/IdBadge.tsx) */
+.idb{margin:0;padding-top:58px;display:flex;justify-content:center;perspective:900px}
+.idb-hang{position:relative;width:min(200px,100%);transform-origin:50% -58px;animation:idsway 6s ease-in-out infinite;cursor:grab}
+.idb-hang.swing{animation:idswing 1.6s cubic-bezier(.3,.6,.3,1),idsway 6s ease-in-out 1.6s infinite}
+@keyframes idsway{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
+@keyframes idswing{0%{rotate:0}15%{rotate:11deg}35%{rotate:-8deg}55%{rotate:5deg}75%{rotate:-2.5deg}100%{rotate:0}}
+.idb-strap{position:absolute;left:50%;bottom:100%;width:22px;height:118px;margin:0 0 -14px -11px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#0e7490,var(--c-cyan) 30%,#67e8f9 50%,var(--c-cyan) 70%,#0e7490);box-shadow:0 2px 6px rgba(0,0,0,.35);overflow:hidden}
+.idb-strap i{position:absolute;left:50%;top:0;writing-mode:vertical-rl;translate:-50% 0;font:700 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:var(--c-navy-ink);font-style:normal;white-space:nowrap;opacity:.75}
+.idb-clip{position:absolute;left:50%;top:-22px;width:16px;height:26px;margin-left:-8px;border-radius:8px 8px 4px 4px;border:3px solid #c9d1e0;border-top-color:#f1f4fa;background:transparent;box-shadow:0 2px 4px rgba(0,0,0,.4);z-index:1}
+.idb-case{--rx:0deg;--ry:0deg;--gx:30%;position:relative;padding:22px 9px 9px;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.45);box-shadow:0 24px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.12);transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.idb-slot{position:absolute;left:50%;top:8px;width:46px;height:8px;margin-left:-23px;border-radius:999px;background:var(--c-abyss);box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.3)}
+.idb-card{border-radius:9px;overflow:hidden;background:var(--c-paper);color:var(--c-navy-ink);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.idb-top{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--c-night);color:#fff;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
+.idb-top span{padding:3px 6px;border-radius:4px;background:var(--c-cyan);color:var(--c-navy-ink)}
+.idb-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 18%;background:linear-gradient(180deg,var(--c-haze),var(--c-frost))}
+.idb-tag{position:relative;margin:-26px 10px 0;padding:0 0 9px;border-radius:7px;background:#fff;text-align:center;box-shadow:0 4px 10px rgba(5,15,70,.25);rotate:-2deg;overflow:hidden}
+.idb-hello{display:block;padding:4px 0 3px;margin-bottom:6px;background:var(--c-cyan);color:var(--c-navy-ink);font:800 11px/1 var(--disp),sans-serif;letter-spacing:.3em}
+.idb-tag strong{display:block;font:700 19px/1.15 var(--disp),sans-serif}
+.idb-tag em{display:block;font:500 13px/1.3 var(--font-inter),sans-serif;font-style:normal;color:var(--c-slate)}
+.idb-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px 10px;font:600 9.5px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--c-slate)}
+.idb-foot i{width:52px;height:22px;flex:none;background:repeating-linear-gradient(90deg,var(--c-navy-ink) 0 2px,transparent 2px 3px,var(--c-navy-ink) 3px 4px,transparent 4px 6px,var(--c-navy-ink) 6px 9px,transparent 9px 10px)}
+.idb-glare{position:absolute;inset:0;border-radius:16px;pointer-events:none;background:linear-gradient(115deg,transparent calc(var(--gx) - 18%),rgba(255,255,255,.28) var(--gx),transparent calc(var(--gx) + 14%));mix-blend-mode:screen;transition:background .35s}
+@media(prefers-reduced-motion:reduce){.idb-hang,.idb-hang.swing{animation:none}.idb-case{transform:none}}
