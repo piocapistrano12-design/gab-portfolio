@@ -18,6 +18,7 @@ const repos = [
   { n: 'speednshine-website', d: 'JavaScript · Three.js · SMS booking · live on Vercel', u: `${GH}/speednshine-website` },
   { n: 'primo-shine-website', d: 'HTML · Three.js · live on Vercel', u: `${GH}/primo-shine-website` },
   { n: 'adam-spa-website', d: 'React · Motion · Vite · live on Vercel', u: `${GH}/adam-spa-website` },
+  { n: 'wtd-website', d: 'Next.js · React · run club site · live on Vercel', u: `${GH}/wtd-website` },
   { n: 'BDRRT', d: 'Python · Flask · disaster relief tracker', u: `${GH}/BDRRT` },
 ];
 const box = 'rv flex flex-col gap-4 rounded-2xl border border-white/15 bg-white/[.06] p-6 transition hover:border-cyan/40 hover:bg-white/[.09]';
