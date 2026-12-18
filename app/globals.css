@@ -550,9 +550,6 @@ nav a,.acts .btn{font-variant-numeric:tabular-nums}
 #contact{mask-image:linear-gradient(transparent,#000 clamp(40px,6vw,96px))}
 @media(prefers-reduced-motion:reduce){.js .rv,.js #training .tl>.rv{filter:none;scale:1;translate:0 0}.js #training .tl::before{transform:none}.js #training .tl>.rv::before{scale:1}}
 
-/* warp grid that follows the pointer (components/WarpGrid.tsx) */
-#warp{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90}
-
 /* ID badge on a lanyard (components/IdBadge.tsx) */
 .idb{margin:0;padding-top:58px;display:flex;justify-content:center;perspective:900px}
 .idb-hang{position:relative;width:min(200px,100%);transform-origin:50% -58px;animation:idsway 6s ease-in-out infinite;cursor:grab}
