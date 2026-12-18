@@ -13,7 +13,6 @@ import DotReveal from '@/components/DotReveal';
 import Scramble from '@/components/Scramble';
 import Motion from '@/components/Motion';
 import ThemeToggle from '@/components/ThemeToggle';
-import WarpGrid from '@/components/WarpGrid';
 
 export default function Home() {
   return (
@@ -46,7 +45,6 @@ export default function Home() {
       <Scramble />
       <Motion />
       <ThemeToggle />
-      <WarpGrid />
     </>
   );
 }
