@@ -301,9 +301,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .key.pop span::before{animation:led .5s ease}
 @keyframes led{0%{transform:scale(1)}40%{transform:scale(2.4)}100%{transform:scale(1)}}
 /* light/dark switch: bottom-left, mirrors the cursor switch */
-#ttog{position:fixed;left:16px;bottom:16px;z-index:61;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px var(--font-inter),sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(5,15,70,.18);transition:transform .2s}
-#ttog:hover{transform:translateY(-2px)}
-#ttog svg{width:20px;height:20px}
+#ttog{position:fixed;left:16px;bottom:16px;z-index:61;display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 8px 20px rgba(5,15,70,.18);transition:transform .2s,border-color .2s}
+#ttog:hover{transform:translateY(-2px);border-color:var(--c-cyan)}
+#ttog svg{width:22px;height:22px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+#ttog:active svg{transform:rotate(-40deg) scale(.85)}
 /* cursor switch */
 #ctog{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:0 16px 0 8px}
 #ctog i{position:relative;width:40px;height:24px;border-radius:999px;background:var(--c-navy-800);transition:background .3s}
@@ -573,3 +574,33 @@ nav a,.acts .btn{font-variant-numeric:tabular-nums}
 .idb-foot i{width:52px;height:22px;flex:none;background:repeating-linear-gradient(90deg,var(--c-navy-ink) 0 2px,transparent 2px 3px,var(--c-navy-ink) 3px 4px,transparent 4px 6px,var(--c-navy-ink) 6px 9px,transparent 9px 10px)}
 .idb-glare{position:absolute;inset:0;border-radius:16px;pointer-events:none;background:linear-gradient(115deg,transparent calc(var(--gx) - 18%),rgba(255,255,255,.28) var(--gx),transparent calc(var(--gx) + 14%));mix-blend-mode:screen;transition:background .35s}
 @media(prefers-reduced-motion:reduce){.idb-hang,.idb-hang.swing{animation:none}.idb-case{transform:none}}
+
+/* ===== light/dark pass 2 (2026-12-20): Work, Contact and footer follow the theme instead of staying dark.
+   Each section re-points the dark-only tokens with light-dark(), so the rules above keep working unchanged. */
+:root{--acc:light-dark(var(--c-night),var(--c-cyan));--cyt:light-dark(#0e7490,var(--c-cyan))}
+.btn.fill{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,var(--c-ink))}
+.work,#contact,footer{
+  --c-panel:light-dark(#fff,#141a33);--c-line-dark:light-dark(#dbe1ef,#262f55);--c-line-strong:light-dark(#c5cde2,#3a4475);
+  --c-frost:light-dark(var(--c-ink),#e8ecff);--c-frost-2:light-dark(var(--c-navy-280),#dfe6ff);
+  --c-haze:light-dark(var(--c-navy-280),#c3cffb);--c-haze-2:light-dark(var(--c-slate),#b9c7ff);--c-soft:light-dark(var(--c-slate),#c9d4ff);
+  --c-mist:light-dark(var(--c-slate),#a3abcc);--c-mist-2:light-dark(var(--c-navy-410),#9aa6c8)}
+.work{background:radial-gradient(90% 70% at 50% 40%,light-dark(color-mix(in srgb,var(--cob) 7%,#fff),color-mix(in srgb,var(--cob) 32%,var(--c-abyss))),light-dark(var(--c-paper),var(--c-abyss)))}
+.slide.on{border-color:light-dark(var(--c-cyan),var(--c-cobalt-edge))}
+.slide::after{background:light-dark(#fff,var(--c-canvas-dark))}
+.slide,.pdet-main,.pdet-side,.mq button{box-shadow:light-dark(0 12px 30px rgba(13,18,32,.07),none)}
+.slide.on{box-shadow:0 34px 80px light-dark(rgba(18,64,224,.16),rgba(18,64,224,.5))}
+.pdet h3,.pdet-side h4,.mq button:hover,.mq button.on,.mq-pause:hover{color:var(--ink)}
+.ctrl button{color:var(--ink)}
+.ctrl button:hover{color:#fff}
+.kind,.pdet-facts dt,#contact .text-cyan{color:var(--cyt)}
+#contact{color:var(--ink);background:radial-gradient(120% 80% at 50% 0%,light-dark(#e6edff,#2b3a66) 0%,light-dark(var(--c-paper),#1a2238) 45%,light-dark(#fff,#0d1220) 100%);
+  --cl:light-dark(#dbe1ef,rgba(255,255,255,.15));--cf:light-dark(#fff,rgba(255,255,255,.06));--cfh:light-dark(var(--c-navy-950),rgba(255,255,255,.12))}
+#contact .rounded-2xl{box-shadow:light-dark(0 16px 36px rgba(13,18,32,.07),none)}
+.idb-case{background:linear-gradient(160deg,light-dark(rgba(26,34,56,.10),rgba(255,255,255,.22)),light-dark(rgba(26,34,56,.03),rgba(255,255,255,.06)));border-color:light-dark(rgba(26,34,56,.18),rgba(255,255,255,.45));box-shadow:0 24px 40px light-dark(rgba(13,18,32,.18),rgba(0,0,0,.45)),inset 0 0 0 1px rgba(255,255,255,.12)}
+footer{background:light-dark(var(--c-navy-950),color-mix(in srgb,var(--cob) 18%,var(--c-abyss)));color:var(--c-mist)}
+/* switch: View Transition circle grows from the button (ThemeToggle.tsx sets --tx/--ty) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:themeIn .55s cubic-bezier(.4,0,.2,1)}
+@keyframes themeIn{from{clip-path:circle(0 at var(--tx,40px) var(--ty,calc(100% - 40px)))}to{clip-path:circle(150vmax at var(--tx,40px) var(--ty,calc(100% - 40px)))}}
+/* white project logos sit on a dark plate in light mode so they stay visible */
+.mq img{box-sizing:content-box;padding:4px 8px;border-radius:8px;background:light-dark(var(--c-night),transparent)}

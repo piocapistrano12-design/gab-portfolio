@@ -16,9 +16,9 @@ export default function Training() {
         <div className="sec-h rv"><h2>Certification and training</h2><p>Nationally recognised skills, backed by hands-on assessment.</p></div>
         <div className="tl relative mx-auto max-w-[860px] pl-9 before:absolute before:bottom-2 before:left-[10px] before:top-2 before:w-0.5 before:bg-gradient-to-b before:from-cyan before:to-[var(--line)] sm:pl-11 sm:before:left-[14px]">
           {[0, 1, 2, 3].map(n => (
-            <div key={n} className="rv relative mb-6 before:absolute before:-left-[33px] before:top-7 before:size-[18px] before:rounded-full before:bg-night before:shadow-[0_0_0_5px_var(--pale),0_0_0_7px_var(--c-cyan)] sm:before:-left-[38px]" style={{ ['--d' as string]: `${n * 0.12}s` }}>
+            <div key={n} className="rv relative mb-6 before:absolute before:-left-[33px] before:top-7 before:size-[18px] before:rounded-full before:bg-[var(--acc)] before:shadow-[0_0_0_5px_var(--pale),0_0_0_7px_var(--c-cyan)] sm:before:-left-[38px]" style={{ ['--d' as string]: `${n * 0.12}s` }}>
               {n === 0 ? (
-                <div className="grid items-center gap-6 rounded-2xl border-2 border-night bg-[var(--card)] p-[clamp(20px,3vw,32px)] shadow-[0_20px_40px_rgba(13,18,32,.08)] sm:grid-cols-[auto_minmax(0,1fr)]">
+                <div className="grid items-center gap-6 rounded-2xl border-2 border-[var(--acc)] bg-[var(--card)] p-[clamp(20px,3vw,32px)] shadow-[0_20px_40px_rgba(13,18,32,.08)] sm:grid-cols-[auto_minmax(0,1fr)]">
                   <svg className="size-20 sm:size-[104px]" viewBox="0 0 120 120" aria-hidden="true"><g>{rays}</g><circle cx="60" cy="60" r="42" fill={C.night} /><circle cx="60" cy="60" r="34" fill="none" stroke="#fff" strokeWidth="2" strokeDasharray="3 4" /><text x="60" y="58" textAnchor="middle" fontWeight="700" fontSize="22" fill="#fff" className="font-display">NC II</text><text x="60" y="76" textAnchor="middle" fontSize="10" fill="#a5f3fc">CSS</text></svg>
                   <div>
                     <h3 className="mb-1 text-[clamp(20px,2.4vw,26px)]">Computer Systems Servicing</h3>
