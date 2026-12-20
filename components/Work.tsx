@@ -132,7 +132,7 @@ function Detail({ i, shot, setShot }: { i: number; shot: number; setShot: (n: nu
           <div><dt>Built with</dt><dd>{p.s.join(', ')}</dd></div>
         </dl>
         {(p.live || p.gh) && <div className="pdet-links">
-          {p.live && <a className="btn fill" href={p.live} target="_blank" rel="noreferrer">{p.sample ? 'Open the concept site' : 'Visit live site'}</a>}
+          {p.live && <a className="btn fill" href={p.live} target="_blank" rel="noreferrer">Visit live site</a>}
           {p.gh && <a className="btn ghb" href={p.gh} target="_blank" rel="noreferrer">View code on GitHub</a>}
         </div>}
         {note && <p className="pdet-note">{note}</p>}
