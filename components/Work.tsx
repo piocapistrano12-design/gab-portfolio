@@ -1,8 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { projects } from '@/lib/data';
-import { artWithPrefix } from '@/lib/arts';
-import Cursor, { lastInput, motionOK, inView, placeOn } from './Cursor';
+import Cursor, { cursorsOff, lastInput, motionOK, inView, placeOn } from './Cursor';
 import { C } from '@/lib/colors';
 
 const N = projects.length;
@@ -59,25 +58,29 @@ export default function Work() {
     return () => { window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp); ro.disconnect(); };
   }, [go, render]);
 
-  /* "Drag me" cursor: when the visitor pauses here, it slides the stack to show it moves. */
+  /* "Drag me" cursor: slides the stack there and back once to show it moves, then stops, so it never changes the project someone is reading. */
   useEffect(() => {
     if (!motionOK()) return;
-    let timer = 0, alive = true, dir = 1;
+    let timer = 0, alive = true, dir = 1, shown = 0;
+    const box = sec.current!;
+    const stop = () => { alive = false; clearTimeout(timer); hint.current?.classList.remove('show', 'grab'); };
+    box.addEventListener('pointerdown', stop); box.addEventListener('keydown', stop);
     const loop = () => {
       if (!alive) return;
-      const c = hint.current!, box = sec.current!;
-      if (!inView(box) || Date.now() - lastInput.t < 3500) { c.classList.remove('show'); timer = window.setTimeout(loop, 1200); return; }
+      if (shown === 2) return stop();
+      const c = hint.current!;
+      if (cursorsOff() || !inView(track.current!) || Date.now() - lastInput.t < 3500) { c.classList.remove('show'); timer = window.setTimeout(loop, 1200); return; }
       const i = Math.round(st.current.pos), el = slides.current[i];
       c.classList.add('show'); placeOn(c, el, box, 0.7, 0.35, 0.8);
       timer = window.setTimeout(() => {
         if (Date.now() - lastInput.t < 3500) return loop();
         if (i + dir < 0 || i + dir > N - 1) dir = -dir;
-        c.classList.add('grab'); placeOn(c, el, box, 0.7 - dir * 0.45, 0.35, 0.85); go(i + dir);
+        c.classList.add('grab'); placeOn(c, el, box, 0.7 - dir * 0.45, 0.35, 0.85); go(i + dir); dir = -dir; shown++;
         timer = window.setTimeout(() => { c.classList.remove('grab'); timer = window.setTimeout(loop, 1400); }, 850);
       }, 850);
     };
     timer = window.setTimeout(loop, 3000);
-    return () => { alive = false; clearTimeout(timer); };
+    return () => { stop(); box.removeEventListener('pointerdown', stop); box.removeEventListener('keydown', stop); };
   }, [go]);
 
   return (
@@ -97,7 +100,7 @@ export default function Work() {
         {projects.map((p, i) => (
           <article key={p.t} className={`slide spot${i === cur ? ' on' : ''}`} ref={el => { if (el) slides.current[i] = el; }}
             onClick={() => { if (st.current.moved) return; if (i !== cur) go(i); }}>
-            {p.shots ? <img key={i === cur ? shot : 0} className="shot dm" src={p.shots[i === cur ? Math.min(shot, p.shots.length - 1) : 0]} alt="" loading="lazy" draggable={false} width="1200" height="750" /> : <svg viewBox="0 0 320 200" aria-hidden="true" dangerouslySetInnerHTML={{ __html: artWithPrefix(p.art, `s${i}`) }} />}
+            <img key={i === cur ? shot : 0} className="shot dm" src={p.shots[i === cur ? Math.min(shot, p.shots.length - 1) : 0]} alt={i === cur ? `${p.t}. ${p.shotNote}` : ''} loading="lazy" draggable={false} width="1200" height="750" />
             <div className="sb">
               <span className="kind">{p.kind}</span>
               <h3>{p.t}</h3>
@@ -120,7 +123,7 @@ export default function Work() {
 /** What the front project is, what Gab did on it and what it does. */
 function Detail({ i, shot, setShot }: { i: number; shot: number; setShot: (n: number) => void }) {
   const p = projects[i];
-  const note = p.pending ? 'Full details of this system are coming soon.' : p.sample ? "Sample project: it shows the kind of job I do, not a specific client's." : '';
+  const note = p.pending ? 'Still in progress. Full details of this system are coming soon.' : p.sample ? "Sample project: it shows the kind of job I can do. It is not a finished client job." : '';
   return (
     <div className="pdet" key={p.t}>
       <div className="pdet-main spot">
@@ -128,7 +131,7 @@ function Detail({ i, shot, setShot }: { i: number; shot: number; setShot: (n: nu
         <h3>{p.t}</h3>
         <p className="pdet-d">{p.d}</p>
         <dl className="pdet-facts">
-          <div><dt>My role</dt><dd>{p.role}</dd></div>
+          <div><dt>{p.sample ? 'What I handle' : 'My role'}</dt><dd>{p.role}</dd></div>
           <div><dt>Built with</dt><dd>{p.s.join(', ')}</dd></div>
         </dl>
         {(p.live || p.gh) && <div className="pdet-links">
@@ -138,16 +141,16 @@ function Detail({ i, shot, setShot }: { i: number; shot: number; setShot: (n: nu
         {note && <p className="pdet-note">{note}</p>}
       </div>
       <div className="pdet-side spot">
-        <h4>What it does</h4>
+        <h4>{p.sample ? 'What the job covers' : 'What it does'}</h4>
         <ul className="pdet-f">{p.f.map(x => <li key={x}>{x}</li>)}</ul>
-        {p.shots && p.shots.length > 1 && <div className="pdet-thumbs" role="group" aria-label="Pictures of this project">
+        {p.shots.length > 1 && <div className="pdet-thumbs" role="group" aria-label="Pictures of this project">
           {p.shots.map((src, n) => (
-            <button key={src} type="button" className={n === shot ? 'on' : ''} aria-pressed={n === shot} aria-label={`Show picture ${n + 1} of ${p.shots!.length}`} onClick={() => setShot(n)}>
+            <button key={src} type="button" className={n === shot ? 'on' : ''} aria-pressed={n === shot} aria-label={`Show picture ${n + 1} of ${p.shots.length}`} onClick={() => setShot(n)}>
               <img src={src} alt="" width="120" height="75" loading="lazy" />
             </button>
           ))}
         </div>}
-        {p.shotNote && <p className="pdet-cap">{p.shotNote}</p>}
+        <p className="pdet-cap">{p.shotNote}</p>
       </div>
     </div>
   );

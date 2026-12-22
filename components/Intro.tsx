@@ -5,16 +5,15 @@ import { C } from '@/lib/colors';
 
 type Step = ['cmd' | 'out' | 'bar' | 'big', string];
 const script: Step[] = [
-  ['cmd', 'git clone gab/portfolio'], ['out', "Cloning into 'portfolio'… done."],
-  ['cmd', 'cd portfolio && npm install'], ['bar', 'installing'], ['out', '✓ added 3 skill sets: development, design, hardware'],
+  ['cmd', 'npm install'], ['bar', 'installing'], ['out', '✓ added 3 skill sets: development, design, hardware'],
   ['cmd', 'tesda verify --cert "CSS NC II"'], ['out', '✓ National Certificate II · Computer Systems Servicing'],
-  ['cmd', 'next build'], ['out', 'compiling layout · optimizing photo · wiring network…'], ['out', '✓ built in 1.2s'],
   ['cmd', 'next start'], ['out', '➜ ready on gab.portfolio'], ['big', "Hi, I'm Gab."],
 ];
 const crew = [{ n: 'Developer', c: C.amber }, { n: 'Designer', c: C.pink }, { n: 'Technician', c: C.green }, { n: 'Visitor', c: C.cyan }];
 const TARGETS = 'h1,h2,.btn,nav a,.panel,.key,.slide.on,.ctrl button,.cert,.facts div,.badge,.term';
 
-/** Opening sequence: terminal boot, then four cursors drag the cover into place and keep roaming the page. */
+/** Opening sequence, about 4 seconds and once per visitor (see the boot script in app/layout.tsx):
+ *  terminal boot, then four cursors drag the cover into place and keep roaming the page. */
 export default function Intro() {
   const [lines, setLines] = useState<{ k: Step[0]; t: string }[]>([]);
   const [phase, setPhase] = useState<'off' | 'term' | 'out' | 'build' | 'roam'>('off');
@@ -25,26 +24,28 @@ export default function Intro() {
   const later = (f: () => void, ms: number) => { timers.current.push(window.setTimeout(f, ms)); };
   const clearAll = () => { timers.current.forEach(clearTimeout); timers.current = []; };
 
+  useEffect(() => { document.documentElement.classList.toggle('nocur', !cursorsOn); }, [cursorsOn]);
+
   /* Phase 1: terminal */
   useEffect(() => {
     const root = document.documentElement;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!root.classList.contains('intro-on')) { setPhase('roam'); return; }
     setPhase('term');
-    let t = 500;
+    let t = 200;
     script.forEach(([k, txt], idx) => {
       if (k === 'cmd') {
         later(() => setLines(l => [...l, { k, t: '' }]), t);
-        for (let c = 1; c <= txt.length; c++) later(() => setLines(l => l.map((x, j) => (j === l.length - 1 ? { k, t: txt.slice(0, c) } : x))), t + c * 32);
-        t += txt.length * 32 + 260;
+        for (let c = 1; c <= txt.length; c++) later(() => setLines(l => l.map((x, j) => (j === l.length - 1 ? { k, t: txt.slice(0, c) } : x))), t + c * 9);
+        t += txt.length * 9 + 90;
       } else if (k === 'bar') {
         later(() => setLines(l => [...l, { k, t: '0' }]), t);
-        for (let i = 1; i <= 20; i++) later(() => setLines(l => l.map((x, j) => (j === l.length - 1 ? { k, t: String(i) } : x))), t + i * 45);
-        t += 1050;
-      } else { later(() => setLines(l => [...l, { k, t: txt }]), t); t += k === 'big' ? 900 : 230; }
+        for (let i = 1; i <= 20; i++) later(() => setLines(l => l.map((x, j) => (j === l.length - 1 ? { k, t: String(i) } : x))), t + i * 20);
+        t += 450;
+      } else { later(() => setLines(l => [...l, { k, t: txt }]), t); t += k === 'big' ? 550 : 110; }
       void idx;
     });
-    later(() => finishTerm(), t + 300);
+    later(() => finishTerm(), t);
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') finishTerm(); };
     window.addEventListener('keydown', esc);
     return () => { clearAll(); window.removeEventListener('keydown', esc); };
@@ -52,7 +53,7 @@ export default function Intro() {
 
   const finishTerm = () => {
     clearAll(); setPhase('out'); document.documentElement.classList.remove('intro-on');
-    later(() => setPhase('build'), 650);
+    later(() => setPhase('build'), 350);
   };
 
   /* Phase 2: cursors drag the hero pieces in, then roam */
@@ -70,21 +71,20 @@ export default function Intro() {
     (window as unknown as { __skipBuild?: () => void }).__skipBuild = finish;
     parts.forEach(([el, dx, dy]) => { el.style.transition = 'none'; el.style.transform = `translate(${dx}px,${dy}px)`; });
     cur.current.forEach((c, i) => { if (c) { c.style.setProperty('--t', '0s'); c.style.transform = `translate(${i % 2 ? innerWidth + 40 : -40}px,${innerHeight * (0.2 + i * 0.2)}px)`; } });
-    later(() => q('.mast').classList.add('grabbed'), 150);
+    later(() => q('.mast').classList.add('grabbed'), 50);
     parts.forEach(([el, dx, dy], i) => {
-      const c = cur.current[i]!, t0 = 350 + i * 420; let g = [0, 0];
+      const c = cur.current[i]!, t0 = 60 + i * 130; let g = [0, 0];
       later(() => {
         const r = el.getBoundingClientRect(); g = [r.left - dx + r.width * 0.5, r.top - dy + Math.min(36, r.height * 0.3)];
-        c.style.setProperty('--t', '.75s'); c.style.transform = `translate(${g[0] + dx}px,${g[1] + dy}px)`;
+        c.style.setProperty('--t', '.35s'); c.style.transform = `translate(${g[0] + dx}px,${g[1] + dy}px)`;
       }, t0);
       later(() => {
-        ping(c); el.classList.add('grabbed'); el.style.transition = `transform 1.1s ${ease},opacity .25s`; el.style.transform = 'translate(0,0)';
-        c.style.transition = `transform 1.1s ${ease}`; c.style.transform = `translate(${g[0]}px,${g[1]}px)`;
-      }, t0 + 800);
-      later(() => { ping(c); c.style.transition = ''; }, t0 + 1950);
+        ping(c); el.classList.add('grabbed'); el.style.transition = `transform .65s ${ease},opacity .2s`; el.style.transform = 'translate(0,0)';
+        c.style.transition = `transform .65s ${ease}`; c.style.transform = `translate(${g[0]}px,${g[1]}px)`;
+      }, t0 + 370);
+      later(() => { ping(c); c.style.transition = ''; }, t0 + 1030);
     });
-    later(() => document.querySelector('.note')?.classList.add('grabbed'), 350 + 3 * 420 + 1900);
-    later(finish, 350 + 3 * 420 + 2300);
+    later(finish, 1400);
     return () => clearAll();
   }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
 

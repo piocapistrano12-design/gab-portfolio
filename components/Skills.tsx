@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { skills, skillInfo } from '@/lib/data';
-import Cursor, { lastInput, motionOK, inView, placeOn, ping } from './Cursor';
+import Cursor, { cursorsOff, lastInput, motionOK, inView, placeOn, ping } from './Cursor';
 import { C } from '@/lib/colors';
 
 type Group = keyof typeof skills;
@@ -38,10 +38,12 @@ export default function Skills() {
   const box = useRef<HTMLDivElement>(null);
   const hint = useRef<HTMLDivElement>(null);
 
-  const press = useCallback((g: Group, name: string) => {
-    setDown(name); setLit({ g, n: name }); clack();
-  }, []);
-  const tap = useCallback((g: Group, name: string) => { press(g, name); window.setTimeout(() => setDown(d => (d === name ? null : d)), 150); }, [press]);
+  const used = useRef(false); // the visitor has pressed a key: the demo stops
+  const [live, setLive] = useState(false);
+  const show = useCallback((g: Group, name: string) => { setDown(name); setLit({ g, n: name }); }, []);
+  const press = useCallback((g: Group, name: string) => { used.current = true; setLive(true); show(g, name); clack(); }, [show]);
+  const release = (name: string) => window.setTimeout(() => setDown(d => (d === name ? null : d)), 150);
+  const tap = useCallback((g: Group, name: string) => { press(g, name); release(name); }, [press]);
 
   /* Type a letter while the skills are on screen to press the matching key. */
   useEffect(() => {
@@ -88,18 +90,19 @@ export default function Skills() {
     const loop = () => {
       if (!alive) return;
       const c = hint.current!, sec = box.current!;
-      if (!inView(sec) || Date.now() - lastInput.t < 3000) { c.classList.remove('show'); timer = window.setTimeout(loop, 1200); return; }
+      if (used.current) { c.classList.remove('show'); return; }
+      if (cursorsOff() || !inView(sec) || Date.now() - lastInput.t < 3000) { c.classList.remove('show'); timer = window.setTimeout(loop, 1200); return; }
       const keys = [...sec.querySelectorAll<HTMLButtonElement>('.krow:not(.off) .key')]; if (!keys.length) { timer = window.setTimeout(loop, 1200); return; }
       ki = (ki + 3 + Math.floor(Math.random() * 4)) % keys.length; const k = keys[ki];
       c.classList.add('show'); placeOn(c, k, sec, 0.55, 0.6);
       timer = window.setTimeout(() => {
         if (Date.now() - lastInput.t < 3000) return loop();
-        ping(c); tap(k.dataset.g as Group, k.dataset.n!); timer = window.setTimeout(loop, 900);
+        ping(c); show(k.dataset.g as Group, k.dataset.n!); release(k.dataset.n!); timer = window.setTimeout(loop, 900);
       }, 950);
     };
     timer = window.setTimeout(loop, 2500);
     return () => { alive = false; clearTimeout(timer); };
-  }, [tap]);
+  }, [show]);
 
   const litKit = lit ? kits.find(x => x.k === kitOf(lit.g))! : null;
   const total = kits.reduce((n, x) => n + count(x.k), 0);
@@ -108,7 +111,7 @@ export default function Skills() {
     <div ref={box} style={{ position: 'relative' }}>
       <div className="sec-h rv"><h2>Skills</h2><p>{total} skills across four toolkits. Pick a toolkit, press a key, or type its first letter on your keyboard.</p></div>
       <div className="kb rv">
-        <div className="kb-lcd" aria-live="polite" style={{ ['--kc' as string]: litKit?.color ?? C.cyan }}>
+        <div className="kb-lcd" aria-live={live ? 'polite' : 'off'} style={{ ['--kc' as string]: litKit?.color ?? C.cyan }}>
           <span className="kb-tag">{litKit ? litKit.short : 'SYS'}</span>
           {lit ? <><b>{lit.n}</b><span className="kb-info">{skillInfo[lit.n]}</span></> : <><b>Ready</b><span className="kb-info">press any key to see what it means</span></>}
         </div>
