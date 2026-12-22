@@ -608,3 +608,5 @@ footer{background:light-dark(var(--c-navy-950),color-mix(in srgb,var(--cob) 18%,
 .who h1 span{display:block;margin-top:10px;font-size:clamp(17px,1.5vw,20px);letter-spacing:0;line-height:1.3;font-weight:600;color:rgba(255,255,255,.8)}
 /* floating buttons: out of the way while reading down on small screens, back on scroll up or keyboard focus */
 @media(max-width:1100px){#ttog,#ctog{transition:translate .3s cubic-bezier(.16,1,.3,1),opacity .2s}.ctl-hide #ttog:not(:focus-visible),.ctl-hide #ctog:not(:focus-visible){translate:0 90px;opacity:0}}
+/* very narrow phones: keep the hero tiles on screen, with the top one above Gab's hair */
+@media(max-width:374px){.hero .b1{left:-16px}.hero .b2{right:-16px}.hero .b3{left:-16px;top:-8%}}
