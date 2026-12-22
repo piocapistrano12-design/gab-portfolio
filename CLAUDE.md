@@ -37,7 +37,7 @@ Rules:
 3. For a visual change, take before and after screenshots on phone (390 px) and desktop (1440 px), in light and dark.
 4. Open a pull request. The Check workflow must pass; Vercel builds a preview. Never skip or loosen a test to get a pass.
 5. Merging to `main` updates https://gab-portfolio-rho.vercel.app. Gab has approved publishing portfolio updates.
-6. The Claude artifact is a separate copy. `design-research/pack.sh` builds the files for it in `out-artifact/`; publishing them is a manual step.
+6. Vercel is the only live copy. The older Claude artifact copy is no longer updated, so do not republish it.
 
 ## Which skill for what
 

@@ -35,6 +35,6 @@ Vercel publishes `main` to https://gab-portfolio-rho.vercel.app and builds a pre
 | Theme tokens and effect styles | `app/globals.css` (Tailwind `@theme` at the top) |
 | Photo, project pictures, logos, certificates | `public/` |
 | Browser tests | `tests/site.spec.ts` |
-| Past audits, render scripts, code map, artifact packing | `design-research/` |
+| Past audits, render scripts, code map, packing script for the retired artifact copy | `design-research/` |
 
 To add a project, add its pictures to `public/projects/` and an entry to `projects` in `lib/data.ts`.
