@@ -25,9 +25,14 @@ Vercel publishes `main` to https://gab-portfolio-rho.vercel.app and builds a pre
 | Preview picture for shared links | `app/opengraph-image.jpg` |
 | Terminal intro, cursor build, roaming cursors | `components/Intro.tsx` |
 | Cover (name, photo, badges), particle headline | `components/Hero.tsx`, `ParticleMast.tsx` |
+| Fixed menu | `components/Nav.tsx` |
+| Scroll scene that takes StreetWrapping apart | `components/Layers.tsx` |
 | Keycap skills, click sound, "Try me" cursor | `components/Skills.tsx` |
-| Logo strip, 3D project stack and details, "Drag me" cursor | `components/Work.tsx` |
-| About, Training | `components/About.tsx`, `Training.tsx` |
+| Logo strip, 3D project stack, "Drag me" cursor | `components/Work.tsx` |
+| Full-screen project page | `components/Case.tsx` |
+| About (words light up on scroll) | `components/About.tsx`, `LitText.tsx` |
+| Certification, certificate sheets | `components/Training.tsx`, `Sheet.tsx` |
+| Shared scroll progress | `lib/scroll.ts` |
 | Email, phone, resume, social links | constants at the top of `components/Contact.tsx` |
 | Lanyard ID badge | `components/IdBadge.tsx` |
 | Light and dark switch | `components/ThemeToggle.tsx`, boot script in `app/layout.tsx` |

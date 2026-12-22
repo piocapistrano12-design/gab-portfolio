@@ -1,33 +1,37 @@
-# Graph Report - gsrc  (2026-12-22)
+# Graph Report - gab-portfolio  (2026-12-22)
 
 ## Corpus Check
-- 22 files · ~10,241 words
+- 27 files · ~12,009 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 101 nodes · 148 edges · 11 communities (9 shown, 2 thin omitted)
+- 118 nodes · 179 edges · 15 communities (10 shown, 5 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
-- Skills.tsx
-- ref_react
 - ref_lib
+- ref_react
+- Skills.tsx
+- Work.tsx
 - Contact.tsx
-- Intro.tsx
 - layout.tsx
-- Hero.tsx
+- Intro.tsx
+- Training.tsx
+- scroll.ts
 - ThemeToggle.tsx
 - data.ts
+- Hero.tsx
+- motionOK
 - colors.ts
 
 ## God Nodes (most connected - your core abstractions)
-1. `Skills()` - 11 edges
-2. `Work()` - 9 edges
+1. `Work()` - 12 edges
+2. `Skills()` - 11 edges
 3. `Cursor` - 7 edges
-4. `IdBadge()` - 6 edges
+4. `motionOK()` - 6 edges
 5. `Intro()` - 6 edges
-6. `motionOK()` - 5 edges
+6. `Contact()` - 5 edges
 7. `cursorsOff()` - 5 edges
 8. `inView()` - 5 edges
 9. `placeOn()` - 5 edges
@@ -36,63 +40,69 @@
 ## Surprising Connections (you probably didn't know these)
 - `Intro()` --calls--> `Cursor`  [EXTRACTED]
   components/Intro.tsx → components/Cursor.tsx
-- `Skills()` --calls--> `ping()`  [EXTRACTED]
-  components/Skills.tsx → components/Cursor.tsx
-- `Contact()` --calls--> `IdBadge()`  [EXTRACTED]
-  components/Contact.tsx → components/IdBadge.tsx
 - `Skills()` --calls--> `Cursor`  [EXTRACTED]
   components/Skills.tsx → components/Cursor.tsx
-- `Work()` --calls--> `Cursor`  [EXTRACTED]
+- `Skills()` --calls--> `motionOK()`  [EXTRACTED]
+  components/Skills.tsx → components/Cursor.tsx
+- `Work()` --calls--> `motionOK()`  [EXTRACTED]
   components/Work.tsx → components/Cursor.tsx
+- `Skills()` --calls--> `cursorsOff()`  [EXTRACTED]
+  components/Skills.tsx → components/Cursor.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (11 total, 2 thin omitted)
+## Communities (15 total, 5 thin omitted)
 
-### Community 0 - "Skills.tsx"
-Cohesion: 0.19
-Nodes (16): Cursor, cursorsOff(), inView(), lastInput, motionOK(), placeOn(), clack(), count() (+8 more)
+### Community 0 - "ref_lib"
+Cohesion: 0.16
+Nodes (8): About(), chips, quick, steps, COLORS, code, parts, LitText()
 
-### Community 1 - "ref_react"
-Cohesion: 0.13
-Nodes (4): Brief(), Line(), lines, Scramble
+### Community 2 - "Skills.tsx"
+Cohesion: 0.23
+Nodes (11): inView(), lastInput, ping(), placeOn(), clack(), count(), Group, Kit (+3 more)
 
-### Community 2 - "ref_lib"
-Cohesion: 0.15
-Nodes (6): chips, quick, steps, COLORS, certs, rays
+### Community 3 - "Work.tsx"
+Cohesion: 0.29
+Nodes (6): Case, noteOf(), Cursor, cursorsOff(), Marquee(), Work()
 
-### Community 3 - "Contact.tsx"
-Cohesion: 0.21
+### Community 4 - "Contact.tsx"
+Cohesion: 0.27
 Nodes (6): Contact(), info, live, Row(), SOCIALS, IdBadge()
-
-### Community 4 - "Intro.tsx"
-Cohesion: 0.31
-Nodes (8): ping(), crew, Intro(), clearAll(), finishTerm(), later(), script, Step
 
 ### Community 5 - "layout.tsx"
 Cohesion: 0.25
 Nodes (4): display, metadata, text, viewport
 
-### Community 6 - "Hero.tsx"
-Cohesion: 0.60
-Nodes (3): Hero(), links, ParticleMast()
+### Community 6 - "Intro.tsx"
+Cohesion: 0.32
+Nodes (7): crew, Intro(), clearAll(), finishTerm(), later(), script, Step
 
-### Community 7 - "ThemeToggle.tsx"
+### Community 7 - "Training.tsx"
+Cohesion: 0.38
+Nodes (4): Sheet(), certs, rays, Training()
+
+### Community 8 - "scroll.ts"
+Cohesion: 0.40
+Nodes (3): clamp(), glide(), ramp()
+
+### Community 9 - "ThemeToggle.tsx"
 Cohesion: 0.50
 Nodes (3): os(), ThemeToggle(), flip()
 
-### Community 8 - "data.ts"
+### Community 10 - "data.ts"
 Cohesion: 0.40
 Nodes (4): Project, projects, skillInfo, skills
 
 ## Knowledge Gaps
-- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Intro()` connect `Intro.tsx` to `Skills.tsx`?**
-  _High betweenness centrality (0.048) - this node is a cross-community bridge._
+- **Why does `Work()` connect `Work.tsx` to `Skills.tsx`, `motionOK`?**
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Should `ref_react` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
+- **Why does `Intro()` connect `Intro.tsx` to `Skills.tsx`, `Work.tsx`?**
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._

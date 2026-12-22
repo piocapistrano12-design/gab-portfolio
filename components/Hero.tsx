@@ -1,20 +1,14 @@
 import { C } from '@/lib/colors';
 import ParticleMast from './ParticleMast';
-const links = [['about', 'About', ''], ['skills', 'Skills', ''], ['work', 'Work', ''], ['training', 'Certification', 'Certs'], ['contact', 'Contact', '']];
 
 export default function Hero() {
   return (
     <header className="hero band" id="top">
-      <nav aria-label="Main">
-        <ul>{links.map(([id, l, sh]) => <li key={id}><a href={`#${id}`}>{sh ? <><span className="full">{l}</span><span className="short">{sh}</span></> : l}</a></li>)}</ul>
-      </nav>
       <div className="mast" aria-hidden="true">PORTFOLIO</div>
       <ParticleMast />
       <div className="wrap cover">
         <div className="who">
           <h1>Gab <span>Gabriel Pio M. Capistrano</span></h1>
-          <p>Web developer and designer who also fixes computers and networks.</p>
-          <div className="acts"><a className="btn fill" href="#work">See my work</a><a className="btn" href="#contact">Hire me</a></div>
         </div>
         <div className="photo">
           <div className="disc" aria-hidden="true" />
@@ -23,6 +17,10 @@ export default function Hero() {
           <span className="badge b1"><b className="bi" style={{ background: C.cyan }}>&lt;/&gt;</b><span>Web developer<small>Next.js · React · PHP</small></span></span>
           <span className="badge b2"><b className="bi" style={{ background: C.pink }}>Aa</b><span>Designer<small>UI · brands · Figma</small></span></span>
           <span className="badge b3"><b className="bi" style={{ background: C.green }}>II</b><span>NC II certified<small>TESDA · CSS</small></span></span>
+        </div>
+        <div className="pitch">
+          <p>Web developer and designer who also fixes computers and networks.</p>
+          <div className="acts"><a className="btn fill" href="#work">See my work</a><a className="btn" href="#contact">Hire me</a></div>
         </div>
       </div>
     </header>

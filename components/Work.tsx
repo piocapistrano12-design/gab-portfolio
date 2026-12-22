@@ -3,6 +3,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { projects } from '@/lib/data';
 import Cursor, { cursorsOff, lastInput, motionOK, inView, placeOn } from './Cursor';
 import { C } from '@/lib/colors';
+import { flushSync } from 'react-dom';
+import Case, { noteOf } from './Case';
 
 const N = projects.length;
 
@@ -14,10 +16,10 @@ export default function Work() {
   const sec = useRef<HTMLElement>(null);
   const st = useRef({ pos: Math.min(1, N - 1), down: false, sx: 0, sp: 0, moved: false, tx: 0, ty: 0 });
   const [cur, setCur] = useState(st.current.pos);
-  const [shot, setShot] = useState(0);
-  useEffect(() => { setShot(0); }, [cur]);
+  const dlg = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
 
-  const step = () => { const w = track.current?.clientWidth ?? 800; return Math.min(w * (w < 600 ? 0.2 : 0.26), 280); };
+  const step = () => { const w = track.current?.clientWidth ?? 800; return Math.min(w * (w < 600 ? 0.2 : 0.3), 420); };
   const render = useCallback(() => {
     const { pos, down, tx, ty } = st.current, s1 = step();
     slides.current.forEach((s, i) => {
@@ -83,27 +85,45 @@ export default function Work() {
     return () => { stop(); box.removeEventListener('pointerdown', stop); box.removeEventListener('keydown', stop); };
   }, [go]);
 
+  /* The front card's picture grows into the full-screen project page, and shrinks back on close. */
+  const morph = (open: boolean) => {
+    const d = dlg.current!, root = document.documentElement;
+    const card = slides.current[cur]?.querySelector<HTMLElement>('.shot'), big = d.querySelector<HTMLElement>('.case-hero');
+    const apply = () => { if (open) { d.showModal(); d.scrollTop = 0; } else { d.close(); opener.current?.focus({ preventScroll: true }); } root.classList.toggle('case-on', open); };
+    const vt = (document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } }).startViewTransition;
+    if (!vt || !motionOK() || !card || !big) return apply();
+    const [from, to] = open ? [card, big] : [big, card];
+    if (!open) d.scrollTop = 0;
+    root.classList.add('vt-case'); from.style.viewTransitionName = 'shot';
+    vt.call(document, () => { from.style.viewTransitionName = ''; apply(); to.style.viewTransitionName = 'shot'; })
+      .finished.finally(() => { to.style.viewTransitionName = ''; root.classList.remove('vt-case'); });
+  };
+  const stepCase = (d: number) => { flushSync(() => go((cur + d + N) % N)); dlg.current!.scrollTop = 0; };
+  const p = projects[cur], note = noteOf(p);
+
   return (
     <section className="band work" id="work" ref={sec}
       onPointerMove={e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--sx', `${e.clientX - r.left}px`); e.currentTarget.style.setProperty('--sy', `${e.clientY - r.top}px`); e.currentTarget.classList.add('lit');
         e.currentTarget.querySelectorAll<HTMLElement>('.spot').forEach(el => { const b = el.getBoundingClientRect(); el.style.setProperty('--lx', `${e.clientX - b.left}px`); el.style.setProperty('--ly', `${e.clientY - b.top}px`); }); }}
       onPointerLeave={e => e.currentTarget.classList.remove('lit')}>
-      <div className="sec-h rv">
+      {/* the section takes on the light of the project in front */}
+      <div className="glowbox" aria-hidden="true">{projects.map((q, i) => Math.abs(i - cur) < 2 && <img key={q.t} src={q.shots[0]} alt="" className={i === cur ? 'on' : ''} />)}</div>
+      <div className="wide-h">
         <h2>Projects I&apos;ve done</h2>
-        <p>Drag, swipe or use the arrows. The details of the card in front show below it.</p>
+        <p>Drag, swipe or use the arrows. Open the front card for the full story.</p>
       </div>
       <Marquee cur={cur} pick={i => go(i)} />
-      <div className="track" ref={track} tabIndex={0} aria-label="Project gallery, use left and right arrow keys"
+      <div className="track" ref={track} tabIndex={0} role="group" aria-label="Project gallery, use left and right arrow keys"
         onPointerDown={e => { if (e.button > 0) return; const s = st.current; s.down = true; s.moved = false; s.sx = e.clientX; s.sp = s.pos; }}
         onKeyDown={e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } }}
         onDragStart={e => e.preventDefault()}>
-        {projects.map((p, i) => (
-          <article key={p.t} className={`slide spot${i === cur ? ' on' : ''}`} ref={el => { if (el) slides.current[i] = el; }}
-            onClick={() => { if (st.current.moved) return; if (i !== cur) go(i); }}>
-            <img key={i === cur ? shot : 0} className="shot dm" src={p.shots[i === cur ? Math.min(shot, p.shots.length - 1) : 0]} alt={i === cur ? `${p.t}. ${p.shotNote}` : ''} loading="lazy" draggable={false} width="1200" height="750" />
+        {projects.map((q, i) => (
+          <article key={q.t} className={`slide spot${i === cur ? ' on' : ''}`} ref={el => { if (el) slides.current[i] = el; }}
+            onClick={() => { if (st.current.moved) return; if (i !== cur) go(i); else morph(true); }}>
+            <img className="shot dm" src={q.shots[0]} alt={i === cur ? `${q.t}. ${q.shotNote}` : ''} loading="lazy" draggable={false} width="1200" height="750" />
             <div className="sb">
-              <span className="kind">{p.kind}</span>
-              <h3>{p.t}</h3>
+              <h3>{q.t}</h3>
+              <span className="kind">{q.kind}</span>
             </div>
           </article>
         ))}
@@ -111,48 +131,22 @@ export default function Work() {
       <div className="ctrl">
         <button type="button" aria-label="Previous project" onClick={() => go(cur - 1)}><svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg></button>
         <div className="bar"><i style={{ width: `${((cur + 1) / N) * 100}%` }} /></div>
-        <span className="count" aria-live="polite">{cur + 1} of {N}<span className="vh">: {projects[cur].t.split(":")[0]}</span></span>
+        <span className="count" aria-live="polite">{cur + 1} of {N}<span className="vh">: {p.t.split(':')[0]}</span></span>
         <button type="button" aria-label="Next project" onClick={() => go(cur + 1)}><svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg></button>
       </div>
-      <Detail i={cur} shot={shot} setShot={setShot} />
+      <div className="gist" key={p.t}>
+        <p>{p.d}</p>
+        <div>
+          {note && <p className="gist-n">{note}</p>}
+          <div className="gist-b">
+            <button type="button" className="btn fill" ref={opener} onClick={() => morph(true)}>Open project</button>
+            {p.live && <a className="btn" href={p.live} target="_blank" rel="noreferrer">Visit live site</a>}
+          </div>
+        </div>
+      </div>
+      <Case ref={dlg} p={p} onClose={() => morph(false)} onStep={stepCase} />
       <Cursor ref={hint} name="Drag me" color={C.cyan} className="demo" />
     </section>
-  );
-}
-
-/** What the front project is, what Gab did on it and what it does. */
-function Detail({ i, shot, setShot }: { i: number; shot: number; setShot: (n: number) => void }) {
-  const p = projects[i];
-  const note = p.pending ? 'Still in progress. Full details of this system are coming soon.' : p.sample ? "Sample project: it shows the kind of job I can do. It is not a finished client job." : '';
-  return (
-    <div className="pdet" key={p.t}>
-      <div className="pdet-main spot">
-        <span className="kind">{p.kind}</span>
-        <h3>{p.t}</h3>
-        <p className="pdet-d">{p.d}</p>
-        <dl className="pdet-facts">
-          <div><dt>{p.sample ? 'What I handle' : 'My role'}</dt><dd>{p.role}</dd></div>
-          <div><dt>Built with</dt><dd>{p.s.join(', ')}</dd></div>
-        </dl>
-        {(p.live || p.gh) && <div className="pdet-links">
-          {p.live && <a className="btn fill" href={p.live} target="_blank" rel="noreferrer">Visit live site</a>}
-          {p.gh && <a className="btn ghb" href={p.gh} target="_blank" rel="noreferrer">View code on GitHub</a>}
-        </div>}
-        {note && <p className="pdet-note">{note}</p>}
-      </div>
-      <div className="pdet-side spot">
-        <h4>{p.sample ? 'What the job covers' : 'What it does'}</h4>
-        <ul className="pdet-f">{p.f.map(x => <li key={x}>{x}</li>)}</ul>
-        {p.shots.length > 1 && <div className="pdet-thumbs" role="group" aria-label="Pictures of this project">
-          {p.shots.map((src, n) => (
-            <button key={src} type="button" className={n === shot ? 'on' : ''} aria-pressed={n === shot} aria-label={`Show picture ${n + 1} of ${p.shots.length}`} onClick={() => setShot(n)}>
-              <img src={src} alt="" width="120" height="75" loading="lazy" />
-            </button>
-          ))}
-        </div>}
-        <p className="pdet-cap">{p.shotNote}</p>
-      </div>
-    </div>
   );
 }
 

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { skills, skillInfo } from '@/lib/data';
 import Cursor, { cursorsOff, lastInput, motionOK, inView, placeOn, ping } from './Cursor';
 import { C } from '@/lib/colors';
+import { clamp, glide, ramp } from '@/lib/scroll';
 
 type Group = keyof typeof skills;
 type Kit = 'dev' | 'design' | 'hw' | 'support';
@@ -38,10 +39,23 @@ export default function Skills() {
   const box = useRef<HTMLDivElement>(null);
   const hint = useRef<HTMLDivElement>(null);
 
+  const rip = useRef<(n: string, c: string) => void>(() => {});
   const used = useRef(false); // the visitor has pressed a key: the demo stops
   const [live, setLive] = useState(false);
-  const show = useCallback((g: Group, name: string) => { setDown(name); setLit({ g, n: name }); }, []);
+  const show = useCallback((g: Group, name: string) => { setDown(name); setLit({ g, n: name }); rip.current(name, kits.find(x => x.k === kitOf(g))!.color); }, []);
   const press = useCallback((g: Group, name: string) => { used.current = true; setLive(true); show(g, name); clack(); }, [show]);
+  /* Backlight: light spreads across the whole board from the pressed key. */
+  const ripple = useCallback((name: string, color: string) => {
+    if (!motionOK() || !box.current) return;
+    const keys = [...box.current.querySelectorAll<HTMLElement>('.key')], from = keys.find(k => k.dataset.n === name)?.getBoundingClientRect();
+    if (!from) return;
+    keys.forEach(k => {
+      const r = k.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - from.left - from.width / 2, r.top - from.top);
+      k.querySelector('.glow')?.animate([{ opacity: 0 }, { opacity: Math.max(0.12, 0.95 - d / 900), offset: 0.3 }, { opacity: 0 }], { duration: 620, delay: d * 0.75, easing: 'ease-out' });
+      k.style.setProperty('--wave', color);
+    });
+  }, []);
+  useEffect(() => { rip.current = ripple; }, [ripple]);
   const release = (name: string) => window.setTimeout(() => setDown(d => (d === name ? null : d)), 150);
   const tap = useCallback((g: Group, name: string) => { press(g, name); release(name); }, [press]);
 
@@ -59,28 +73,14 @@ export default function Skills() {
     return () => window.removeEventListener('keydown', onKey);
   }, [tap]);
 
-  /* 3D tilt: each toolkit card leans toward a fine pointer, with a soft glare where the pointer is. */
+  /* The board lies flat on the desk, then tips up to face the visitor as it scrolls in. */
   useEffect(() => {
-    if (!motionOK() || !matchMedia('(hover: hover) and (pointer: fine)').matches || !box.current) return;
-    const kits = [...box.current.querySelectorAll<HTMLElement>('.kb-kit')];
-    const offs = kits.map(el => {
-      let raf = 0;
-      const move = (e: PointerEvent) => {
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(() => {
-          const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-          el.classList.add('tilt');
-          el.style.setProperty('--ry', `${((x - 0.5) * 9).toFixed(2)}deg`);
-          el.style.setProperty('--rx', `${((0.5 - y) * 7).toFixed(2)}deg`);
-          el.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
-          el.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
-        });
-      };
-      const leave = () => { cancelAnimationFrame(raf); el.classList.remove('tilt'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
-      el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave);
-      return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); cancelAnimationFrame(raf); };
+    const kb = box.current?.querySelector<HTMLElement>('.kb');
+    if (!motionOK() || !kb) return;
+    return glide(box.current!, () => { const r = box.current!.getBoundingClientRect(); return clamp((innerHeight - r.top) / (innerHeight * 0.95)); }, p => {
+      const lie = 1 - ramp(p, 0.15, 1);
+      kb.style.transform = lie > 0.002 ? `perspective(1400px) rotateX(${lie * (innerWidth < 900 ? 24 : 48)}deg) scale(${1 - lie * 0.1})` : 'none';
     });
-    return () => offs.forEach(f => f());
   }, []);
 
   /* "Try me" cursor: when the visitor pauses here, it taps a few keys to show they are pressable. */
@@ -110,7 +110,7 @@ export default function Skills() {
   return (
     <div ref={box} style={{ position: 'relative' }}>
       <div className="sec-h rv"><h2>Skills</h2><p>{total} skills across four toolkits. Pick a toolkit, press a key, or type its first letter on your keyboard.</p></div>
-      <div className="kb rv">
+      <div className="kb">
         <div className="kb-lcd" aria-live={live ? 'polite' : 'off'} style={{ ['--kc' as string]: litKit?.color ?? C.cyan }}>
           <span className="kb-tag">{litKit ? litKit.short : 'SYS'}</span>
           {lit ? <><b>{lit.n}</b><span className="kb-info">{skillInfo[lit.n]}</span></> : <><b>Ready</b><span className="kb-info">press any key to see what it means</span></>}
@@ -138,7 +138,7 @@ export default function Skills() {
                         className={`key${r.wide ? ' wide' : ''}${down === n ? ' down' : ''}${lit?.n === n ? ' lit' : ''}`}
                         onPointerDown={() => press(r.g, n)} onPointerUp={() => setDown(null)} onPointerLeave={() => setDown(d => (d === n ? null : d))}
                         onKeyDown={e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) press(r.g, n); }} onKeyUp={() => setDown(null)}>
-                        <span>{n}</span>
+                        <i className="glow" aria-hidden="true" /><span>{n}</span>
                       </button>
                     ))}
                   </div>

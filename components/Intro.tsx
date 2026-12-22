@@ -10,7 +10,7 @@ const script: Step[] = [
   ['cmd', 'next start'], ['out', '➜ ready on gab.portfolio'], ['big', "Hi, I'm Gab."],
 ];
 const crew = [{ n: 'Developer', c: C.amber }, { n: 'Designer', c: C.pink }, { n: 'Technician', c: C.green }, { n: 'Visitor', c: C.cyan }];
-const TARGETS = 'h1,h2,.btn,nav a,.panel,.key,.slide.on,.ctrl button,.cert,.facts div,.badge,.term';
+const TARGETS = 'h1,h2:not(.vh),.btn,.key,.slide.on,.ctrl button,.badge,.lx-say li.on b,.steps .dot,.nc-seal,.sheet a,.idb-case,.ct-sites a';
 
 /** Opening sequence, about 4 seconds and once per visitor (see the boot script in app/layout.tsx):
  *  terminal boot, then four cursors drag the cover into place and keep roaming the page. */
@@ -60,7 +60,7 @@ export default function Intro() {
   useEffect(() => {
     if (phase !== 'build') return;
     const root = document.documentElement, q = (s: string) => document.querySelector<HTMLElement>(s)!;
-    const parts: [HTMLElement, number, number][] = [[q('.hero nav'), 0, -170], [q('.who'), -560, 80], [q('.photo'), 60, 520]];
+    const parts: [HTMLElement, number, number][] = [[q('.topnav > div'), 0, -170], [q('.who'), -560, 80], [q('.photo'), 60, 520], [q('.pitch'), 520, 80]];
     const ease = 'cubic-bezier(.65,0,.25,1)';
     let over = false;
     const finish = () => {
@@ -100,7 +100,7 @@ export default function Intro() {
     const move = (i: number) => {
       const el = cur.current[i]; if (!on.current || !el) return;
       const t = pick(); let x: number, y: number;
-      if (t) { const r = t.getBoundingClientRect(); x = r.left + r.width * (0.2 + Math.random() * 0.6); y = Math.max(10, r.top) + Math.min(r.height, innerHeight - r.top) * (0.25 + Math.random() * 0.5); }
+      if (t) { const r = t.getBoundingClientRect(); x = r.right - 14 + Math.random() * 10; y = r.bottom - 12 + Math.random() * 8; /* rest on the corner, so the words stay readable */ }
       else { x = Math.random() * innerWidth; y = Math.random() * innerHeight; }
       x = Math.max(8, Math.min(innerWidth - 110, x)); y = Math.max(8, Math.min(innerHeight - 40, y));
       const dur = 0.8 + Math.random() * 0.8; el.style.setProperty('--t', `${dur}s`); el.style.transform = `translate(${x}px,${y}px)`;
