@@ -16,7 +16,7 @@ A personal portfolio for Gabriel Pio M. Capistrano (Gab): web developer, designe
 One person who designs the site, builds it, and sets up the computers and network it runs on. The NC II certificate and the hardware work are what a pure web developer's portfolio cannot claim.
 
 ## Capabilities and Constraints
-- Next.js 16 + Tailwind 4 static export, published as a Claude artifact (assets repacked from `_next` to `assets`).
+- Next.js 16 + Tailwind 4 static export, published by Vercel from `main` at https://gab-portfolio-rho.vercel.app. A hand-published Claude artifact copy also exists.
 - Must keep: terminal boot intro, the four roaming labelled cursors (Developer, Designer, Technician, Visitor) with their on/off switch, keycap skills deck, 3D overlapping project stack.
 - No purple or violet. Midnight #1a2238 with cyan #22d3ee, Sora headings (confirmed by Gab).
 - Never AI-generate Gab's face; use their real photo.
@@ -25,15 +25,16 @@ One person who designs the site, builds it, and sets up the computers and networ
 Name shown as "Gabriel Pio M. Capistrano (Gab)". GitHub: piocapistrano12-design.
 
 ## Evidence on Hand
-- Real projects: StreetWrapping, Speed N Shine Auto Spa, Primo Shine Auto Paint Protection (live sites), BDRRT (Python/Flask). Screenshots in `public/projects/`.
+- Real projects: StreetWrapping, Speed N Shine Auto Spa, Primo Shine Auto Paint Protection, Adam Spa, WTD (live sites), BDRRT (Python/Flask). Screenshots in `public/projects/`.
 - Certificates (PDFs in `public/certs/`): TUP IRTC Industry 4.0 webinar (Jan 11 2022), ICpEP Region 4A leadership training (Oct 1 2022). NC II date and number not yet supplied.
-- Not supplied, do not invent: email, phone, resume file, socials, POS system details. Office network and gaming PC entries are labelled samples with 3D renders.
+- Social links: Instagram, Facebook and LinkedIn, in `components/Contact.tsx`.
+- Not supplied, do not invent: email, phone, resume file, POS system details. Office network and gaming PC entries are labelled samples with 3D renders.
 
 ## Product Principles
 1. Proof over claims: show shipped work and certificates; label anything illustrative.
 2. Screen and machine together: every section should reflect both sides of the skill set.
 3. Fast on a phone first.
-4. Ask before publishing, deleting or sending anything.
+4. Portfolio updates may be published once checks pass. Ask before deleting, paying, signing up or sending anything.
 
 ## Accessibility & Inclusion
 WCAG 2.2 AA: contrast, keyboard access, visible focus, reduced-motion alternatives.

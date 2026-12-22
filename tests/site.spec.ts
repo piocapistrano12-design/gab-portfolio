@@ -1,0 +1,73 @@
+import { test, expect, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+/** Collects console errors, uncaught exceptions and failed files from the site itself. */
+function watchErrors(page: Page) {
+  const errors: string[] = [];
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+  return errors;
+}
+
+/** Scrolls through the page so lazy images and scroll effects run. */
+async function scrollThrough(page: Page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) {
+      scrollTo({ top: y, behavior: 'instant' });
+      await new Promise(r => setTimeout(r, 100));
+    }
+  });
+}
+
+test('opening can be skipped, and the page runs without errors', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/');
+  await expect(page.locator('#intro')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#intro')).toBeHidden();
+  await expect(page.locator('html')).not.toHaveClass(/build|intro-on/, { timeout: 10_000 });
+  await expect(page.locator('h1')).toBeVisible();
+  await scrollThrough(page);
+  expect(errors).toEqual([]);
+});
+
+test('theme follows the system, and a click is remembered', async ({ page, colorScheme }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const other = colorScheme === 'dark' ? 'light' : 'dark';
+  const background = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+  const before = await background();
+  await page.getByRole('button', { name: `Switch to ${other} mode` }).click();
+  await expect.poll(background).not.toBe(before);
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', other);
+});
+
+test.describe('with reduced motion', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await scrollThrough(page);
+  });
+
+  test('no sideways scroll', async ({ page }) => {
+    for (const width of [320, page.viewportSize()!.width]) {
+      await page.setViewportSize({ width, height: 844 });
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(extra, `extra width at ${width}px`).toBeLessThanOrEqual(0);
+    }
+  });
+
+  test('every image loads', async ({ page }) => {
+    // Lazy images in the moving logo strip may never come on screen, so load them all.
+    await page.evaluate(() => { for (const i of document.images) i.loading = 'eager'; });
+    const broken = () => page.evaluate(() => [...document.images].filter(i => !(i.complete && i.naturalWidth)).map(i => i.src));
+    await expect.poll(broken).toEqual([]);
+  });
+
+  test('passes the axe accessibility check', async ({ page }) => {
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map(v => `${v.id} (${v.impact}): ${v.nodes.map(n => n.target).join(', ')}`)).toEqual([]);
+  });
+});
