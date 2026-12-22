@@ -22,7 +22,7 @@ Vercel publishes `main` to https://gab-portfolio-rho.vercel.app and builds a pre
 | What | File |
 |---|---|
 | Projects and skills | `lib/data.ts` |
-| Project illustrations (SVG) | `lib/arts.ts` |
+| Preview picture for shared links | `app/opengraph-image.jpg` |
 | Terminal intro, cursor build, roaming cursors | `components/Intro.tsx` |
 | Cover (name, photo, badges), particle headline | `components/Hero.tsx`, `ParticleMast.tsx` |
 | Keycap skills, click sound, "Try me" cursor | `components/Skills.tsx` |
@@ -37,4 +37,4 @@ Vercel publishes `main` to https://gab-portfolio-rho.vercel.app and builds a pre
 | Browser tests | `tests/site.spec.ts` |
 | Past audits, render scripts, code map, artifact packing | `design-research/` |
 
-To add a project, add an entry to `projects` in `lib/data.ts` and, if you like, a picture in `lib/arts.ts`.
+To add a project, add its pictures to `public/projects/` and an entry to `projects` in `lib/data.ts`.

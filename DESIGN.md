@@ -20,10 +20,10 @@ No purple or violet anywhere.
 Sora 600/700 for display and headings; Inter for body; monospace only for the terminal and the keyboard LCD (real readouts). Body measure kept near 65-75ch.
 
 ## Components
-Hero masthead + disc portrait + floating dark badges; terminal brief; keycap skills deck with LCD and toolkit tabs; logo strip with a cursor spotlight; 3D overlapping project stack, with the front card's details below it (role, tools, features, picture switcher, links); About with a four-step "How I work" rail; certification timeline; contact with a lanyard ID badge.
+Hero masthead + disc portrait + floating dark badges; terminal brief; keycap skills deck with LCD and toolkit tabs; logo strip with a cursor spotlight; 3D overlapping project stack, with the front card's details below it (role, tools, features, picture switcher, links); About with a four-step "How I work" rail; certification timeline; contact with a lanyard ID badge. Below 1100 px the floating buttons hide while scrolling down.
 
 ## Motion
-One authored moment: the terminal boot and cursors assembling the hero. Elsewhere: opacity-only section reveal, the How I work rail drawing itself, slow cyan signals on the backdrop, pointer spotlight on fine pointers. All of it turns off under `prefers-reduced-motion`.
+One authored moment: the terminal boot and cursors assembling the hero, about 4 to 5 seconds, once per visitor and skippable. Elsewhere: opacity-only section reveal, the How I work rail drawing itself, slow cyan signals on the backdrop, pointer spotlight on fine pointers. All of it turns off under `prefers-reduced-motion`.
 
 ## Rules
 No labels above headings, no glass decoration, no fake contact details or invented stats, drawn SVG icons (no unicode arrows), images captioned when illustrative.
