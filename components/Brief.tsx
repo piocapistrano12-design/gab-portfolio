@@ -45,7 +45,7 @@ export default function Brief() {
       <div className="rv">
         <p className="big">I design it, <em>build it</em>, and keep the machines behind it running.</p>
       </div>
-      <div className="term rv" style={{ ['--d' as string]: '.15s' }} ref={term} aria-label="Terminal summary">
+      <div className="term rv" style={{ ['--d' as string]: '.15s' }} ref={term} role="group" aria-label="Terminal summary">
         <div className="dots"><i /><i /><i /></div>
         <div>
           {shown.map(([k, t], i) => <div key={i}><Line kind={k} text={t} /></div>)}

@@ -24,6 +24,8 @@ export default function Intro() {
   const later = (f: () => void, ms: number) => { timers.current.push(window.setTimeout(f, ms)); };
   const clearAll = () => { timers.current.forEach(clearTimeout); timers.current = []; };
 
+  useEffect(() => { document.documentElement.classList.toggle('nocur', !cursorsOn); }, [cursorsOn]);
+
   /* Phase 1: terminal */
   useEffect(() => {
     const root = document.documentElement;

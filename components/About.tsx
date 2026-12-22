@@ -29,7 +29,7 @@ export default function About() {
           <dl className="my-6 grid gap-x-6 gap-y-3 border-y border-[var(--line)] py-4 sm:grid-cols-2">
             {quick.map(([t, d]) => <div key={t}><dt className="text-[13px] text-[var(--mut)]">{t}</dt><dd className="font-semibold">{d}</dd></div>)}
           </dl>
-          <h3 className="mb-4 mt-8 text-lg">How I work</h3>
+          <h3 className="!mb-5 !mt-8 text-lg">How I work</h3>
           <ol className="steps">
             {steps.map(s => (
               <li key={s.t}>

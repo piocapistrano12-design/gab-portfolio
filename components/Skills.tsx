@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { skills, skillInfo } from '@/lib/data';
-import Cursor, { lastInput, motionOK, inView, placeOn, ping } from './Cursor';
+import Cursor, { cursorsOff, lastInput, motionOK, inView, placeOn, ping } from './Cursor';
 import { C } from '@/lib/colors';
 
 type Group = keyof typeof skills;
@@ -91,7 +91,7 @@ export default function Skills() {
       if (!alive) return;
       const c = hint.current!, sec = box.current!;
       if (used.current) { c.classList.remove('show'); return; }
-      if (!inView(sec) || Date.now() - lastInput.t < 3000) { c.classList.remove('show'); timer = window.setTimeout(loop, 1200); return; }
+      if (cursorsOff() || !inView(sec) || Date.now() - lastInput.t < 3000) { c.classList.remove('show'); timer = window.setTimeout(loop, 1200); return; }
       const keys = [...sec.querySelectorAll<HTMLButtonElement>('.krow:not(.off) .key')]; if (!keys.length) { timer = window.setTimeout(loop, 1200); return; }
       ki = (ki + 3 + Math.floor(Math.random() * 4)) % keys.length; const k = keys[ki];
       c.classList.add('show'); placeOn(c, k, sec, 0.55, 0.6);
