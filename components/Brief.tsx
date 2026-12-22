@@ -45,9 +45,11 @@ export default function Brief() {
       <div className="rv">
         <p className="big">I design it, <em>build it</em>, and keep the machines behind it running.</p>
       </div>
-      <div className="term rv" style={{ ['--d' as string]: '.15s' }} ref={term} role="group" aria-label="Terminal summary">
-        <div className="dots"><i /><i /><i /></div>
-        <div>
+      <div className="term rv" style={{ ['--d' as string]: '.15s' }} ref={term}>
+        {/* screen readers get the whole summary at once instead of letters typing in */}
+        <p className="vh">{lines.filter(([k]) => k !== '$').map(([, t]) => t).join('. ')}</p>
+        <div className="dots" aria-hidden="true"><i /><i /><i /></div>
+        <div aria-hidden="true">
           {shown.map(([k, t], i) => <div key={i}><Line kind={k} text={t} /></div>)}
           {typing && <div><Line kind={lines[typing[0]][0]} text={lines[typing[0]][1].slice(0, typing[1])} /><span className="cur" /></div>}
           {!typing && <span className="cur" />}

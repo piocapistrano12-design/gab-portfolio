@@ -456,11 +456,11 @@ footer{padding-bottom:84px!important}
 @keyframes dmsweep{from{--dw:-10%;--dm:.6px}to{--dw:185%;--dm:5px}}
 
 /* Skills: toolkit cards tilt toward the pointer */
-.kb-kit{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}
+/* keep this flat: with preserve-3d, Safari's engine hides the toolkit titles and draws the keys in the wrong place */
+.kb-kit{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .kb-kit.tilt{transition:opacity .45s,transform .12s ease-out,filter .45s;box-shadow:0 24px 50px -20px color-mix(in srgb,var(--kc) 45%,transparent)}
 .kb-kit::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--kc) 16%,transparent),transparent 60%)}
 .kb-kit.tilt::after{opacity:1}
-.kb-kit-h{transform:translateZ(18px)}
 .kb-kit.off{transform:perspective(1000px) scale(.98)}
 
 /* Hero tiles sit beside the head and on the suit, never over the face */
