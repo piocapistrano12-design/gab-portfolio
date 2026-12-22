@@ -1,5 +1,6 @@
 import Hero from '@/components/Hero';
-import Brief from '@/components/Brief';
+import Nav from '@/components/Nav';
+import Layers from '@/components/Layers';
 import Skills from '@/components/Skills';
 import Work from '@/components/Work';
 import About from '@/components/About';
@@ -20,15 +21,16 @@ export default function Home() {
       <a className="skiplink" href="#main">Skip to content</a>
       <Backdrop />
       <Intro />
+      <Nav />
       <Hero />
       <main id="main">
+        <Layers />
+        <Work />
         <section className="band" id="skills">
           <div className="wrap">
-            <Brief />
             <Skills />
           </div>
         </section>
-        <Work />
         <About />
         <Training />
         <Contact />

@@ -22,7 +22,7 @@ export default function Motion() {
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    const heads = [...document.querySelectorAll<HTMLElement>('main h2, .brief .big')];
+    const heads = [...document.querySelectorAll<HTMLElement>('main h2:not(.vh)')];
     heads.forEach(h => {
       let i = 0;
       const walk = (n: Node) => [...n.childNodes].forEach(c => {

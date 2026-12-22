@@ -1,4 +1,5 @@
 import { C } from '@/lib/colors';
+import LitText from './LitText';
 const quick: [string, string][] = [['Based in', 'Philippines (UTC+8)'], ['Speaks', 'English, Filipino'], ['Works on', 'Websites, UI, brands, PCs, networks'], ['Open to', 'Freelance, full-time, remote']];
 const steps = [
   { t: 'Discover', d: 'Learn the goal, the users and the budget.', i: <><circle cx="13" cy="13" r="8" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M19 19l7 7" stroke={C.cyan} strokeWidth="3" strokeLinecap="round" /></> },
@@ -11,25 +12,31 @@ const chips: [string, string, string][] = [['Web developer', C.cyan, 'a1'], ['UI
 export default function About() {
   return (
     <section className="band" id="about">
-      <div className="wrap grid items-center gap-[clamp(28px,5vw,80px)] md:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)]">
-        <div className="rv aboutpic">
-          <div className="frame">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="dm" src="photo.webp" alt="Portrait of Gab" loading="lazy" width="576" height="576" />
+      <div className="wrap">
+        <div className="ab">
+          <div className="rv aboutpic">
+            <div className="frame">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="dm" src="photo.webp" alt="Portrait of Gab" loading="lazy" width="576" height="576" />
+            </div>
+            {chips.map(([t, c, cls]) => (
+              <span key={t} className={`badge ${cls}`}><i className="dot" style={{ background: c }} /><span>{t}</span></span>
+            ))}
           </div>
-          {chips.map(([t, c, cls]) => (
-            <span key={t} className={`badge ${cls}`}><i className="dot" style={{ background: c }} /><span>{t}</span></span>
-          ))}
+          <div>
+            <h2>Hi, I&apos;m Gab.</h2>
+            <LitText className="ab-lead" text="I build for the screen and the machine behind it: a web developer and designer from the Philippines, TESDA-certified in Computer Systems Servicing." />
+            <div className="rv ab-more">
+              <p>That mix means I can take a project from a rough idea to a finished, working product: sketching the layout, designing the look, writing the code, and making sure the computers and network it runs on are set up properly. Clients deal with one person who understands the whole picture.</p>
+              <p>I care about websites that load fast on any phone, interfaces people understand without instructions, and hardware built neatly enough to be easy to fix later. When something breaks, I like finding out why.</p>
+            </div>
+          </div>
         </div>
-        <div className="rv" style={{ ['--d' as string]: '.12s' }}>
-          <h2>Hi, I&apos;m Gab.</h2>
-          <p className="mt-5 text-[clamp(18px,1.8vw,21px)] text-[var(--ink)]">I build for the screen and the machine behind it: a web developer and designer from the Philippines, TESDA-certified in Computer Systems Servicing.</p>
-          <p className="text-[var(--mut)]">That mix means I can take a project from a rough idea to a finished, working product: sketching the layout, designing the look, writing the code, and making sure the computers and network it runs on are set up properly. Clients deal with one person who understands the whole picture.</p>
-          <p className="text-[var(--mut)]">I care about websites that load fast on any phone, interfaces people understand without instructions, and hardware built neatly enough to be easy to fix later. When something breaks, I like finding out why.</p>
-          <dl className="my-6 grid gap-x-6 gap-y-3 border-y border-[var(--line)] py-4 sm:grid-cols-2">
-            {quick.map(([t, d]) => <div key={t}><dt className="text-[13px] text-[var(--mut)]">{t}</dt><dd className="font-semibold">{d}</dd></div>)}
-          </dl>
-          <h3 className="!mb-5 !mt-8 text-lg">How I work</h3>
+        <dl className="rv ab-quick">
+          {quick.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+        </dl>
+        <div className="rv ab-how">
+          <h3>How I work</h3>
           <ol className="steps">
             {steps.map(s => (
               <li key={s.t}>
@@ -39,7 +46,6 @@ export default function About() {
               </li>
             ))}
           </ol>
-          <div className="mt-6 flex flex-wrap gap-3"><a className="btn fill" href="#contact">Work with me</a><a className="btn" href="#work">See projects</a></div>
         </div>
       </div>
     </section>

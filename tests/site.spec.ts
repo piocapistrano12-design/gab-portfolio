@@ -29,6 +29,8 @@ test('opening can be skipped, and the page runs without errors', async ({ page }
   await expect(page.locator('html')).not.toHaveClass(/build|intro-on/, { timeout: 10_000 });
   await expect(page.locator('h1')).toBeVisible();
   await scrollThrough(page);
+  const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(extra, 'sideways scroll with motion on').toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });
 
@@ -64,6 +66,21 @@ test.describe('with reduced motion', () => {
     await page.evaluate(() => { for (const i of document.images) i.loading = 'eager'; });
     const broken = () => page.evaluate(() => [...document.images].filter(i => !(i.complete && i.naturalWidth)).map(i => i.src));
     await expect.poll(broken).toEqual([]);
+  });
+
+  test('a project opens, steps, closes, and gives focus back', async ({ page }) => {
+    const open = page.getByRole('button', { name: 'Open project' });
+    await open.click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    const first = await dialog.getByRole('heading', { level: 2 }).textContent();
+    await dialog.getByRole('button', { name: 'Next project' }).click();
+    await expect(dialog.getByRole('heading', { level: 2 })).not.toHaveText(first!);
+    const { violations } = await new AxeBuilder({ page }).include('dialog[open]').analyze();
+    expect(violations.map(v => v.id)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(open).toBeFocused();
   });
 
   test('passes the axe accessibility check', async ({ page }) => {
