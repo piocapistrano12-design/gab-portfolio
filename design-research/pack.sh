@@ -1,7 +1,11 @@
 #!/bin/bash
-# Build the Next.js export and repack it for the artifact host (no leading-underscore paths)
-set -e
-cd /tmp/pnb && NEXT_TELEMETRY_DISABLED=1 npx next build >/tmp/pnb-build.log 2>&1 || { tail -30 /tmp/pnb-build.log; exit 1; }
-rm -rf /tmp/pnart && mkdir /tmp/pnart && cd /tmp/pnb/out && cp -r index.html *.webp certs projects logos /tmp/pnart/ && cp -r _next /tmp/pnart/assets
-cd /tmp/pnart && grep -rl '/_next/' . | while read f; do sed -i 's#/_next/#./assets/#g' "$f"; done
-echo packed; grep -rc '"/photo' index.html || true
+# Build the site and repack it into ./out-artifact for the Claude artifact host, which refuses paths that start with an underscore.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+NEXT_TELEMETRY_DISABLED=1 npm run build
+rm -rf out-artifact
+mkdir out-artifact
+cp -r out/index.html out/*.webp out/certs out/projects out/logos out-artifact/
+cp -r out/_next out-artifact/assets
+grep -rl '/_next/' out-artifact | while read -r f; do perl -pi -e 's#/_next/#./assets/#g' "$f"; done
+echo "Packed into out-artifact/"
