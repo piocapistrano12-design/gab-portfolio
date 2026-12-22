@@ -16,7 +16,7 @@ A personal portfolio for Gabriel Pio M. Capistrano (Gab): web developer, designe
 One person who designs the site, builds it, and sets up the computers and network it runs on. The NC II certificate and the hardware work are what a pure web developer's portfolio cannot claim.
 
 ## Capabilities and Constraints
-- Next.js 16 + Tailwind 4 static export, published by Vercel from `main` at https://gab-portfolio-rho.vercel.app. A hand-published Claude artifact copy also exists.
+- Next.js 16 + Tailwind 4 static export, published by Vercel from `main` at https://gab-portfolio-rho.vercel.app. This is the only live copy; the older Claude artifact copy is no longer updated.
 - Must keep: terminal boot intro, the four roaming labelled cursors (Developer, Designer, Technician, Visitor) with their on/off switch, keycap skills deck, 3D overlapping project stack.
 - No purple or violet. Midnight #1a2238 with cyan #22d3ee, Sora headings (confirmed by Gab).
 - Never AI-generate Gab's face; use their real photo.
