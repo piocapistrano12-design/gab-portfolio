@@ -9,24 +9,32 @@ Midnight (#1a2238) and cyan (#22d3ee) theme, Sora headings, Inter body text.
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # static site in ./out
+npm test         # browser tests on ./out: phone and desktop, light and dark
 ```
 
+The tests need Chromium once: `npx playwright install chromium`. GitHub runs the same build and tests on every pull request.
+
 `next.config.mjs` uses `output: 'export'`, so `out/` can go on Vercel, Netlify or GitHub Pages as is.
-On Vercel, just import the repo: it detects Next.js.
+Vercel publishes `main` to https://gab-portfolio-rho.vercel.app and builds a preview for each pull request.
 
 ## Where things live
 
 | What | File |
 |---|---|
-| Projects, tech stacks, skills | `lib/data.ts` |
+| Projects and skills | `lib/data.ts` |
 | Project illustrations (SVG) | `lib/arts.ts` |
 | Terminal intro, cursor build, roaming cursors | `components/Intro.tsx` |
-| Cover (name, photo, facts) | `components/Hero.tsx` |
+| Cover (name, photo, badges), particle headline | `components/Hero.tsx`, `ParticleMast.tsx` |
 | Keycap skills, click sound, "Try me" cursor | `components/Skills.tsx` |
-| 3D project stack, "Drag me" cursor | `components/Work.tsx` |
-| Full tech stack panel | `components/ProjectPanel.tsx` |
-| About, Training, Contact | `components/About.tsx`, `Training.tsx`, `Contact.tsx` |
+| Logo strip, 3D project stack and details, "Drag me" cursor | `components/Work.tsx` |
+| About, Training | `components/About.tsx`, `Training.tsx` |
+| Email, phone, resume, social links | constants at the top of `components/Contact.tsx` |
+| Lanyard ID badge | `components/IdBadge.tsx` |
+| Light and dark switch | `components/ThemeToggle.tsx`, boot script in `app/layout.tsx` |
+| Page order | `app/page.tsx` |
 | Theme tokens and effect styles | `app/globals.css` (Tailwind `@theme` at the top) |
-| Photo | `public/photo.webp` |
+| Photo, project pictures, logos, certificates | `public/` |
+| Browser tests | `tests/site.spec.ts` |
+| Past audits, render scripts, code map, artifact packing | `design-research/` |
 
 To add a project, add an entry to `projects` in `lib/data.ts` and, if you like, a picture in `lib/arts.ts`.
