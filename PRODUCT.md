@@ -25,7 +25,7 @@ One person who designs the site, builds it, and sets up the computers and networ
 Name shown as "Gabriel Pio M. Capistrano (Gab)". GitHub: piocapistrano12-design.
 
 ## Evidence on Hand
-- Real projects: StreetWrapping, Speed N Shine Auto Spa, Primo Shine Auto Paint Protection, Adam Spa (live sites), WTD (live fan-made concept, not the official WTD site), BDRRT (Python/Flask). Screenshots in `public/projects/`.
+- Real projects: StreetWrapping, Speed N Shine Auto Spa, Primo Shine Auto Paint Protection, Adam Spa, Axl Rose Cafe (live sites), WTD (live fan-made concept, not the official WTD site), BDRRT (Python/Flask), CyberPath (Windows and macOS app, public repo). Screenshots in `public/projects/`.
 - Certificates (PDFs in `public/certs/`): TUP IRTC Industry 4.0 webinar (Jan 11 2022), ICpEP Region 4A leadership training (Oct 1 2022). NC II date and number not yet supplied.
 - Social links: Instagram, Facebook and LinkedIn, in `components/Contact.tsx`.
 - Not supplied, do not invent: email, phone, resume file, POS system details. Office network and gaming PC entries are labelled samples with 3D renders.
