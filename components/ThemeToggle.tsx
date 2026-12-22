@@ -14,6 +14,18 @@ export default function ThemeToggle() {
     const mq = os(); mq.addEventListener('change', follow);
     return () => mq.removeEventListener('change', follow);
   }, []);
+  /* Small screens: the floating buttons step aside while scrolling down and come back on scroll up (.ctl-hide in globals.css). */
+  useEffect(() => {
+    let last = scrollY;
+    const onScroll = () => {
+      const y = scrollY;
+      if (Math.abs(y - last) < 8) return;
+      document.documentElement.classList.toggle('ctl-hide', y > last && y > 40);
+      last = y;
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
+  }, []);
   if (dark === null) return null;
   const flip = (e: React.MouseEvent<HTMLButtonElement>) => {
     const next = dark ? 'light' : 'dark', d = document.documentElement;

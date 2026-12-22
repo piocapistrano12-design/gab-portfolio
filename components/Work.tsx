@@ -1,8 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { projects } from '@/lib/data';
-import { artWithPrefix } from '@/lib/arts';
-import Cursor, { lastInput, motionOK, inView, placeOn } from './Cursor';
+import Cursor, { cursorsOff, lastInput, motionOK, inView, placeOn } from './Cursor';
 import { C } from '@/lib/colors';
 
 const N = projects.length;
@@ -70,7 +69,7 @@ export default function Work() {
       if (!alive) return;
       if (shown === 2) return stop();
       const c = hint.current!;
-      if (!inView(track.current!) || Date.now() - lastInput.t < 3500) { c.classList.remove('show'); timer = window.setTimeout(loop, 1200); return; }
+      if (cursorsOff() || !inView(track.current!) || Date.now() - lastInput.t < 3500) { c.classList.remove('show'); timer = window.setTimeout(loop, 1200); return; }
       const i = Math.round(st.current.pos), el = slides.current[i];
       c.classList.add('show'); placeOn(c, el, box, 0.7, 0.35, 0.8);
       timer = window.setTimeout(() => {
@@ -101,7 +100,7 @@ export default function Work() {
         {projects.map((p, i) => (
           <article key={p.t} className={`slide spot${i === cur ? ' on' : ''}`} ref={el => { if (el) slides.current[i] = el; }}
             onClick={() => { if (st.current.moved) return; if (i !== cur) go(i); }}>
-            {p.shots ? <img key={i === cur ? shot : 0} className="shot dm" src={p.shots[i === cur ? Math.min(shot, p.shots.length - 1) : 0]} alt="" loading="lazy" draggable={false} width="1200" height="750" /> : <svg viewBox="0 0 320 200" aria-hidden="true" dangerouslySetInnerHTML={{ __html: artWithPrefix(p.art, `s${i}`) }} />}
+            <img key={i === cur ? shot : 0} className="shot dm" src={p.shots[i === cur ? Math.min(shot, p.shots.length - 1) : 0]} alt={i === cur ? `${p.t}. ${p.shotNote}` : ''} loading="lazy" draggable={false} width="1200" height="750" />
             <div className="sb">
               <span className="kind">{p.kind}</span>
               <h3>{p.t}</h3>
@@ -144,14 +143,14 @@ function Detail({ i, shot, setShot }: { i: number; shot: number; setShot: (n: nu
       <div className="pdet-side spot">
         <h4>{p.sample ? 'What the job covers' : 'What it does'}</h4>
         <ul className="pdet-f">{p.f.map(x => <li key={x}>{x}</li>)}</ul>
-        {p.shots && p.shots.length > 1 && <div className="pdet-thumbs" role="group" aria-label="Pictures of this project">
+        {p.shots.length > 1 && <div className="pdet-thumbs" role="group" aria-label="Pictures of this project">
           {p.shots.map((src, n) => (
-            <button key={src} type="button" className={n === shot ? 'on' : ''} aria-pressed={n === shot} aria-label={`Show picture ${n + 1} of ${p.shots!.length}`} onClick={() => setShot(n)}>
+            <button key={src} type="button" className={n === shot ? 'on' : ''} aria-pressed={n === shot} aria-label={`Show picture ${n + 1} of ${p.shots.length}`} onClick={() => setShot(n)}>
               <img src={src} alt="" width="120" height="75" loading="lazy" />
             </button>
           ))}
         </div>}
-        {p.shotNote && <p className="pdet-cap">{p.shotNote}</p>}
+        <p className="pdet-cap">{p.shotNote}</p>
       </div>
     </div>
   );

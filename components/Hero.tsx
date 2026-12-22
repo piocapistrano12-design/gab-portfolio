@@ -1,18 +1,18 @@
 import { C } from '@/lib/colors';
 import ParticleMast from './ParticleMast';
-const links = [['about', 'About', ''], ['skills', 'Skills', ''], ['work', 'Work', ''], ['training', 'Certification', 'Cert.'], ['contact', 'Contact', '']];
+const links = [['about', 'About', ''], ['skills', 'Skills', ''], ['work', 'Work', ''], ['training', 'Certification', 'Certs'], ['contact', 'Contact', '']];
 
 export default function Hero() {
   return (
     <header className="hero band" id="top">
       <nav aria-label="Main">
-        <ul>{links.map(([id, l, sh]) => <li key={id}><a href={`#${id}`} aria-label={sh ? l : undefined}>{sh ? <><span className="full">{l}</span><span className="short" aria-hidden="true">{sh}</span></> : l}</a></li>)}</ul>
+        <ul>{links.map(([id, l, sh]) => <li key={id}><a href={`#${id}`}>{sh ? <><span className="full">{l}</span><span className="short">{sh}</span></> : l}</a></li>)}</ul>
       </nav>
       <div className="mast" aria-hidden="true">PORTFOLIO</div>
       <ParticleMast />
       <div className="wrap cover">
         <div className="who">
-          <h1>Gab</h1>
+          <h1>Gab <span>Gabriel Pio M. Capistrano</span></h1>
           <p>Web developer and designer who also fixes computers and networks.</p>
           <div className="acts"><a className="btn fill" href="#work">See my work</a><a className="btn" href="#contact">Hire me</a></div>
         </div>
