@@ -39,6 +39,9 @@ export default function Skills() {
   const box = useRef<HTMLDivElement>(null);
   const hint = useRef<HTMLDivElement>(null);
 
+  /* On a phone the whole board is several screens long: start on one toolkit, the tabs hold the rest. */
+  useEffect(() => { if (matchMedia('(max-width: 600px)').matches) setKit('dev'); }, []);
+
   const rip = useRef<(n: string, c: string) => void>(() => {});
   const used = useRef(false); // the visitor has pressed a key: the demo stops
   const [live, setLive] = useState(false);
@@ -92,7 +95,7 @@ export default function Skills() {
       const c = hint.current!, sec = box.current!;
       if (used.current) { c.classList.remove('show'); return; }
       if (cursorsOff() || !inView(sec) || Date.now() - lastInput.t < 3000) { c.classList.remove('show'); timer = window.setTimeout(loop, 1200); return; }
-      const keys = [...sec.querySelectorAll<HTMLButtonElement>('.krow:not(.off) .key')]; if (!keys.length) { timer = window.setTimeout(loop, 1200); return; }
+      const keys = [...sec.querySelectorAll<HTMLButtonElement>('.kb-kit:not(.off) .key')]; if (!keys.length) { timer = window.setTimeout(loop, 1200); return; }
       ki = (ki + 3 + Math.floor(Math.random() * 4)) % keys.length; const k = keys[ki];
       c.classList.add('show'); placeOn(c, k, sec, 0.55, 0.6);
       timer = window.setTimeout(() => {

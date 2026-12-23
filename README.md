@@ -29,11 +29,14 @@ Vercel publishes `main` to https://gab-portfolio-rho.vercel.app and builds a pre
 | Scroll scene that takes StreetWrapping apart | `components/Layers.tsx` |
 | Keycap skills, click sound, "Try me" cursor | `components/Skills.tsx` |
 | Logo strip, 3D project stack, "Drag me" cursor | `components/Work.tsx` |
-| Full-screen project page | `components/Case.tsx` |
+| Project story: full screen on the home page, and its own page at `/work/<name>/` | `components/Case.tsx`, `app/work/[slug]/page.tsx` |
 | About (words light up on scroll) | `components/About.tsx`, `LitText.tsx` |
 | Certification, certificate sheets | `components/Training.tsx`, `Sheet.tsx` |
+| Live 3D PC, network and server (Three.js, drawn from code) | `components/Machine.tsx`, `lib/machine.ts`; still picture `public/machine.webp` |
+| Site address and social links | `lib/site.ts` |
+| Sitemap, robots, 404 page | `app/sitemap.ts`, `robots.ts`, `not-found.tsx` |
 | Shared scroll progress | `lib/scroll.ts` |
-| Email, phone, resume, social links | constants at the top of `components/Contact.tsx` |
+| Email, phone, resume | constants at the top of `components/Contact.tsx` |
 | Lanyard ID badge | `components/IdBadge.tsx` |
 | Light and dark switch | `components/ThemeToggle.tsx`, boot script in `app/layout.tsx` |
 | Page order | `app/page.tsx` |
@@ -42,4 +45,4 @@ Vercel publishes `main` to https://gab-portfolio-rho.vercel.app and builds a pre
 | Browser tests | `tests/site.spec.ts` |
 | Past audits, render scripts, code map, packing script for the retired artifact copy | `design-research/` |
 
-To add a project, add its pictures to `public/projects/` and an entry to `projects` in `lib/data.ts`.
+To add a project, add its pictures to `public/projects/` and an entry to `projects` in `lib/data.ts`. Its page, address and share details follow from the entry.

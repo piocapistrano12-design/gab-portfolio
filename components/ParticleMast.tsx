@@ -46,15 +46,17 @@ export default function ParticleMast() {
     const draw = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, PAD * dpr); ctx.clearRect(0, -PAD, W, H + PAD * 2);
       const s = Math.max(1.3, gap * 0.62), fade = 1 - off * 0.75, wave = sweep * (W + 500) - 250;
-      const bright = new Path2D(), base = new Path2D(), away = new Path2D();
+      const lr2 = (W * 0.16) ** 2, bright = new Path2D(), base = new Path2D(), away = new Path2D(), near = new Path2D();
       for (let i = 0; i < n; i++) {
         const dx = px[i] - hx[i], dy = py[i] - hy[i];
         if (dx * dx + dy * dy >= 9) away.rect(px[i], py[i], s * 0.9, s * 0.9);
         else if (sweep >= 0 && Math.abs(px[i] + py[i] * 0.6 - wave) < 90) bright.rect(px[i] - s * 0.15, py[i] - s * 0.15, s * 1.3, s * 1.3);
+        else if ((px[i] - mx) ** 2 + (py[i] - my) ** 2 < lr2 * (0.35 + ry[i] * 0.65)) near.rect(px[i], py[i], s * 1.1, s * 1.1); // lit by the pointer, with a ragged edge
         else base.rect(px[i], py[i], s, s);
       }
       ctx.globalAlpha = fade;
-      ctx.fillStyle = 'rgba(214,224,255,.46)'; ctx.fill(base);
+      ctx.fillStyle = 'rgba(214,224,255,.62)'; ctx.fill(base);
+      ctx.fillStyle = 'rgba(103,232,249,.85)'; ctx.fill(near);
       ctx.fillStyle = 'rgba(165,243,252,.95)'; ctx.fill(bright);
       ctx.fillStyle = 'rgba(34,211,238,.8)'; ctx.fill(away);
       ctx.globalAlpha = 1;

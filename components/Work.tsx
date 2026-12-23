@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { projects } from '@/lib/data';
+import { nameOf, projects, slugOf } from '@/lib/data';
 import Cursor, { cursorsOff, lastInput, motionOK, inView, placeOn } from './Cursor';
 import { C } from '@/lib/colors';
 import { flushSync } from 'react-dom';
@@ -98,7 +98,18 @@ export default function Work() {
     vt.call(document, () => { from.style.viewTransitionName = ''; apply(); to.style.viewTransitionName = 'shot'; })
       .finished.finally(() => { to.style.viewTransitionName = ''; root.classList.remove('vt-case'); });
   };
-  const stepCase = (d: number) => { flushSync(() => go((cur + d + N) % N)); dlg.current!.scrollTop = 0; };
+  /* Every open project has its own address, so it can be shared and the Back button closes it. */
+  const url = (i: number) => `/work/${slugOf(projects[i])}/`;
+  const openCase = () => { history.pushState(null, '', url(cur)); morph(true); };
+  const stepCase = (d: number) => { const i = (cur + d + N) % N; flushSync(() => go(i)); dlg.current!.scrollTop = 0; history.replaceState(null, '', url(i)); };
+  const onPop = useRef(() => {});
+  useEffect(() => {
+    onPop.current = () => {
+      const i = projects.findIndex((_, k) => location.pathname === url(k)), open = dlg.current!.open;
+      if (i < 0) { if (open) morph(false); } else { if (i !== cur) flushSync(() => go(i)); if (!open) morph(true); }
+    };
+  });
+  useEffect(() => { const f = () => onPop.current(); addEventListener('popstate', f); return () => removeEventListener('popstate', f); }, []);
   const p = projects[cur], note = noteOf(p);
 
   return (
@@ -119,7 +130,7 @@ export default function Work() {
         onDragStart={e => e.preventDefault()}>
         {projects.map((q, i) => (
           <article key={q.t} className={`slide spot${i === cur ? ' on' : ''}`} ref={el => { if (el) slides.current[i] = el; }}
-            onClick={() => { if (st.current.moved) return; if (i !== cur) go(i); else morph(true); }}>
+            onClick={() => { if (st.current.moved) return; if (i !== cur) go(i); else openCase(); }}>
             <img className="shot dm" src={q.shots[0]} alt={i === cur ? `${q.t}. ${q.shotNote}` : ''} loading="lazy" draggable={false} width="1200" height="750" />
             <div className="sb">
               <h3>{q.t}</h3>
@@ -131,7 +142,7 @@ export default function Work() {
       <div className="ctrl">
         <button type="button" aria-label="Previous project" onClick={() => go(cur - 1)}><svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg></button>
         <div className="bar"><i style={{ width: `${((cur + 1) / N) * 100}%` }} /></div>
-        <span className="count" aria-live="polite">{cur + 1} of {N}<span className="vh">: {p.t.split(':')[0]}</span></span>
+        <span className="count" aria-live="polite">{cur + 1} of {N}<span className="vh">: {nameOf(p)}</span></span>
         <button type="button" aria-label="Next project" onClick={() => go(cur + 1)}><svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg></button>
       </div>
       <div className="gist" key={p.t}>
@@ -139,12 +150,12 @@ export default function Work() {
         <div>
           {note && <p className="gist-n">{note}</p>}
           <div className="gist-b">
-            <button type="button" className="btn fill" ref={opener} onClick={() => morph(true)}>Open project</button>
+            <button type="button" className="btn fill" ref={opener} onClick={openCase}>Open project</button>
             {p.live && <a className="btn" href={p.live} target="_blank" rel="noreferrer">Visit live site</a>}
           </div>
         </div>
       </div>
-      <Case ref={dlg} p={p} onClose={() => morph(false)} onStep={stepCase} />
+      <Case ref={dlg} p={p} next={projects[(cur + 1) % N]} onClose={() => history.back()} onStep={stepCase} />
       <Cursor ref={hint} name="Drag me" color={C.cyan} className="demo" />
     </section>
   );
@@ -158,7 +169,7 @@ function Marquee({ cur, pick }: { cur: number; pick: (i: number) => void }) {
       <button type="button" tabIndex={copy ? -1 : undefined} className={i === cur ? 'on' : ''} aria-pressed={copy ? undefined : i === cur}
         onClick={() => { pick(i); document.querySelector('#work .track')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
         {p.logo ? <img src={p.logo} alt="" height="36" loading="lazy" draggable={false} /> : <b className="mq-ic" aria-hidden="true" />}
-        <span>{p.t.split(':')[0]}</span>
+        <span>{nameOf(p)}</span>
       </button>
     </li>
   );
