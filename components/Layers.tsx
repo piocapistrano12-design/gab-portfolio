@@ -24,7 +24,6 @@ export default function Layers() {
   useEffect(() => {
     const el = sec.current!, box = iso.current!;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    el.classList.add('live');
     const layers = [...box.children] as HTMLElement[], says = [...el.querySelectorAll<HTMLElement>('.lx-say li')];
     return glide(el, () => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }, p => {
       const shut = ramp(p, 0.88, 1), open = ramp(p, 0.02, 0.2) * (1 - shut);
@@ -51,7 +50,7 @@ export default function Layers() {
         <div className="lx-stage" aria-hidden="true">
           <div className="lx-iso" ref={iso}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <div className="lx-l"><img src="projects/streetwrapping-1.webp" alt="" width="1200" height="750" /></div>
+            <div className="lx-l"><img src="/projects/streetwrapping-1.webp" alt="" width="1200" height="750" /></div>
             <div className="lx-l lx-wire">
               <svg viewBox="0 0 1200 750"><g fill="none" stroke="currentColor" strokeWidth="3">
                 <rect x="30" y="10" width="1140" height="56" rx="28" /><rect x="46" y="24" width="70" height="28" rx="6" /><path d="M794 38h50M868 38h58M952 38h44M1014 38h46" strokeWidth="9" /><rect x="1074" y="18" width="86" height="40" rx="20" />
@@ -64,7 +63,7 @@ export default function Layers() {
             </div>
             <div className="lx-l lx-code"><pre>{code.map(([k, t], i) => <span key={i} className={k}>{t}</span>)}</pre></div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <div className="lx-l"><img src="projects/pc-build.webp" alt="" width="1200" height="750" loading="lazy" /></div>
+            <div className="lx-l"><img src="/projects/pc-build.webp" alt="" width="1200" height="750" loading="lazy" /></div>
           </div>
         </div>
         <p className="lx-note">Shown: my StreetWrapping site. The wireframe and code are simplified, and the PC is a 3D render.</p>

@@ -46,6 +46,31 @@ test('theme follows the system, and a click is remembered', async ({ page, color
   await expect(page.locator('html')).toHaveAttribute('data-theme', other);
 });
 
+test('the 3D machine starts, and the list follows the scroll', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#training');
+  const scene = page.locator('.mc');
+  await expect(scene).toHaveClass(/ready/, { timeout: 20_000 });
+  await page.evaluate(() => { const e = document.querySelector<HTMLElement>('.mc')!; scrollTo({ top: e.getBoundingClientRect().top + scrollY + 0.47 * (e.offsetHeight - innerHeight), behavior: 'instant' }); });
+  await expect(scene.locator('li[aria-current]')).toContainText('Set up computer networks', { timeout: 20_000 });
+  expect(errors).toEqual([]);
+});
+
+test('every project has its own page', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/work/wtd/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('WTD: Win The Day');
+  await expect(page).toHaveTitle(/^WTD \|/);
+  const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(extra).toBeLessThanOrEqual(0);
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map(v => v.id)).toEqual([]);
+  await page.getByRole('link', { name: /Next project/ }).click();
+  await expect(page).toHaveURL(/\/work\/bdrrt\/$/);
+  await page.getByRole('link', { name: 'All projects' }).click();
+  await expect(page.locator('#work')).toBeInViewport();
+});
+
 test.describe('with reduced motion', () => {
   test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -74,13 +99,26 @@ test.describe('with reduced motion', () => {
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     const first = await dialog.getByRole('heading', { level: 2 }).textContent();
-    await dialog.getByRole('button', { name: 'Next project' }).click();
+    await dialog.getByRole('button', { name: 'Next project', exact: true }).click();
     await expect(dialog.getByRole('heading', { level: 2 })).not.toHaveText(first!);
     const { violations } = await new AxeBuilder({ page }).include('dialog[open]').analyze();
     expect(violations.map(v => v.id)).toEqual([]);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(open).toBeFocused();
+  });
+
+  test('an open project has an address, and Back closes it', async ({ page }) => {
+    await page.getByRole('button', { name: 'Open project' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(page).toHaveURL(/\/work\/speed-n-shine-auto-spa\/$/);
+    await dialog.getByRole('button', { name: 'Next project', exact: true }).click();
+    await expect(page).toHaveURL(/\/work\/primo-shine/);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page).toHaveURL(/\/$/);
+    await page.goForward();
+    await expect(dialog.getByRole('heading', { level: 2 })).toHaveText(/Primo Shine/);
   });
 
   test('passes the axe accessibility check', async ({ page }) => {

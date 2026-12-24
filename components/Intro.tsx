@@ -10,7 +10,7 @@ const script: Step[] = [
   ['cmd', 'next start'], ['out', '➜ ready on gab.portfolio'], ['big', "Hi, I'm Gab."],
 ];
 const crew = [{ n: 'Developer', c: C.amber }, { n: 'Designer', c: C.pink }, { n: 'Technician', c: C.green }, { n: 'Visitor', c: C.cyan }];
-const TARGETS = 'h1,h2:not(.vh),.btn,.key,.slide.on,.ctrl button,.badge,.lx-say li.on b,.steps .dot,.nc-seal,.sheet a,.idb-case,.ct-sites a';
+const TARGETS = 'h1,h2:not(.vh),.btn,.key,.slide.on,.ctrl button,.badge,.lx-say li.on b,.steps .dot,.mc-list .on,.sheet a,.idb-case,.ct-sites a';
 
 /** Opening sequence, about 4 seconds and once per visitor (see the boot script in app/layout.tsx):
  *  terminal boot, then four cursors drag the cover into place and keep roaming the page. */

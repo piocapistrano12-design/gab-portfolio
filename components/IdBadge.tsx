@@ -42,7 +42,7 @@ export default function IdBadge() {
           <div className="idb-card">
             <div className="idb-top"><b>GAB.DEV</b><span>STAFF</span></div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="photo.webp" alt="Gab in a suit" width="576" height="576" loading="lazy" draggable={false} />
+            <img src="/photo.webp" alt="Gab in a suit" width="576" height="576" loading="lazy" draggable={false} />
             <div className="idb-tag">
               <span className="idb-hello">HELLO</span>
               <strong>Hi, I&apos;m Gab.</strong>

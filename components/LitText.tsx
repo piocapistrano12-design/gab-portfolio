@@ -10,7 +10,7 @@ export default function LitText({ text, className = '' }: { text: string; classN
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ws = [...p.children] as HTMLElement[];
     return glide(p, () => { const r = p.getBoundingClientRect(); return clamp((innerHeight * 0.88 - r.top) / (innerHeight * 0.3 + r.height)); },
-      v => ws.forEach((w, i) => { w.style.opacity = String(0.55 + 0.45 * clamp(v * (ws.length + 4) - i, 0, 4) / 4); }));
+      v => ws.forEach((w, i) => { w.style.opacity = String(0.64 + 0.36 * clamp(v * (ws.length + 4) - i, 0, 4) / 4); }));
   }, []);
   return <p ref={el} className={className}>{text.split(' ').map((w, i) => <span key={i}>{w} </span>)}</p>;
 }

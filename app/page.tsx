@@ -14,10 +14,15 @@ import DotReveal from '@/components/DotReveal';
 import Scramble from '@/components/Scramble';
 import Motion from '@/components/Motion';
 import ThemeToggle from '@/components/ThemeToggle';
+import { SITE, SOCIALS } from '@/lib/site';
+
+/* Tells search engines who this page is about. */
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Gabriel Pio M. Capistrano', alternateName: 'Gab', url: SITE, image: `${SITE}/photo.webp`, jobTitle: 'Web developer and designer', address: { '@type': 'PostalAddress', addressCountry: 'PH' }, knowsLanguage: ['en', 'fil'], sameAs: SOCIALS.map(s => s.u) };
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       <a className="skiplink" href="#main">Skip to content</a>
       <Backdrop />
       <Intro />

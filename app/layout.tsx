@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Sora, Inter } from 'next/font/google';
+import { SITE } from '@/lib/site';
 import './globals.css';
 
 const display = Sora({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-sora' });
@@ -13,7 +14,7 @@ const description = 'Portfolio of Gabriel Pio M. Capistrano (Gab): websites, UI 
 /* The share picture is app/opengraph-image.jpg; Next adds its tags. */
 export const metadata: Metadata = {
   icons: { icon },
-  metadataBase: new URL('https://gab-portfolio-rho.vercel.app'),
+  metadataBase: new URL(SITE),
   title,
   description,
   alternates: { canonical: '/' },

@@ -13,7 +13,7 @@ export default function Hero() {
         <div className="photo">
           <div className="disc" aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="photo.webp" alt="Portrait of Gab in a dark suit and navy tie" fetchPriority="high" decoding="async" />
+          <img src="/photo.webp" alt="Portrait of Gab in a dark suit and navy tie" width="576" height="576" fetchPriority="high" decoding="async" />
           <span className="badge b1"><b className="bi" style={{ background: C.cyan }}>&lt;/&gt;</b><span>Web developer<small>Next.js · React · PHP</small></span></span>
           <span className="badge b2"><b className="bi" style={{ background: C.pink }}>Aa</b><span>Designer<small>UI · brands · Figma</small></span></span>
           <span className="badge b3"><b className="bi" style={{ background: C.green }}>II</b><span>NC II certified<small>TESDA · CSS</small></span></span>
