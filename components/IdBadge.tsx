@@ -33,7 +33,7 @@ export default function IdBadge() {
     return () => { on = false; cancelAnimationFrame(raf); io.disconnect(); h.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
   }, []);
   return (
-    <figure className="idb" aria-label="ID badge: Hi, I'm Gab. I'm a developer.">
+    <figure className="idb" aria-label="ID badge: Hi, I'm Gab. I build sites and fix PCs.">
       <div className="idb-hang" ref={hang} style={{ transformOrigin: `50% ${-LEN}px` }}>
         <span className="idb-strap" aria-hidden="true"><i>{'GAB · DEV · '.repeat(14)}</i></span>
         <span className="idb-clip" aria-hidden="true" />
@@ -46,7 +46,7 @@ export default function IdBadge() {
             <div className="idb-tag">
               <span className="idb-hello">HELLO</span>
               <strong>Hi, I&apos;m Gab.</strong>
-              <em>I&apos;m a developer.</em>
+              <em>I build sites and fix PCs.</em>
             </div>
             <div className="idb-foot"><span>ID GPC-0001<br />Web · Design · Computers</span><i aria-hidden="true" /></div>
           </div>
