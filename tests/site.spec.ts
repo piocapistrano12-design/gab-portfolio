@@ -91,6 +91,17 @@ test('the 3D machine starts, and the list follows the scroll', async ({ page }) 
   expect(errors).toEqual([]);
 });
 
+test('letters press skill keys only while the board is in use', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#skills');
+  const screen = page.locator('.kb-lcd');
+  await page.keyboard.press('f');
+  await expect(screen).toContainText('Ready');
+  await page.locator('.kb-tab').first().focus();
+  await page.keyboard.press('f');
+  await expect(screen).toContainText('Figma');
+});
+
 test('every project has its own page', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/work/wtd/');

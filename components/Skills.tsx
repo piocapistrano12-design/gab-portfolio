@@ -11,7 +11,7 @@ type Kit = 'dev' | 'design' | 'hw' | 'support';
 const kits: { k: Kit; title: string; short: string; text: string; color: string; rows: { g: Group; label: string; level?: string; wide?: boolean }[] }[] = [
   { k: 'dev', title: 'Development', short: 'DEV', color: C.cyan, text: 'Responsive, accessible sites and web apps, from landing pages to dynamic back ends.', rows: [{ g: 'dev', label: 'Web development' }] },
   { k: 'design', title: 'Design', short: 'DES', color: C.pink, text: 'Interfaces, layouts and identities that are easy to use and easy to remember.', rows: [{ g: 'design', label: 'UI and brand design' }] },
-  { k: 'hw', title: 'Hardware and networking', short: 'HW', color: C.green, text: 'The four core competencies of TESDA Computer Systems Servicing NC II, plus small electronics builds.', rows: [{ g: 'hw', label: 'CSS NC II competencies', wide: true }, { g: 'iot', label: 'Microcontrollers and electronics', level: 'Basic knowledge' }] },
+  { k: 'hw', title: 'Hardware and networking', short: 'HW', color: C.green, text: 'The four core competencies of TESDA Computer Systems Servicing NC II, plus small electronics builds.', rows: [{ g: 'hw', label: 'Computer Systems Servicing NC II', wide: true }, { g: 'iot', label: 'Microcontrollers and electronics', level: 'Basic knowledge' }] },
   { k: 'support', title: 'Assistant and automation', short: 'OPS', color: C.amber, text: 'Keeping a small team or business organised and visible online.', rows: [{ g: 'support', label: 'Admin, automation and teamwork', level: 'Brief knowledge' }] },
 ];
 const kitOf = (g: Group): Kit => (g === 'iot' ? 'hw' : (g as Kit));
@@ -62,13 +62,13 @@ export default function Skills() {
   const release = (name: string) => window.setTimeout(() => setDown(d => (d === name ? null : d)), 150);
   const tap = useCallback((g: Group, name: string) => { press(g, name); release(name); }, [press]);
 
-  /* Type a letter while the skills are on screen to press the matching key. */
+  /* Type a letter while the pointer or focus is on the board to press the matching key; elsewhere, letters are left alone. */
   useEffect(() => {
     const cycle: Record<string, number> = {};
     const all = (Object.keys(skills) as Group[]).flatMap(g => skills[g].map(n => [g, n] as [Group, string]));
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || !/^[a-z]$/i.test(e.key) || !box.current) return;
-      const r = box.current.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      if (!box.current.querySelector('.kb')!.matches(':hover,:focus-within')) return;
       const l = e.key.toLowerCase(), m = all.filter(([, n]) => n.toLowerCase().startsWith(l)); if (!m.length) return;
       cycle[l] = ((cycle[l] ?? -1) + 1) % m.length; const [g, n] = m[cycle[l]]; setKit(k => (k === 'all' || k === kitOf(g) ? k : 'all')); tap(g, n);
     };
@@ -112,7 +112,7 @@ export default function Skills() {
 
   return (
     <div ref={box} style={{ position: 'relative' }}>
-      <div className="sec-h rv"><h2>Skills</h2><p>{total} skills across four toolkits. Pick a toolkit, press a key, or type its first letter on your keyboard.</p></div>
+      <div className="sec-h rv"><h2>Skills</h2><p>{total} skills across four toolkits. Pick a toolkit or press a key.<span className="typ"> You can also point at the board and type a letter.</span></p></div>
       <div className="kb">
         <div className="kb-lcd" aria-live={live ? 'polite' : 'off'} style={{ ['--kc' as string]: litKit?.color ?? C.cyan }}>
           <span className="kb-tag">{litKit ? litKit.short : 'SYS'}</span>

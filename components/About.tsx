@@ -7,7 +7,7 @@ const steps = [
   { t: 'Build', d: 'Clean, responsive code, tested on real devices.', i: <><path d="M11 8l-7 7 7 7M19 8l7 7-7 7" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d="M17 5l-4 20" stroke={C.cyan} strokeWidth="2.5" strokeLinecap="round" /></> },
   { t: 'Support', d: 'Launch, hand over and keep it running.', i: <><path d="M20 4a6 6 0 0 0-6 8L5 21l4 4 9-9a6 6 0 0 0 8-6l-4 3-3-3z" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" /><circle cx="8" cy="22" r="1.6" fill={C.cyan} /></> },
 ];
-const chips: [string, string, string][] = [['Web developer', C.cyan, 'a1'], ['UI designer', C.pink, 'a2'], ['CSS NC II technician', C.green, 'a3']];
+const chips: [string, string, string][] = [['Web developer', C.cyan, 'a1'], ['UI designer', C.pink, 'a2'], ['NC II computer technician', C.green, 'a3']];
 
 export default function About() {
   return (

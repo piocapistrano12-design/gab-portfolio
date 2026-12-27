@@ -6,7 +6,7 @@ import { C } from '@/lib/colors';
 type Step = ['cmd' | 'out' | 'bar' | 'big', string];
 const script: Step[] = [
   ['cmd', 'npm install'], ['bar', 'installing'], ['out', '✓ added 3 skill sets: development, design, hardware'],
-  ['cmd', 'tesda verify --cert "CSS NC II"'], ['out', '✓ National Certificate II · Computer Systems Servicing'],
+  ['cmd', 'tesda verify --cert "NC II"'], ['out', '✓ National Certificate II · Computer Systems Servicing'],
   ['cmd', 'next start'], ['out', '➜ ready on gab.portfolio'], ['big', "Hi, I'm Gab."],
 ];
 const crew = [{ n: 'Developer', c: C.amber }, { n: 'Designer', c: C.pink }, { n: 'Technician', c: C.green }, { n: 'Visitor', c: C.cyan }];
@@ -34,12 +34,12 @@ const busy = (): Box[] => {
 };
 /** A free place for a cursor, next to something worth pointing at. It never rests on text, a button, a face or another cursor,
  *  and never crosses a face on the way. With no free place, only its arrow shows, at the edge of the screen. */
-function restingPlace(pick: () => HTMLElement | null, from: Spot | undefined, others: Spot[]): Spot & { t: HTMLElement | null } {
+function restingPlace(pick: () => HTMLElement | null, from: Spot, others: Spot[]): Spot & { t: HTMLElement | null } {
   const face = faces(), full = [...busy(), ...face, ...others.filter(Boolean).map(cursorBox)];
   const free = (p: Spot) => {
     const b = cursorBox(p);
     if (b.l < 0 || b.t < 0 || b.r > innerWidth || b.b > innerHeight || full.some(o => hits(b, o))) return false;
-    if (from) for (let k = 1; k < 12; k++) { const c = cursorBox({ x: from.x + (p.x - from.x) * k / 12, y: from.y + (p.y - from.y) * k / 12 }); if (face.some(o => hits(c, o))) return false; }
+    for (let k = 1; k < 12; k++) { const c = cursorBox({ x: from.x + (p.x - from.x) * k / 12, y: from.y + (p.y - from.y) * k / 12 }); if (face.some(o => hits(c, o))) return false; }
     return true;
   };
   for (let n = 0; n < 6; n++) {
@@ -49,7 +49,7 @@ function restingPlace(pick: () => HTMLElement | null, from: Spot | undefined, ot
     if (near.length) return { ...near[Math.floor(Math.random() * near.length)], t };
   }
   for (let n = 0; n < 24; n++) { const p = { x: Math.random() * (innerWidth - LW), y: Math.random() * (innerHeight - LH) }; if (free(p)) return { ...p, t: null }; }
-  return { x: innerWidth - 12, y: from?.y ?? innerHeight * Math.random(), t: null };
+  return { x: innerWidth - 12, y: from.y, t: null };
 }
 
 /** Opening sequence, about 4 seconds and once per visitor (see the boot script in app/layout.tsx):
@@ -143,7 +143,8 @@ export default function Intro() {
     const move = (i: number) => {
       const el = cur.current[i]; if (!on.current || !el) return;
       if (document.querySelector('dialog[open]')) { ts[i] = window.setTimeout(() => move(i), 1500); return; } // an open project covers the page
-      const { t, x, y } = restingPlace(pick, spots[i], spots.filter((_, j) => j !== i)); spots[i] = { x, y };
+      const m = new DOMMatrix(getComputedStyle(el).transform); // where it is now, also when a move was cut short
+      const { t, x, y } = restingPlace(pick, { x: m.e, y: m.f }, spots.filter((_, j) => j !== i)); spots[i] = { x, y };
       const dur = 0.8 + Math.random() * 0.8; el.style.setProperty('--t', `${dur}s`); el.style.transform = `translate(${x}px,${y}px)`;
       clearTimeout(ts[i]);
       ts[i] = window.setTimeout(() => {
