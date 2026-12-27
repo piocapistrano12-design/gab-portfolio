@@ -23,10 +23,14 @@ export default async function ProjectPage(props: Props) {
       <main className="case-page">
         <div className="case-in">
           <div className="case-bar">
-            <Link className="btn" href="/#work"><svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg>All projects</Link>
-            <Link className="btn fill" href="/#contact">Hire me</Link>
+            <Link className="btn" href="/#work" prefetch={false}><svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg><span>All projects</span></Link>
+            <Link className="case-by" href="/" prefetch={false}><b>Gab</b><span>Gabriel Pio M. Capistrano</span></Link>
+            <Link className="btn fill" href="/#contact" prefetch={false}>Hire me</Link>
           </div>
-          <CaseBody page p={projects[i]} next={<Link className="case-next" href={`/work/${slugOf(next)}/`}><NextInner p={next} /></Link>} />
+          <CaseBody page p={projects[i]} next={<>
+            <p className="case-me">Gabriel Pio M. Capistrano (Gab) is a web developer and designer who also fixes computers and networks. <Link href="/" prefetch={false}>See the full portfolio</Link></p>
+            <Link className="case-next" href={`/work/${slugOf(next)}/`}><NextInner p={next} /></Link>
+          </>} />
         </div>
       </main>
       <ThemeToggle />

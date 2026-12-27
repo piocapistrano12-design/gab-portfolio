@@ -4,7 +4,7 @@ import { nameOf, projects, slugOf } from '@/lib/data';
 import Cursor, { cursorsOff, lastInput, motionOK, inView, placeOn } from './Cursor';
 import { C } from '@/lib/colors';
 import { flushSync } from 'react-dom';
-import Case, { noteOf } from './Case';
+import Case, { Ext, noteOf } from './Case';
 
 const N = projects.length;
 
@@ -18,6 +18,7 @@ export default function Work() {
   const [cur, setCur] = useState(st.current.pos);
   const dlg = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
+  const home = useRef(''); // the home page's own title, put back when a project closes
 
   const step = () => { const w = track.current?.clientWidth ?? 800; return Math.min(w * (w < 600 ? 0.2 : 0.3), 420); };
   const render = useCallback(() => {
@@ -100,12 +101,17 @@ export default function Work() {
   };
   /* Every open project has its own address, so it can be shared and the Back button closes it. */
   const url = (i: number) => `/work/${slugOf(projects[i])}/`;
-  const openCase = () => { history.pushState(null, '', url(cur)); morph(true); };
-  const stepCase = (d: number) => { const i = (cur + d + N) % N; flushSync(() => go(i)); dlg.current!.scrollTop = 0; history.replaceState(null, '', url(i)); };
+  const label = (i?: number) => { document.title = i === undefined ? home.current : `${nameOf(projects[i])} | Gabriel Pio M. Capistrano (Gab)`; };
+  const openCase = () => { history.pushState(null, '', url(cur)); label(cur); morph(true); };
+  const stepCase = (d: number) => { const i = (cur + d + N) % N; flushSync(() => go(i)); dlg.current!.scrollTop = 0; history.replaceState(null, '', url(i)); label(i); if (document.activeElement === document.body) dlg.current!.querySelector<HTMLElement>('#case-t')!.focus({ preventScroll: true }); /* the strip that was pressed is gone */ };
+  /* From a project straight to the contact buttons. */
+  const hire = () => { dlg.current!.close(); document.documentElement.classList.remove('case-on'); history.replaceState(null, '', '/#contact'); label(); const c = document.getElementById('contact')!; c.scrollIntoView({ behavior: 'instant' }); c.querySelector('a')?.focus({ preventScroll: true }); };
   const onPop = useRef(() => {});
+  useEffect(() => { home.current = document.title; }, []);
   useEffect(() => {
     onPop.current = () => {
       const i = projects.findIndex((_, k) => location.pathname === url(k)), open = dlg.current!.open;
+      label(i < 0 ? undefined : i);
       if (i < 0) { if (open) morph(false); } else { if (i !== cur) flushSync(() => go(i)); if (!open) morph(true); }
     };
   });
@@ -120,13 +126,13 @@ export default function Work() {
       {/* the section takes on the light of the project in front */}
       <div className="glowbox" aria-hidden="true">{projects.map((q, i) => Math.abs(i - cur) < 2 && <img key={q.t} src={q.shots[0]} alt="" className={i === cur ? 'on' : ''} />)}</div>
       <div className="wide-h">
-        <h2>Projects I&apos;ve done</h2>
+        <h2>Projects</h2>
         <p>Drag, swipe or use the arrows. Open the front card for the full story.</p>
       </div>
       <Marquee cur={cur} pick={i => go(i)} />
-      <div className="track" ref={track} tabIndex={0} role="group" aria-label="Project gallery, use left and right arrow keys"
+      <div className="track" ref={track} tabIndex={0} role="group" aria-label="Project gallery. Left and right arrows change the project, Enter opens it"
         onPointerDown={e => { if (e.button > 0) return; const s = st.current; s.down = true; s.moved = false; s.sx = e.clientX; s.sp = s.pos; }}
-        onKeyDown={e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } }}
+        onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) { e.preventDefault(); openCase(); } if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } }}
         onDragStart={e => e.preventDefault()}>
         {projects.map((q, i) => (
           <article key={q.t} className={`slide spot${i === cur ? ' on' : ''}`} ref={el => { if (el) slides.current[i] = el; }}
@@ -151,23 +157,31 @@ export default function Work() {
           {note && <p className="gist-n">{note}</p>}
           <div className="gist-b">
             <button type="button" className="btn fill" ref={opener} onClick={openCase}>Open project</button>
-            {p.live && <a className="btn" href={p.live} target="_blank" rel="noreferrer">Visit live site</a>}
+            {p.live && <a className="btn" href={p.live} target="_blank" rel="noreferrer">Visit live site<Ext /></a>}
           </div>
         </div>
       </div>
-      <Case ref={dlg} p={p} next={projects[(cur + 1) % N]} onClose={() => history.back()} onStep={stepCase} />
+      <Case ref={dlg} p={p} next={projects[(cur + 1) % N]} onClose={() => history.back()} onStep={stepCase} onHire={hire} />
       <Cursor ref={hint} name="Drag me" color={C.cyan} className="demo" />
     </section>
   );
 }
 
+/** Where each kind of work starts on the strip. Pressing a name brings its first project to the front. */
+const GROUPS = [{ name: 'Websites', from: 'Speed N Shine Auto Spa' }, { name: 'Apps and games', from: 'BDRRT: Barangay Disaster Relief Resource Tracker' }, { name: 'Computers and networks', from: 'Office network setup' }];
+
 /** Every project as a logo (or a plain name when it has none) on a looping strip; picking one brings it to the front. */
 function Marquee({ cur, pick }: { cur: number; pick: (i: number) => void }) {
   const [paused, setPaused] = useState(false);
+  const go = (i: number) => { pick(i); document.querySelector('#work .track')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  const list = (copy: boolean) => projects.flatMap((p, i) => { const g = GROUPS.find(x => x.from === p.t); return g ? [head(g.name, i, copy), item(p, i, copy)] : [item(p, i, copy)]; });
+  const head = (name: string, i: number, copy: boolean) => (
+    <li key={`${copy ? 'c' : 'o'}g${i}`} aria-hidden={copy || undefined}><button type="button" tabIndex={copy ? -1 : undefined} className="mq-g" onClick={() => go(i)}>{name}</button></li>
+  );
   const item = (p: typeof projects[number], i: number, copy: boolean) => (
     <li key={`${copy ? 'c' : 'o'}${i}`} aria-hidden={copy || undefined}>
       <button type="button" tabIndex={copy ? -1 : undefined} className={i === cur ? 'on' : ''} aria-pressed={copy ? undefined : i === cur}
-        onClick={() => { pick(i); document.querySelector('#work .track')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
+        onClick={() => go(i)}>
         {p.logo ? <img src={p.logo} alt="" height="36" loading="lazy" draggable={false} /> : <b className="mq-ic" aria-hidden="true" />}
         <span>{nameOf(p)}</span>
       </button>
@@ -176,7 +190,7 @@ function Marquee({ cur, pick }: { cur: number; pick: (i: number) => void }) {
   return (
     <div className="mq-wrap">
       <div className={`mq${paused ? ' paused' : ''}`} role="group" aria-label="All projects">
-        <ul className="mq-run">{projects.map((p, i) => item(p, i, false))}{projects.map((p, i) => item(p, i, true))}</ul>
+        <ul className="mq-run">{list(false)}{list(true)}</ul>
       </div>
       <button type="button" className="mq-pause" aria-pressed={paused} aria-label={paused ? 'Play the project strip' : 'Pause the project strip'} onClick={() => setPaused(v => !v)}>
         {paused ? <svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11l9-5.5z" /></svg> : <svg className="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11" /></svg>}
