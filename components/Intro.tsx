@@ -12,6 +12,46 @@ const script: Step[] = [
 const crew = [{ n: 'Developer', c: C.amber }, { n: 'Designer', c: C.pink }, { n: 'Technician', c: C.green }, { n: 'Visitor', c: C.cyan }];
 const TARGETS = 'h1,h2:not(.vh),.btn,.key,.slide.on,.ctrl button,.badge,.lx-say li.on b,.steps .dot,.mc-list .on,.sheet a,.idb-case,.ct-sites a';
 
+type Spot = { x: number; y: number };
+type Box = { l: number; t: number; r: number; b: number };
+const hits = (a: Box, b: Box) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+const LW = 104, LH = 44; // a cursor with its label, in px
+const cursorBox = ({ x, y }: Spot): Box => ({ l: x - 2, t: y - 2, r: x + LW, b: y + LH });
+const onScreen = (r: DOMRect) => r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+
+/** Gab's face in every portrait on screen, as boxes. */
+const faces = () => [...document.querySelectorAll('img[src="/photo.webp"]')].map(e => e.getBoundingClientRect()).filter(onScreen)
+  .map(r => ({ l: r.left + r.width * 0.26, t: r.top, r: r.right - r.width * 0.26, b: r.top + r.height * 0.7 }));
+/** Everything a visitor reads or presses: each line of text, and whole buttons. */
+const busy = (): Box[] => {
+  const out: DOMRect[] = [];
+  document.querySelectorAll('h1,h2,h3,h4,p,li,dt,dd,small,strong,em,.count,.krow-l').forEach(e => {
+    if (!onScreen(e.getBoundingClientRect())) return;
+    const g = document.createRange(); g.selectNodeContents(e); out.push(...g.getClientRects());
+  });
+  document.querySelectorAll('a,button,.badge,.mast,.kb-lcd').forEach(e => out.push(e.getBoundingClientRect()));
+  return out.filter(onScreen).map(r => ({ l: r.left, t: r.top, r: r.right, b: r.bottom }));
+};
+/** A free place for a cursor, next to something worth pointing at. It never rests on text, a button, a face or another cursor,
+ *  and never crosses a face on the way. With no free place, only its arrow shows, at the edge of the screen. */
+function restingPlace(pick: () => HTMLElement | null, from: Spot | undefined, others: Spot[]): Spot & { t: HTMLElement | null } {
+  const face = faces(), full = [...busy(), ...face, ...others.filter(Boolean).map(cursorBox)];
+  const free = (p: Spot) => {
+    const b = cursorBox(p);
+    if (b.l < 0 || b.t < 0 || b.r > innerWidth || b.b > innerHeight || full.some(o => hits(b, o))) return false;
+    if (from) for (let k = 1; k < 12; k++) { const c = cursorBox({ x: from.x + (p.x - from.x) * k / 12, y: from.y + (p.y - from.y) * k / 12 }); if (face.some(o => hits(c, o))) return false; }
+    return true;
+  };
+  for (let n = 0; n < 6; n++) {
+    const t = pick(); if (!t) break;
+    const r = t.getBoundingClientRect(), mid = r.top + r.height / 2;
+    const near = [{ x: r.right + 6, y: mid }, { x: r.right + 6, y: r.top }, { x: r.right - 30, y: r.bottom + 6 }, { x: r.left + r.width / 2, y: r.bottom + 6 }, { x: r.left + 6, y: r.bottom + 6 }, { x: r.right - 60, y: r.top - LH - 6 }, { x: r.left - LW - 6, y: mid }].filter(free);
+    if (near.length) return { ...near[Math.floor(Math.random() * near.length)], t };
+  }
+  for (let n = 0; n < 24; n++) { const p = { x: Math.random() * (innerWidth - LW), y: Math.random() * (innerHeight - LH) }; if (free(p)) return { ...p, t: null }; }
+  return { x: innerWidth - 12, y: from?.y ?? innerHeight * Math.random(), t: null };
+}
+
 /** Opening sequence, about 4 seconds and once per visitor (see the boot script in app/layout.tsx):
  *  terminal boot, then four cursors drag the cover into place and keep roaming the page. */
 export default function Intro() {
@@ -25,6 +65,8 @@ export default function Intro() {
   const clearAll = () => { timers.current.forEach(clearTimeout); timers.current = []; };
 
   useEffect(() => { document.documentElement.classList.toggle('nocur', !cursorsOn); }, [cursorsOn]);
+  useEffect(() => { try { if (localStorage.getItem('cursors') === 'off') setCursorsOn(false); } catch {} }, []);
+  const flip = () => { try { localStorage.setItem('cursors', cursorsOn ? 'off' : 'on'); } catch {} setCursorsOn(!cursorsOn); };
 
   /* Phase 1: terminal */
   useEffect(() => {
@@ -93,16 +135,14 @@ export default function Intro() {
     if (phase !== 'roam' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     on.current = true;
     const ts: number[] = [];
+    const spots: Spot[] = [];
     const pick = () => {
       const vis = [...document.querySelectorAll<HTMLElement>(TARGETS)].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 40 && r.top < innerHeight - 40 && r.right > 0 && r.left < innerWidth; });
       return vis.length ? vis[Math.floor(Math.random() * vis.length)] : null;
     };
     const move = (i: number) => {
       const el = cur.current[i]; if (!on.current || !el) return;
-      const t = pick(); let x: number, y: number;
-      if (t) { const r = t.getBoundingClientRect(); x = r.right - 14 + Math.random() * 10; y = r.bottom - 12 + Math.random() * 8; /* rest on the corner, so the words stay readable */ }
-      else { x = Math.random() * innerWidth; y = Math.random() * innerHeight; }
-      x = Math.max(8, Math.min(innerWidth - 110, x)); y = Math.max(8, Math.min(innerHeight - 40, y));
+      const { t, x, y } = restingPlace(pick, spots[i], spots.filter((_, j) => j !== i)); spots[i] = { x, y };
       const dur = 0.8 + Math.random() * 0.8; el.style.setProperty('--t', `${dur}s`); el.style.transform = `translate(${x}px,${y}px)`;
       clearTimeout(ts[i]);
       ts[i] = window.setTimeout(() => {
@@ -111,10 +151,11 @@ export default function Intro() {
       }, dur * 1000);
     };
     crew.forEach((_, i) => setTimeout(() => move(i), i * 250));
-    let last = 0;
-    const onScroll = () => { const n = Date.now(); if (!on.current || n - last < 700) return; last = n; crew.forEach((_, i) => setTimeout(() => move(i), i * 120)); };
+    /* The page slides under the cursors while scrolling: labels fade out, then each cursor finds a new free place. */
+    let settle = 0; const box = cur.current[0]?.parentElement;
+    const onScroll = () => { box?.classList.add('quiet'); clearTimeout(settle); settle = window.setTimeout(() => { crew.forEach((_, i) => move(i)); box?.classList.remove('quiet'); }, 180); };
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { on.current = false; ts.forEach(clearTimeout); window.removeEventListener('scroll', onScroll); };
+    return () => { on.current = false; ts.forEach(clearTimeout); clearTimeout(settle); window.removeEventListener('scroll', onScroll); };
   }, [phase, cursorsOn]);
 
   const showCursors = phase === 'build' || (phase === 'roam' && cursorsOn);
@@ -140,7 +181,7 @@ export default function Intro() {
         {crew.map((w, i) => <Cursor key={w.n} ref={el => { cur.current[i] = el; }} name={w.n} color={w.c} />)}
       </div>
       {phase === 'build' && <button id="skipb" type="button" onClick={() => (window as unknown as { __skipBuild?: () => void }).__skipBuild?.()}>Skip intro</button>}
-      {phase === 'roam' && <aside aria-label="Display options"><button id="ctog" type="button" role="switch" aria-checked={cursorsOn} onClick={() => setCursorsOn(v => !v)}><i aria-hidden="true" />Cursors {cursorsOn ? 'on' : 'off'}</button></aside>}
+      {phase === 'roam' && <aside aria-label="Display options"><button id="ctog" type="button" role="switch" aria-checked={cursorsOn} onClick={flip}><i aria-hidden="true" />Cursors {cursorsOn ? 'on' : 'off'}</button></aside>}
     </>
   );
 }

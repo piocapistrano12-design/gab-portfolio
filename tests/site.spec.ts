@@ -46,6 +46,41 @@ test('theme follows the system, and a click is remembered', async ({ page, color
   await expect(page.locator('html')).toHaveAttribute('data-theme', other);
 });
 
+test('"Hire me" shows a way to write, clear of the menu', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Hire me' }).click();
+  await expect(page.getByRole('link', { name: 'Message me on Messenger' })).toBeInViewport({ ratio: 1 });
+  const menu = (await page.locator('.topnav > div').boundingBox())!;
+  for (const id of ['work', 'skills', 'contact']) {
+    await page.evaluate(i => document.querySelector<HTMLElement>(`nav a[href="#${i}"]`)!.click(), id);
+    await expect.poll(async () => (await page.locator(`#${id} h2`).first().boundingBox())!.y, id).toBeGreaterThanOrEqual(menu.y + menu.height);
+    await expect(page.locator(`#${id} h2`).first()).toBeInViewport();
+  }
+});
+
+test('cursors rest clear of the face and buttons, and stay off once switched off', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('intro', 'seen'));
+  await page.goto('/');
+  // Where each cursor is heading, not where it is on the way.
+  const covered = () => page.evaluate(() => {
+    const boxes = [...document.querySelectorAll('.hero .btn')].map(e => e.getBoundingClientRect());
+    const f = document.querySelector('.photo img')!.getBoundingClientRect();
+    boxes.push(new DOMRect(f.left + f.width * 0.3, f.top + f.height * 0.05, f.width * 0.4, f.height * 0.55));
+    return [...document.querySelectorAll<HTMLElement>('#cursors .cu')].filter(c => {
+      const m = c.style.transform.match(/translate\((-?[\d.]+)px, ?(-?[\d.]+)px/); if (!m || getComputedStyle(c).display === 'none') return false;
+      const x = +m[1] + 16, y = +m[2] + 18, l = c.querySelector('span')!;
+      return boxes.some(b => x < b.right && x + l.offsetWidth > b.left && y < b.bottom && y + l.offsetHeight > b.top);
+    }).length;
+  });
+  await page.waitForTimeout(1500);
+  for (let i = 0; i < 12; i++) { expect(await covered()).toBe(0); await page.waitForTimeout(400); }
+  await page.getByRole('switch', { name: /Cursors/ }).click();
+  await page.reload();
+  await expect(page.getByRole('switch', { name: 'Cursors off' })).toBeVisible();
+  await expect(page.locator('#cursors')).toBeHidden();
+});
+
 test('the 3D machine starts, and the list follows the scroll', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/#training');
