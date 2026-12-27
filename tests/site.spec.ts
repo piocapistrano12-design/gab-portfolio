@@ -51,8 +51,12 @@ test('"Hire me" shows a way to write, clear of the menu', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Hire me' }).click();
   await expect(page.getByRole('link', { name: 'Message me on Messenger' })).toBeInViewport({ ratio: 1 });
-  const menu = (await page.locator('.topnav > div').boundingBox())!, title = (await page.locator('#contact h2').boundingBox())!;
-  expect(title.y).toBeGreaterThanOrEqual(menu.y + menu.height);
+  const menu = (await page.locator('.topnav > div').boundingBox())!;
+  for (const id of ['work', 'skills', 'contact']) {
+    await page.evaluate(i => document.querySelector<HTMLElement>(`nav a[href="#${i}"]`)!.click(), id);
+    await expect.poll(async () => (await page.locator(`#${id} h2`).first().boundingBox())!.y, id).toBeGreaterThanOrEqual(menu.y + menu.height);
+    await expect(page.locator(`#${id} h2`).first()).toBeInViewport();
+  }
 });
 
 test('cursors rest clear of the face and buttons, and stay off once switched off', async ({ page }) => {
