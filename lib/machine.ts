@@ -12,13 +12,16 @@ type V3 = [number, number, number];
  *  `draw(progress, time)` poses everything for one scroll position; `turn` is the visitor's drag. */
 export function createMachine(canvas: HTMLCanvasElement, small: boolean) {
   const gl = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  /* No graphics card: the browser draws in software, so use fewer pixels, no shadows and a plain light instead of reflections. Otherwise the page freezes for seconds. */
+  const info = gl.getContext().getExtension('WEBGL_debug_renderer_info'), soft = !!info && /swiftshader|llvmpipe|software|basic render/i.test(gl.getContext().getParameter(info.UNMASKED_RENDERER_WEBGL));
   gl.toneMapping = T.ACESFilmicToneMapping; gl.toneMappingExposure = 1.15;
-  gl.shadowMap.enabled = !small; gl.shadowMap.type = T.PCFShadowMap;
+  gl.shadowMap.enabled = !small && !soft; gl.shadowMap.type = T.PCFShadowMap;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 0.1, 60);
-  const pm = new T.PMREMGenerator(gl), room = new RoomEnvironment(), env = pm.fromScene(room, 0.04);
-  scene.environment = env.texture; scene.environmentIntensity = 0.6; pm.dispose(); room.dispose();
+  let env: T.WebGLRenderTarget | null = null;
+  if (soft) scene.add(new T.HemisphereLight(0xffffff, 0x8090b0, 2.4));
+  else { const pm = new T.PMREMGenerator(gl), room = new RoomEnvironment(); env = pm.fromScene(room, 0.04); scene.environment = env.texture; scene.environmentIntensity = 0.6; pm.dispose(); room.dispose(); }
 
-  const key = new T.DirectionalLight(0xffffff, 2.6); key.position.set(3.5, 6, 5); key.castShadow = !small;
+  const key = new T.DirectionalLight(0xffffff, 2.6); key.position.set(3.5, 6, 5); key.castShadow = !small && !soft;
   key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0008; key.shadow.normalBias = 0.02;
   Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -3, near: 1, far: 18 });
   const rim = new T.DirectionalLight(0x7fe9ff, 2.2); rim.position.set(-5, 3, -4);
@@ -181,7 +184,7 @@ export function createMachine(canvas: HTMLCanvasElement, small: boolean) {
   const cCy = new T.Color(CYAN), cRed = new T.Color(RED), cGr = new T.Color(GREEN);
 
   return {
-    resize(w: number, h: number) { W = w; H = h; tall.v = w / h < 1; gl.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75)); gl.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, tall.v ? 0 : -w * 0.15, 0, w, h); /* room for the words on the left */ },
+    resize(w: number, h: number) { W = w; H = h; tall.v = w / h < 1; gl.setPixelRatio(soft ? 0.5 : Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75)); gl.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, tall.v ? 0 : -w * 0.15, 0, w, h); /* room for the words on the left */ },
     draw(p: number, time: number, turn: number): Tag[] {
       const dt = Math.min(0.05, last ? time - last : 0.016); last = time;
       const apart = ramp(p, 0.06, 0.2) * (1 - ramp(p, 0.29, 0.38)), n = ramp(p, 0.33, 0.44) * (1 - ramp(p, 0.75, 0.83)), srv = ramp(p, 0.54, 0.64), fix = ramp(p, 0.77, 0.83);
@@ -222,7 +225,7 @@ export function createMachine(canvas: HTMLCanvasElement, small: boolean) {
     },
     dispose() {
       scene.traverse(o => { const m = o as T.Mesh; m.geometry?.dispose(); ([] as T.Material[]).concat(m.material ?? []).forEach(x => { const s = x as T.MeshStandardMaterial; s.map?.dispose(); s.emissiveMap?.dispose(); x.dispose(); }); });
-      env.dispose(); gl.dispose(); gl.forceContextLoss();
+      env?.dispose(); gl.dispose(); gl.forceContextLoss();
     },
   };
 }
