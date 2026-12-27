@@ -142,6 +142,7 @@ export default function Intro() {
     };
     const move = (i: number) => {
       const el = cur.current[i]; if (!on.current || !el) return;
+      if (document.querySelector('dialog[open]')) { ts[i] = window.setTimeout(() => move(i), 1500); return; } // an open project covers the page
       const { t, x, y } = restingPlace(pick, spots[i], spots.filter((_, j) => j !== i)); spots[i] = { x, y };
       const dur = 0.8 + Math.random() * 0.8; el.style.setProperty('--t', `${dur}s`); el.style.transform = `translate(${x}px,${y}px)`;
       clearTimeout(ts[i]);

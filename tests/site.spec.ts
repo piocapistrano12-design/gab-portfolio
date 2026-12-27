@@ -96,6 +96,7 @@ test('every project has its own page', async ({ page }) => {
   await page.goto('/work/wtd/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('WTD: Win The Day');
   await expect(page).toHaveTitle(/^WTD \|/);
+  await expect(page.getByRole('link', { name: 'Gab Gabriel Pio M. Capistrano' })).toBeVisible();
   const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(extra).toBeLessThanOrEqual(0);
   const { violations } = await new AxeBuilder({ page }).analyze();
@@ -144,16 +145,32 @@ test.describe('with reduced motion', () => {
   });
 
   test('an open project has an address, and Back closes it', async ({ page }) => {
-    await page.getByRole('button', { name: 'Open project' }).click();
+    const home = await page.title();
+    await page.getByRole('group', { name: /Project gallery/ }).press('Enter');
     const dialog = page.getByRole('dialog');
-    await expect(page).toHaveURL(/\/work\/speed-n-shine-auto-spa\/$/);
+    await expect(page).toHaveURL(/\/work\/streetwrapping\/$/);
+    await expect(page).toHaveTitle(/^StreetWrapping \|/);
     await dialog.getByRole('button', { name: 'Next project', exact: true }).click();
     await expect(page).toHaveURL(/\/work\/primo-shine/);
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveTitle(home);
     await page.goForward();
     await expect(dialog.getByRole('heading', { level: 2 })).toHaveText(/Primo Shine/);
+  });
+
+  test('stepping by keyboard keeps focus, and "Hire me" goes from a project to Contact', async ({ page }) => {
+    await page.getByRole('button', { name: 'Open project' }).click();
+    const dialog = page.getByRole('dialog'), next = dialog.getByRole('button', { name: 'Next project', exact: true });
+    await next.press('Enter');
+    await expect(next).toBeFocused();
+    await dialog.locator('.case-next').press('Enter');
+    await expect(dialog.getByRole('heading', { level: 2 })).toBeFocused();
+    await dialog.getByRole('link', { name: 'Hire me' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page).toHaveURL(/\/#contact$/);
+    await expect(page.getByRole('link', { name: 'Message me on Messenger' })).toBeInViewport({ ratio: 1 });
   });
 
   test('passes the axe accessibility check', async ({ page }) => {
