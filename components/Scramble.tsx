@@ -10,13 +10,13 @@ function scramble(el: HTMLElement, ms: number) {
   const final = el.dataset.text ?? (el.dataset.text = node.textContent!);
   el.dataset.scrambling = '1';
   const box = el.closest<HTMLElement>('a,.btn,p') ?? el, r = box.getBoundingClientRect();
-  if (box.tagName !== 'P') box.style.width = `${r.width}px`; // glyphs differ in width: hold the box still
-  box.style.height = `${r.height}px`;
+  /* glyphs differ in width: hold the box still. A paragraph keeps its height, a link keeps its width and one line. */
+  if (box.tagName === 'P') box.style.height = `${r.height}px`; else { box.style.width = `${r.width}px`; box.style.whiteSpace = 'nowrap'; }
   const t0 = performance.now();
   const tick = (now: number) => {
     const p = Math.min(1, (now - t0) / ms), fixed = Math.floor(p * final.length);
     node.textContent = final.split('').map((ch, i) => (i < fixed || ch === ' ' ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join('');
-    if (p < 1) requestAnimationFrame(tick); else { node.textContent = final; box.style.width = box.style.height = ''; delete el.dataset.scrambling; }
+    if (p < 1) requestAnimationFrame(tick); else { node.textContent = final; box.style.width = box.style.height = box.style.whiteSpace = ''; delete el.dataset.scrambling; }
   };
   requestAnimationFrame(tick);
 }

@@ -25,6 +25,7 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media(max-width:1100px){html{scroll-padding-top:44px}} /* headings land below the menu */
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font-inter),system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:var(--disp),var(--font-inter),system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,4.4vw,52px)}
@@ -46,6 +47,7 @@ a:focus-visible,button:focus-visible,.track:focus-visible{outline:3px solid var(
 .hero{background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--cob),#fff 20%) 0%,var(--cob) 45%,color-mix(in srgb,var(--cob),#000 28%) 100%);color:#fff;position:relative;overflow:hidden;padding-top:22px;padding-bottom:0}
 nav{display:flex;justify-content:center;position:relative;z-index:3}
 nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;list-style:none;margin:0;padding:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;backdrop-filter:blur(8px)}
+nav li{display:flex} /* no baseline: the press effect clips the link, which would move it */
 nav a{display:inline-block;text-decoration:none;font-weight:500;padding:10px 18px;border-radius:999px;transition:background .2s}
 nav a:hover{background:rgba(255,255,255,.16)}
 .mast{position:absolute;left:50%;top:clamp(80px,9vw,110px);transform:translateX(-50%);font:700 min(16.8vw,300px)/.8 var(--disp),sans-serif;letter-spacing:-.05em;color:rgba(255,255,255,.1);white-space:nowrap;pointer-events:none;user-select:none;z-index:0}
@@ -192,6 +194,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .skip{position:absolute;right:16px;bottom:16px;border:0;background:none;color:var(--c-mist);font:500 14px var(--font-inter),sans-serif;cursor:pointer;min-height:44px;padding:0 12px}
 #cursors{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .cu{position:absolute;left:0;top:0;transition:transform var(--t,1.2s) cubic-bezier(.45,.05,.2,1);will-change:transform}
+.cu span{transition:opacity .2s}.quiet .cu span{opacity:0}
 .cu svg{width:22px;height:22px;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
 .cu span{position:absolute;left:16px;top:18px;padding:3px 9px;border-radius:6px 999px 999px 999px;color:var(--c-navy-60);font:600 12px/1.4 var(--font-inter),sans-serif;white-space:nowrap;border:1.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.2)}
 .cu.click::after{content:"";position:absolute;left:-10px;top:-10px;width:24px;height:24px;border-radius:50%;border:2px solid var(--c);animation:ping .5s ease-out forwards}
@@ -520,7 +523,7 @@ footer{background:light-dark(var(--c-navy-950),color-mix(in srgb,var(--cob) 18%,
 /* hero name: the full name sits under "Gab" inside the same h1 */
 .who h1 span{display:block;margin-top:10px;font-size:clamp(17px,1.5vw,20px);letter-spacing:0;line-height:1.3;font-weight:600;color:rgba(255,255,255,.8)}
 /* floating buttons: out of the way while reading down on small screens, back on scroll up or keyboard focus */
-@media(max-width:1100px){#ttog,#ctog{transition:translate .3s cubic-bezier(.16,1,.3,1),opacity .2s}.ctl-hide #ttog:not(:focus-visible),.ctl-hide #ctog:not(:focus-visible){translate:0 90px;opacity:0}}
+#ttog,#ctog{transition:transform .2s,translate .3s cubic-bezier(.16,1,.3,1),opacity .2s}.ctl-hide #ttog:not(:focus-visible),.ctl-hide #ctog:not(:focus-visible){translate:0 90px;opacity:0}
 /* very narrow phones: keep the hero tiles on screen, with the top one above Gab's hair */
 @media(max-width:374px){.hero .b1{left:-16px}.hero .b2{right:-16px}.hero .b3{left:-16px;top:-8%}}
 
@@ -791,7 +794,7 @@ h2{font-size:clamp(40px,6.4vw,92px);letter-spacing:-.04em;line-height:1;font-wei
 .slide.on{box-shadow:0 40px 80px -20px light-dark(rgba(13,18,32,.35),rgba(0,0,0,.8)),0 0 0 1px color-mix(in srgb,var(--c-cyan) 45%,transparent)}
 h2{width:fit-content;max-width:100%}.sec-h h2{margin-inline:auto}
 .case-bar{margin-inline:calc(max(4vw,16px)*-1);padding-inline:max(4vw,16px)}
-@media(max-width:860px){.hero .mast{font-size:16.6vw}.cover{padding-top:18.5vw}.idb{order:-1;padding:150px 0 10px}.idb-hang{width:min(210px,60vw)}.idb-tag strong{font-size:20px}.idb-tag em{font-size:14px}.idb-hello{font-size:12px}.idb-foot{font-size:10px}.lx-iso{width:84%}.lx-note{position:relative;z-index:3}}
+@media(max-width:860px){.hero .mast{font-size:16.6vw}.cover{padding-top:18.5vw}.idb{padding:130px 0 10px}.idb-strap{height:140px;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}.idb-hang{width:min(210px,60vw)}.idb-tag strong{font-size:20px}.idb-tag em{font-size:14px}.idb-hello{font-size:12px}.idb-foot{font-size:12px}.lx-iso{width:84%}.lx-note{position:relative;z-index:3}}
 @media(max-width:480px){.socials{grid-template-columns:minmax(0,1fr)}}
 main{overflow-x:clip}
 

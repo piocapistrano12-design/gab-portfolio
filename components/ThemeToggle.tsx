@@ -14,7 +14,7 @@ export default function ThemeToggle() {
     const mq = os(); mq.addEventListener('change', follow);
     return () => mq.removeEventListener('change', follow);
   }, []);
-  /* Small screens: the floating buttons step aside while scrolling down and come back on scroll up (.ctl-hide in globals.css). */
+  /* The floating buttons step aside while scrolling down and come back on scroll up (.ctl-hide in globals.css). */
   useEffect(() => {
     let last = scrollY;
     const onScroll = () => {
