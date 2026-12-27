@@ -48,7 +48,7 @@ export default function IdBadge() {
               <strong>Hi, I&apos;m Gab.</strong>
               <em>I&apos;m a developer.</em>
             </div>
-            <div className="idb-foot"><span>ID GPC-0001<br />Web · Design · CSS NC II</span><i aria-hidden="true" /></div>
+            <div className="idb-foot"><span>ID GPC-0001<br />Web · Design · Computers</span><i aria-hidden="true" /></div>
           </div>
           <span className="idb-glare" aria-hidden="true" />
         </div>
